@@ -1,3 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+:root {
+  --color-background: #0B0B0C;
+  --color-surface: #151516;
+  --color-surface-secondary: #1C1B1A;
+
+  --color-gold: #C6A66B;
+  --color-gold-border: #8C744D;
+
+  --color-crimson: #8B2E2E;
+  --color-burgundy: #641F24;
+
+  --color-ivory: #F5F0E8;
+  --color-muted: #A6A19A;
+
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-ivory);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, a {
+  cursor: pointer;
+}
