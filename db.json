@@ -1,0 +1,843 @@
+{
+  "meta": {
+    "dataStatus": "mock",
+    "notice": "Prices, original prices, discount percentages, stock, ratings, and addedAt dates are mock development data, not live inventory.",
+    "currency": "INR"
+  },
+  "sagas": [
+    {
+      "id": "east-blue",
+      "name": "East Blue Saga",
+      "slug": "east-blue",
+      "description": "The beginning of the voyage, as a small crew sets sail toward the Grand Line.",
+      "coverImage": "/images/sagas/east-blue.png",
+      "order": 1
+    },
+    {
+      "id": "alabasta",
+      "name": "Alabasta Saga",
+      "slug": "alabasta",
+      "description": "A kingdom in crisis draws the Straw Hats into a struggle for its future.",
+      "coverImage": "/images/sagas/alabasta.png",
+      "order": 2
+    },
+    {
+      "id": "sky-island",
+      "name": "Sky Island Saga",
+      "slug": "sky-island",
+      "description": "The crew follows a legend beyond the sea and into the sky.",
+      "coverImage": "/images/sagas/sky-island.png",
+      "order": 3
+    },
+    {
+      "id": "water-seven",
+      "name": "Water 7 Saga",
+      "slug": "water-seven",
+      "description": "A shipwright city tests the crew's trust, loyalty and resolve.",
+      "coverImage": "/images/sagas/water-seven.png",
+      "order": 4
+    },
+    {
+      "id": "thriller-bark",
+      "name": "Thriller Bark Saga",
+      "slug": "thriller-bark",
+      "description": "An eerie voyage through a shadowed sea brings a new ally into the crew.",
+      "coverImage": "/images/sagas/thriller-bark.png",
+      "order": 5
+    },
+    {
+      "id": "summit-war",
+      "name": "Summit War Saga",
+      "slug": "summit-war",
+      "description": "The world's balance shifts as the crew faces its most consequential conflict yet.",
+      "coverImage": "/images/sagas/summit-war.png",
+      "order": 6
+    },
+    {
+      "id": "fish-man-island",
+      "name": "Fish-Man Island Saga",
+      "slug": "fish-man-island",
+      "description": "The voyage continues beneath the sea toward a new world.",
+      "coverImage": "/images/sagas/fishman-island.png",
+      "order": 7
+    },
+    {
+      "id": "dressrosa",
+      "name": "Dressrosa Saga",
+      "slug": "dressrosa",
+      "description": "A bright island conceals a kingdom shaped by an unforgiving ruler.",
+      "coverImage": "/images/sagas/dressrosa.png",
+      "order": 8
+    },
+    {
+      "id": "whole-cake-island",
+      "name": "Whole Cake Island Saga",
+      "slug": "whole-cake-island",
+      "description": "A rescue mission leads the crew into the territory of a powerful Emperor.",
+      "coverImage": "/images/sagas/whole-cake-island.png",
+      "order": 9
+    },
+    {
+      "id": "wano-country",
+      "name": "Wano Country Saga",
+      "slug": "wano-country",
+      "description": "An isolated land and its people stand against a formidable occupation.",
+      "coverImage": "/images/sagas/wano-country.png",
+      "order": 10
+    },
+    {
+      "id": "final-saga",
+      "name": "Final Saga",
+      "slug": "final-saga",
+      "description": "The final voyage begins as long-hidden truths come into view.",
+      "coverImage": "/images/sagas/final-saga.png",
+      "order": 11
+    }
+  ],
+  "products": [
+    {
+      "id": "mock-one-piece-volume-001",
+      "title": "One Piece, Vol. 1",
+      "series": "One Piece",
+      "volume": 1,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 499,
+      "originalPrice": 625,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1569319014.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 4,
+      "rating": 4.8,
+      "addedAt": "2026-12-16T10:00:00Z",
+      "sagaId": "east-blue",
+      "sagaSlug": "east-blue"
+    },
+    {
+      "id": "mock-one-piece-volume-013",
+      "title": "One Piece, Vol. 13",
+      "series": "One Piece",
+      "volume": 13,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 529,
+      "originalPrice": 660,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421506653.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 11,
+      "rating": 4.7,
+      "addedAt": "2026-12-15T10:00:00Z",
+      "sagaId": "alabasta",
+      "sagaSlug": "alabasta"
+    },
+    {
+      "id": "mock-one-piece-volume-024",
+      "title": "One Piece, Vol. 24",
+      "series": "One Piece",
+      "volume": 24,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 499,
+      "originalPrice": 625,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421528452.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 10,
+      "rating": 4.8,
+      "addedAt": "2026-12-14T10:00:00Z",
+      "sagaId": "sky-island",
+      "sagaSlug": "sky-island"
+    },
+    {
+      "id": "mock-one-piece-volume-033",
+      "title": "One Piece, Vol. 33",
+      "series": "One Piece",
+      "volume": 33,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 549,
+      "originalPrice": 685,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421534495.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 8,
+      "rating": 4.8,
+      "addedAt": "2026-12-13T10:00:00Z",
+      "sagaId": "water-seven",
+      "sagaSlug": "water-seven"
+    },
+    {
+      "id": "mock-one-piece-volume-047",
+      "title": "One Piece, Vol. 47",
+      "series": "One Piece",
+      "volume": 47,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 499,
+      "originalPrice": 625,
+      "discountPercent": 20,
+      "coverImage": "/images/products/one-piece-vol-47.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 3,
+      "rating": 4.7,
+      "addedAt": "2026-12-12T10:00:00Z",
+      "sagaId": "thriller-bark",
+      "sagaSlug": "thriller-bark"
+    },
+    {
+      "id": "mock-one-piece-volume-056",
+      "title": "One Piece, Vol. 56",
+      "series": "One Piece",
+      "volume": 56,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 579,
+      "originalPrice": 725,
+      "discountPercent": 20,
+      "coverImage": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781421538501/one-piece-vol-56-9781421538501_hr.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 0,
+      "rating": 4.9,
+      "addedAt": "2026-12-11T10:00:00Z",
+      "sagaId": "summit-war",
+      "sagaSlug": "summit-war"
+    },
+    {
+      "id": "mock-one-piece-volume-061",
+      "title": "One Piece, Vol. 61",
+      "series": "One Piece",
+      "volume": 61,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 599,
+      "originalPrice": 750,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421541440.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 6,
+      "rating": 4.8,
+      "addedAt": "2026-12-10T10:00:00Z",
+      "sagaId": "fish-man-island",
+      "sagaSlug": "fish-man-island"
+    },
+    {
+      "id": "mock-one-piece-volume-070",
+      "title": "One Piece, Vol. 70",
+      "series": "One Piece",
+      "volume": 70,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 549,
+      "originalPrice": 685,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421564602.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 9,
+      "rating": 4.8,
+      "addedAt": "2026-12-09T10:00:00Z",
+      "sagaId": "dressrosa",
+      "sagaSlug": "dressrosa"
+    },
+    {
+      "id": "mock-one-piece-volume-082",
+      "title": "One Piece, Vol. 82",
+      "series": "One Piece",
+      "volume": 82,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 599,
+      "originalPrice": 750,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 4,
+      "rating": 4.9,
+      "addedAt": "2026-12-08T10:00:00Z",
+      "sagaId": "whole-cake-island",
+      "sagaSlug": "whole-cake-island"
+    },
+    {
+      "id": "mock-one-piece-volume-091",
+      "title": "One Piece, Vol. 91",
+      "series": "One Piece",
+      "volume": 91,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 649,
+      "originalPrice": 810,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974707016.jpg",
+      "description": "Demo listing for the English-language collected manga volume.",
+      "stock": 0,
+      "rating": 4.9,
+      "addedAt": "2026-12-07T10:00:00Z",
+      "sagaId": "wano-country",
+      "sagaSlug": "wano-country"
+    },
+    {
+      "id": "mock-one-piece-volume-113",
+      "title": "One Piece, Vol. 113",
+      "series": "One Piece",
+      "volume": 113,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 600,
+      "originalPrice": 750,
+      "discountPercent": 20,
+      "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974766705.jpg",
+      "description": "Demo catalogue listing. Pricing and stock are not verified retail information.",
+      "stock": 16,
+      "rating": 4.8,
+      "addedAt": "2026-12-06T10:00:00Z",
+      "sagaId": "final-saga",
+      "sagaSlug": "final-saga"
+    }
+  ],
+  "users": [
+    {
+      "id": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "username": "Yasin",
+      "email": "yasin@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$+4kHjIaVr8A4X8GK0TiSQw==$NPAR6ZK+IiELl6l1p0RNrxpBa8NM0W/GwoTJkALCE9k=",
+      "createdAt": "2026-12-16T06:25:38.070Z",
+      "mobileNumber": "8301998370",
+      "addresses": [
+        {
+          "label": "home",
+          "recipientName": "Yasin",
+          "mobileNumber": "8301998370",
+          "addressLine1": "vadakkeveertil",
+          "addressLine2": "Mavoor",
+          "landmark": "",
+          "city": "kozhikode",
+          "state": "Kerala",
+          "postalCode": "674545",
+          "isDefault": true,
+          "id": "a9f5d89c-45fd-4be3-9b78-21135186847a",
+          "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+          "createdAt": "2026-12-17T09:55:19.320Z",
+          "updatedAt": "2026-12-19T06:42:27.776Z"
+        }
+      ]
+    },
+    {
+      "id": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
+      "username": "Adhil",
+      "email": "adhil123@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$xUKOVpQOEpWOAiw0eciZvA==$YoCPizdwXwOh6NAfiEznBaGIdaz8NPdk7W6HUXDc5Y0=",
+      "createdAt": "2026-12-17T05:35:44.182Z",
+      "profilePhoto": null,
+      "addresses": [
+        {
+          "label": "home",
+          "recipientName": "Muhammed Yasin",
+          "mobileNumber": "8301998370",
+          "addressLine1": "mundappurath house",
+          "addressLine2": "Ayanikkad",
+          "landmark": "",
+          "city": "Malappuram",
+          "state": "Kerala",
+          "postalCode": "673638",
+          "isDefault": false,
+          "id": "b2cd8957-08d8-49b3-be0a-fd2ff05fa114",
+          "userId": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
+          "createdAt": "2026-12-17T07:07:17.241Z",
+          "updatedAt": "2026-12-17T08:01:30.548Z"
+        },
+        {
+          "label": "home",
+          "recipientName": "Muhammed Yasin",
+          "mobileNumber": "8301998370",
+          "addressLine1": "vadakkeveertil",
+          "addressLine2": "amvoor",
+          "landmark": "",
+          "city": "kozhikode",
+          "state": "Kerala",
+          "postalCode": "674545",
+          "isDefault": true,
+          "id": "0b65d419-8c3c-4cad-b12f-4471c9893458",
+          "userId": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
+          "createdAt": "2026-12-17T07:08:46.640Z",
+          "updatedAt": "2026-12-17T07:08:46.640Z"
+        }
+      ]
+    },
+    {
+      "id": "8d664bb6-e402-4575-8011-76f82140e86f",
+      "username": "fabis",
+      "email": "fabis@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$mPLmf49R1RGrAUkgqNAlLg==$w0QH5rflCp1PdkFq14h+1I8Mq/f+8diy1Qihov04jpU=",
+      "createdAt": "2026-12-17T08:23:30.095Z",
+      "profilePhoto": null,
+      "addresses": [
+        {
+          "label": "home",
+          "recipientName": "Muhammed Yasin",
+          "mobileNumber": "8301998370",
+          "addressLine1": "mundappurath house",
+          "addressLine2": "Ayanikkad",
+          "landmark": "",
+          "city": "Malappuram",
+          "state": "Kerala",
+          "postalCode": "673638",
+          "isDefault": true,
+          "id": "7f392fc0-96cb-440a-84d6-1be899a0295d",
+          "userId": "8d664bb6-e402-4575-8011-76f82140e86f",
+          "createdAt": "2026-12-17T08:32:21.269Z",
+          "updatedAt": "2026-12-17T08:32:21.269Z"
+        }
+      ]
+    },
+    {
+      "id": "fedd0399-cfdb-4760-83a3-4e7cd2e36b97",
+      "username": "abishek",
+      "email": "abhi123@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$wGh7+Xy+iiXgKgGL5TQXew==$Ze634uZ12KYL/XY3QfKfBACGhlozpGYylav4fel0lfk=",
+      "createdAt": "2026-12-17T08:39:41.248Z",
+      "profilePhoto": null,
+      "addresses": []
+    },
+    {
+      "id": "7a32960f-e0e9-4cf0-ba95-34f06ef1bbfb",
+      "username": "muhammed",
+      "email": "yasin123@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$4tbe9CFYNcQyfPV4nttR+w==$Oyq+kmM20+g7Rc+Y9e/ua44uPM99fdpvr+D9/IMpGtc=",
+      "createdAt": "2026-12-17T21:20:59.369Z",
+      "profilePhoto": null,
+      "addresses": []
+    },
+    {
+      "id": "2bd60680-9733-4868-be71-fdbdf49c2907",
+      "username": "t76453726327",
+      "email": "567523486@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$9C8dn23lJJ+nS5Wp7wRTlA==$qiVqK3YogIDtxQTSI+L2Z5bDMr3pysBSW5Gt8OGxQQk=",
+      "createdAt": "2026-12-19T04:20:06.342Z",
+      "profilePhoto": null,
+      "addresses": [
+        {
+          "label": "home",
+          "recipientName": "sdrwds",
+          "mobileNumber": "7856856785",
+          "addressLine1": "3254r23",
+          "addressLine2": "fgsdfg",
+          "landmark": "4564564567",
+          "city": "wert345",
+          "state": "4567456745",
+          "postalCode": "435324",
+          "isDefault": true,
+          "id": "7c2fb6d4-9053-4f76-8bfc-533ae3dc5469",
+          "userId": "2bd60680-9733-4868-be71-fdbdf49c2907",
+          "createdAt": "2026-12-19T04:21:22.997Z",
+          "updatedAt": "2026-12-19T04:21:22.997Z"
+        }
+      ]
+    },
+    {
+      "id": "f5fb138a-dae6-4d90-942e-24c2036c6f7c",
+      "username": "ahsana",
+      "email": "ahsana@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$XG3kviHC5IPavBRqyZO1uw==$WRUZDDSgNuuJ8W0IbFqQbpZ7ySMeAzlPf17xIfbQaTo=",
+      "createdAt": "2026-12-19T04:26:34.505Z",
+      "profilePhoto": null,
+      "addresses": [
+        {
+          "label": "home",
+          "recipientName": "ahsana naseefa",
+          "mobileNumber": "9567537312",
+          "addressLine1": "house",
+          "addressLine2": "pattambi",
+          "landmark": "",
+          "city": "mele pattambi",
+          "state": "kerala",
+          "postalCode": "679306",
+          "isDefault": true,
+          "id": "488f3923-d780-401f-9460-8f23470ba558",
+          "userId": "f5fb138a-dae6-4d90-942e-24c2036c6f7c",
+          "createdAt": "2026-12-19T04:30:41.063Z",
+          "updatedAt": "2026-12-19T04:30:41.063Z"
+        }
+      ],
+      "mobileNumber": "9988876655"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-024",
+          "title": "One Piece, Vol. 24",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421528452.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 625,
+          "unitDiscount": 126,
+          "finalUnitPrice": 499,
+          "lineSubtotal": 625,
+          "lineDiscount": 126,
+          "lineTotal": 499
+        },
+        {
+          "productId": "mock-one-piece-volume-047",
+          "title": "One Piece, Vol. 47",
+          "coverImage": "/images/products/one-piece-vol-47.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 625,
+          "unitDiscount": 126,
+          "finalUnitPrice": 499,
+          "lineSubtotal": 625,
+          "lineDiscount": 126,
+          "lineTotal": 499
+        }
+      ],
+      "subtotal": 1250,
+      "discountTotal": 252,
+      "deliveryCharge": 0,
+      "total": 998,
+      "deliveryAddress": {
+        "recipientName": "Muhammed Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "amvoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "f698e279-9393-415a-998d-6109bf9bf433",
+      "orderNumber": "NK-20261219-001",
+      "createdAt": "2026-12-19T00:58:08.817Z",
+      "updatedAt": "2026-12-19T00:58:08.817Z"
+    },
+    {
+      "userId": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-024",
+          "title": "One Piece, Vol. 24",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421528452.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 625,
+          "unitDiscount": 126,
+          "finalUnitPrice": 499,
+          "lineSubtotal": 625,
+          "lineDiscount": 126,
+          "lineTotal": 499
+        },
+        {
+          "productId": "mock-one-piece-volume-001",
+          "title": "One Piece, Vol. 1",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1569319014.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 625,
+          "unitDiscount": 126,
+          "finalUnitPrice": 499,
+          "lineSubtotal": 625,
+          "lineDiscount": 126,
+          "lineTotal": 499
+        }
+      ],
+      "subtotal": 1250,
+      "discountTotal": 252,
+      "deliveryCharge": 0,
+      "total": 998,
+      "deliveryAddress": {
+        "recipientName": "Muhammed Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "amvoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "fe5de144-1648-4f89-84d8-8539a055c915",
+      "orderNumber": "NK-20261219-002",
+      "createdAt": "2026-12-19T00:59:11.617Z",
+      "updatedAt": "2026-12-19T00:59:11.617Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-082",
+          "title": "One Piece, Vol. 82",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 151,
+      "deliveryCharge": 0,
+      "total": 599,
+      "deliveryAddress": {
+        "recipientName": "Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "Mavoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "483fa438-7a36-432a-9041-95521e1e20a9",
+      "orderNumber": "NK-20261219-003",
+      "createdAt": "2026-12-19T04:00:36.858Z",
+      "updatedAt": "2026-12-19T04:00:36.858Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-091",
+          "title": "One Piece, Vol. 91",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974707016.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 810,
+          "unitDiscount": 161,
+          "finalUnitPrice": 649,
+          "lineSubtotal": 810,
+          "lineDiscount": 161,
+          "lineTotal": 649
+        }
+      ],
+      "subtotal": 810,
+      "discountTotal": 161,
+      "deliveryCharge": 0,
+      "total": 649,
+      "deliveryAddress": {
+        "recipientName": "Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "Mavoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "85cdca58-b18e-4c34-b258-c4f65c51ff69",
+      "orderNumber": "NK-20261219-004",
+      "createdAt": "2026-12-19T04:01:00.204Z",
+      "updatedAt": "2026-12-19T04:01:00.204Z"
+    },
+    {
+      "userId": "2bd60680-9733-4868-be71-fdbdf49c2907",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-113",
+          "title": "One Piece, Vol. 113",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974766705.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 150,
+          "finalUnitPrice": 600,
+          "lineSubtotal": 750,
+          "lineDiscount": 150,
+          "lineTotal": 600
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 150,
+      "deliveryCharge": 0,
+      "total": 600,
+      "deliveryAddress": {
+        "recipientName": "sdrwds",
+        "mobileNumber": "7856856785",
+        "addressLine1": "3254r23",
+        "addressLine2": "fgsdfg",
+        "landmark": "4564564567",
+        "city": "wert345",
+        "state": "4567456745",
+        "postalCode": "435324"
+      },
+      "status": "cancelled",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": {
+        "reason": "rwgasedtgery",
+        "cancelledAt": "2026-12-19T04:21:54.185Z"
+      },
+      "id": "1b1d551d-8802-427d-b603-dc521656ba1f",
+      "orderNumber": "NK-20261219-005",
+      "createdAt": "2026-12-19T04:21:32.765Z",
+      "updatedAt": "2026-12-19T04:21:54.185Z"
+    },
+    {
+      "userId": "f5fb138a-dae6-4d90-942e-24c2036c6f7c",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-082",
+          "title": "One Piece, Vol. 82",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 151,
+      "deliveryCharge": 0,
+      "total": 599,
+      "deliveryAddress": {
+        "recipientName": "ahsana naseefa",
+        "mobileNumber": "9567537312",
+        "addressLine1": "house",
+        "addressLine2": "pattambi",
+        "city": "mele pattambi",
+        "state": "kerala",
+        "postalCode": "679306"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "e9dbbbd0-0ded-4d44-888a-bd08f6dedded",
+      "orderNumber": "NK-20261219-006",
+      "createdAt": "2026-12-19T04:31:36.700Z",
+      "updatedAt": "2026-12-19T04:31:36.700Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-082",
+          "title": "One Piece, Vol. 82",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 151,
+      "deliveryCharge": 0,
+      "total": 599,
+      "deliveryAddress": {
+        "recipientName": "Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "Mavoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "9493a98b-4238-43db-bedd-d2354157b1d8",
+      "orderNumber": "NK-20261219-007",
+      "createdAt": "2026-12-19T07:04:38.167Z",
+      "updatedAt": "2026-12-19T07:04:38.167Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-082",
+          "title": "One Piece, Vol. 82",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 151,
+      "deliveryCharge": 0,
+      "total": 599,
+      "deliveryAddress": {
+        "recipientName": "Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "Mavoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "d3fb316f-5e88-48a4-b279-b7121884201b",
+      "orderNumber": "NK-20261219-008",
+      "createdAt": "2026-12-19T07:04:51.061Z",
+      "updatedAt": "2026-12-19T07:04:51.061Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-091",
+          "title": "One Piece, Vol. 91",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974707016.jpg",
+          "quantity": 5,
+          "originalUnitPrice": 810,
+          "unitDiscount": 161,
+          "finalUnitPrice": 649,
+          "lineSubtotal": 4050,
+          "lineDiscount": 805,
+          "lineTotal": 3245
+        }
+      ],
+      "subtotal": 4050,
+      "discountTotal": 805,
+      "deliveryCharge": 0,
+      "total": 3245,
+      "deliveryAddress": {
+        "recipientName": "Yasin",
+        "mobileNumber": "8301998370",
+        "addressLine1": "vadakkeveertil",
+        "addressLine2": "Mavoor",
+        "city": "kozhikode",
+        "state": "Kerala",
+        "postalCode": "674545"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "6167a0ef-3c79-4136-944e-e385e3b40dd3",
+      "orderNumber": "NK-20261219-009",
+      "createdAt": "2026-12-19T07:30:44.116Z",
+      "updatedAt": "2026-12-19T07:30:44.116Z"
+    }
+  ]
+}

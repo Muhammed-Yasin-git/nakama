@@ -1,0 +1,48 @@
+
+@if (open()) {
+  <div
+    class="confirm-overlay"
+    (click)="onBackdropClick($event)"
+  >
+    <section
+      class="confirm-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+    >
+      <span class="confirm-eyebrow">NAKAMA · CONFIRMATION</span>
+
+      <h2 id="confirm-title">{{ title() }}</h2>
+
+      <p class="confirm-message" id="confirm-message">
+        {{ message() }}
+      </p>
+
+      @if (details()) {
+        <div class="confirm-details">
+          {{ details() }}
+        </div>
+      }
+
+      <div class="confirm-actions">
+        <button
+          type="button"
+          class="confirm-cancel"
+          (click)="cancelled.emit()"
+        >
+          {{ cancelText() }}
+        </button>
+
+        <button
+          type="button"
+          class="confirm-submit"
+          [class.is-danger]="variant() === 'danger'"
+          (click)="confirmed.emit()"
+        >
+          {{ confirmText() }}
+        </button>
+      </div>
+    </section>
+  </div>
+}

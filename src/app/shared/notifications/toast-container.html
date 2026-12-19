@@ -1,0 +1,22 @@
+<aside class="toast-stack" aria-label="Notifications">
+  @for (toast of notificationService.notifications(); track toast.id) {
+    <section
+      #toastElement
+      class="toast-message toast-{{ toast.type }}"
+      [class.is-leaving]="toast.leaving"
+      [attr.role]="toast.type === 'error' ? 'alert' : 'status'"
+      [attr.aria-live]="toast.type === 'error' ? 'assertive' : 'polite'"
+      aria-atomic="true"
+    >
+      <p>{{ toast.message }}</p>
+
+      <button
+        type="button"
+        [attr.aria-label]="'Dismiss notification: ' + toast.message"
+        (click)="notificationService.dismiss(toast.id)"
+      >
+        ×
+      </button>
+    </section>
+  }
+</aside>

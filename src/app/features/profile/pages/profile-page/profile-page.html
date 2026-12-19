@@ -1,0 +1,581 @@
+
+<app-navbar />
+
+<main class="profile-page">
+  <div class="profile-container">
+    <a class="profile-back" routerLink="/">&#8592; BACK TO NAKAMA</a>
+
+    <header class="profile-heading">
+      <div class="profile-heading-copy">
+        <span class="profile-eyebrow">YOUR ACCOUNT</span>
+        <h1>PROFILE</h1>
+      </div>
+
+      <a class="my-orders-action" routerLink="/orders">
+        <span>
+          <small>YOUR PURCHASE HISTORY</small>
+          <strong>MY ORDERS</strong>
+        </span>
+        <span aria-hidden="true">?</span>
+      </a>
+    </header>
+
+    @if (profileLoading()) {
+      <p class="profile-state" role="status">
+        Loading your account&hellip;
+      </p>
+    } @else if (!profile()) {
+      <section class="profile-state" role="alert">
+        <h2>PROFILE UNAVAILABLE</h2>
+        <p>{{ profileError() || 'We could not load this account.' }}</p>
+        <button type="button" (click)="retryProfile()">TRY AGAIN</button>
+      </section>
+    } @else {
+      <div class="profile-layout">
+        <section class="profile-panel" aria-labelledby="profile-details-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="profile-eyebrow">ACCOUNT DETAILS</span>
+              <h2 id="profile-details-heading">YOUR INFORMATION</h2>
+            </div>
+          </div>
+
+          <section class="profile-photo-section" aria-label="Profile photo">
+            <div class="profile-avatar">
+              @if (photoPreview() || profile()!.profilePhoto) {
+                <img
+                  [src]="photoPreview() || profile()!.profilePhoto"
+                  alt="Profile photo preview"
+                />
+              } @else {
+                <span aria-hidden="true">
+                  {{ profile()!.username.slice(0, 1) | uppercase }}
+                </span>
+              }
+            </div>
+
+            <div class="profile-photo-copy">
+              <strong>PROFILE PHOTO</strong>
+              <small>JPEG, PNG or WebP · up to 8 MB before compression</small>
+
+              <label class="photo-upload-button" for="profile-photo-input">
+                {{ photoProcessing() || profileSaving()
+                  ? 'PREPARING PHOTO…'
+                  : 'UPLOAD / CHANGE PHOTO' }}
+              </label>
+
+              <input
+                id="profile-photo-input"
+                class="photo-file-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="handlePhotoChange($event)"
+                [disabled]="photoProcessing() || profileSaving()"
+              />
+
+              @if (photoLocalError()) {
+                <small class="profile-field-error" role="alert">
+                  {{ photoLocalError() }}
+                </small>
+              }
+
+              @if (profileStatus() === 'uploading-photo') {
+                <small role="status">
+                  Saving your photo to this account…
+                </small>
+              }
+            </div>
+          </section>
+
+          <form
+            class="profile-form"
+            [formGroup]="profileForm"
+            (ngSubmit)="saveProfile()"
+            novalidate
+          >
+            <label for="profile-name">Customer name</label>
+            <input
+              id="profile-name"
+              type="text"
+              formControlName="username"
+              autocomplete="name"
+            />
+
+            @if (
+              profileForm.controls.username.touched &&
+              profileForm.controls.username.invalid
+            ) {
+              <span class="profile-field-error">
+                Use at least 3 letters, numbers or underscores.
+              </span>
+            }
+
+            <label for="profile-email">Email address</label>
+            <input
+              id="profile-email"
+              type="email"
+              [value]="profile()!.email"
+              readonly
+              aria-describedby="email-locked-note"
+            />
+            <small id="email-locked-note" class="field-note">
+              Email changes are not available for this account.
+            </small>
+
+            <label for="profile-mobile">Mobile number</label>
+            <input
+              id="profile-mobile"
+              type="tel"
+              formControlName="mobileNumber"
+              autocomplete="tel"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="Add a 10-digit mobile number"
+            />
+
+            @if (
+              profileForm.controls.mobileNumber.touched &&
+              profileForm.controls.mobileNumber.invalid
+            ) {
+              <span class="profile-field-error">
+                Enter a valid 10-digit mobile number.
+              </span>
+            }
+
+            <div class="account-meta">
+              <span>ACCOUNT CREATED</span>
+              <strong>{{ profile()!.createdAt | date:'mediumDate' }}</strong>
+            </div>
+
+            @if (profileError()) {
+              <p class="profile-message is-error" role="alert">
+                {{ profileError() }}
+              </p>
+            }
+
+            @if (
+              showProfileMessage() &&
+              profileStatus() === 'loaded' &&
+              !profileError()
+            ) {
+              <p class="profile-message" role="status">
+                Your profile is up to date.
+              </p>
+            }
+
+            <button
+              class="gold-button"
+              type="submit"
+              [disabled]="profileSaving()"
+              [attr.aria-busy]="profileSaving()"
+            >
+              {{ profileSaving() ? 'SAVING…' : 'SAVE PROFILE' }}
+            </button>
+          </form>
+        </section>
+
+        <section class="addresses-panel" aria-labelledby="addresses-heading">
+          <div class="panel-heading addresses-heading">
+            <div>
+              <span class="profile-eyebrow">DELIVERY DETAILS</span>
+              <h2 id="addresses-heading">YOUR ADDRESSES</h2>
+            </div>
+
+            @if (canAddAddress()) {
+              <button
+                class="outline-button"
+                type="button"
+                (click)="openNewAddress()"
+                [disabled]="addressBusy()"
+              >
+                ADD ADDRESS <span aria-hidden="true">+</span>
+              </button>
+            }
+          </div>
+
+          @if (addressesStatus() === 'loading') {
+            <p class="profile-state" role="status">
+              Loading saved addresses&hellip;
+            </p>
+          } @else if (
+            addressesStatus() === 'error' &&
+            addresses().length === 0
+          ) {
+            <div class="profile-state" role="alert">
+              <p>{{ addressesError() }}</p>
+              <button type="button" (click)="retryAddresses()">
+                TRY AGAIN
+              </button>
+            </div>
+          } @else if (addresses().length === 0) {
+            <div class="address-empty">
+              <span aria-hidden="true">＋</span>
+              <p>No saved addresses yet.</p>
+              <small>Add an address to keep your delivery details close.</small>
+              <button
+                class="text-button"
+                type="button"
+                (click)="openNewAddress()"
+              >
+                ADD YOUR FIRST ADDRESS
+              </button>
+            </div>
+          } @else {
+            @if (addressesError()) {
+              <p class="profile-message is-error" role="alert">
+                {{ addressesError() }}
+              </p>
+            }
+
+            <div class="address-list">
+              @for (address of addresses(); track address.id) {
+                <article
+                  class="address-card"
+                  [class.is-default]="address.isDefault"
+                >
+                  <div class="address-card-top">
+                    <span class="address-label">
+                      {{ address.label | uppercase }}
+                    </span>
+
+                    @if (address.isDefault) {
+                      <span class="default-tag">DEFAULT</span>
+                    }
+                  </div>
+
+                  <h3>{{ address.recipientName }}</h3>
+                  <p>{{ address.mobileNumber }}</p>
+                  <p>{{ address.addressLine1 }}</p>
+                  <p>{{ address.addressLine2 }}</p>
+
+                  @if (address.landmark) {
+                    <p>Near {{ address.landmark }}</p>
+                  }
+
+                  <p>
+                    {{ address.city }}, {{ address.state }}
+                    {{ address.postalCode }}
+                  </p>
+
+                  <div class="address-actions">
+                    @if (!address.isDefault) {
+                      <button
+                        class="text-button"
+                        type="button"
+                        (click)="setDefault(address)"
+                        [disabled]="addressBusy()"
+                      >
+                        SET AS DEFAULT
+                      </button>
+                    }
+
+                    <button
+                      class="text-button"
+                      type="button"
+                      (click)="editAddress(address)"
+                      [disabled]="addressBusy()"
+                    >
+                      EDIT
+                    </button>
+
+                    <button
+                      class="text-button remove-address"
+                      type="button"
+                      (click)="deleteAddress(address)"
+                      [disabled]="addressBusy()"
+                    >
+                      DELETE
+                    </button>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+
+          @if (addressLimitReached()) {
+            <p class="address-limit-message" role="status">
+              You currently have {{ addresses().length }} saved addresses.
+              The limit is two; edit or remove one before adding another.
+            </p>
+          }
+
+          @if (
+            addressesMutation() === 'defaulting' ||
+            addressesMutation() === 'deleting'
+          ) {
+            <p class="profile-state" role="status">
+              Updating saved addresses&hellip;
+            </p>
+          }
+        </section>
+      </div>
+    }
+  </div>
+</main>
+
+<!-- Add / Edit Address Modal -->
+@if (addressModalOpen()) {
+  <div
+    class="address-backdrop"
+    (click)="closeAddressModal()"
+    (keydown.escape)="closeAddressModal()"
+  >
+    <section
+      class="address-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="address-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="dialog-heading">
+        <div>
+          <span class="profile-eyebrow">DELIVERY DETAILS</span>
+          <h2 id="address-dialog-title">
+            {{ editingAddressId() ? 'EDIT ADDRESS' : 'ADD AN ADDRESS' }}
+          </h2>
+        </div>
+
+        <button
+          class="dialog-close"
+          type="button"
+          aria-label="Close address form"
+          (click)="closeAddressModal()"
+        >
+          ×
+        </button>
+      </header>
+
+      
+
+
+<form
+  class="address-form"
+  [formGroup]="addressForm"
+  (ngSubmit)="saveAddress()"
+  novalidate
+>
+  <!-- Address type -->
+  <label for="address-label">Address type</label>
+  <select id="address-label" formControlName="label">
+    <option value="home">Home</option>
+    <option value="work">Work</option>
+    <option value="other">Other</option>
+  </select>
+
+  <div class="form-grid">
+
+    <!-- Full name -->
+    <div class="address-field">
+      <label for="address-name">Full name</label>
+      <input
+        id="address-name"
+        type="text"
+        maxlength="80"
+        placeholder="Enter your full name"
+        formControlName="recipientName"
+        autocomplete="name"
+      />
+      @if (fieldInvalid('recipientName')) {
+        <span class="profile-field-error">
+          {{ fieldError('recipientName') }}
+        </span>
+      }
+    </div>
+
+    <!-- Mobile number -->
+    <div class="address-field">
+      <label for="address-mobile">Mobile number</label>
+      <input
+        id="address-mobile"
+        type="tel"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="10-digit mobile number"
+        formControlName="mobileNumber"
+        autocomplete="tel"
+      />
+      @if (fieldInvalid('mobileNumber')) {
+        <span class="profile-field-error">
+          {{ fieldError('mobileNumber') }}
+        </span>
+      }
+    </div>
+
+    <!-- House / building -->
+    <div class="address-field">
+      <label for="address-building">House / building</label>
+      <input
+        id="address-building"
+        type="text"
+        maxlength="20"
+        placeholder="House name or number"
+        formControlName="addressLine1"
+        autocomplete="address-line1"
+      />
+      @if (fieldInvalid('addressLine1')) {
+        <span class="profile-field-error">
+          {{ fieldError('addressLine1') }}
+        </span>
+      }
+    </div>
+
+    <!-- Street / locality -->
+    <div class="address-field">
+      <label for="address-street">Street / locality</label>
+      <input
+        id="address-street"
+        type="text"
+        maxlength="15"
+        placeholder="Street or locality"
+        formControlName="addressLine2"
+        autocomplete="address-line2"
+      />
+      @if (fieldInvalid('addressLine2')) {
+        <span class="profile-field-error">
+          {{ fieldError('addressLine2') }}
+        </span>
+      }
+    </div>
+
+    <!-- City -->
+    <div class="address-field">
+      <label for="address-city">City</label>
+      <input
+        id="address-city"
+        type="text"
+        maxlength="15"
+        placeholder="Enter city"
+        formControlName="city"
+        autocomplete="address-level2"
+      />
+      @if (fieldInvalid('city')) {
+        <span class="profile-field-error">
+          {{ fieldError('city') }}
+        </span>
+      }
+    </div>
+
+    <!-- State -->
+    <div class="address-field">
+      <label for="address-state">State</label>
+      <select
+        id="address-state"
+        formControlName="state"
+        autocomplete="address-level1"
+      >
+        <option value="" disabled>Select state</option>
+        @for (state of indianStates; track state) {
+          <option [value]="state">{{ state }}</option>
+        }
+      </select>
+
+      @if (fieldInvalid('state')) {
+        <span class="profile-field-error">
+          {{ fieldError('state') }}
+        </span>
+      }
+    </div>
+
+    <!-- PIN code -->
+    <div class="address-field">
+      <label for="address-pin">PIN code</label>
+      <input
+        id="address-pin"
+        type="text"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="6-digit PIN code"
+        formControlName="postalCode"
+        autocomplete="postal-code"
+      />
+      @if (fieldInvalid('postalCode')) {
+        <span class="profile-field-error">
+          {{ fieldError('postalCode') }}
+        </span>
+      }
+    </div>
+
+    <!-- Landmark -->
+    <div class="address-field">
+      <label for="address-landmark">
+        Landmark <span>(optional)</span>
+      </label>
+      <input
+        id="address-landmark"
+        type="text"
+        maxlength="100"
+        placeholder="Nearby landmark"
+        formControlName="landmark"
+      />
+      @if (fieldInvalid('landmark')) {
+        <span class="profile-field-error">
+          {{ fieldError('landmark') }}
+        </span>
+      }
+    </div>
+
+  </div>
+
+  <!-- Default address -->
+  <label class="default-checkbox">
+    <input
+      type="checkbox"
+      formControlName="isDefault"
+    />
+    <span>Set as my default address</span>
+  </label>
+
+  <!-- Error message -->
+  @if (addressesError()) {
+    <p class="profile-message is-error" role="alert">
+      {{ addressesError() }}
+    </p>
+  }
+
+  <!-- Actions -->
+  <div class="dialog-actions">
+    <button
+      class="outline-button"
+      type="button"
+      (click)="closeAddressModal()"
+    >
+      CANCEL
+    </button>
+
+    <button
+      class="gold-button"
+      type="submit"
+      [disabled]="addressBusy()"
+      [attr.aria-busy]="addressBusy()"
+    >
+      {{
+        addressSaving()
+          ? 'SAVING…'
+          : editingAddressId()
+            ? 'SAVE CHANGES'
+            : 'SAVE ADDRESS'
+      }}
+    </button>
+  </div>
+</form>
+
+
+
+    </section>
+  </div>
+}
+
+<!-- Reusable Delete Address Confirmation Modal -->
+<app-confirm-modal
+  [open]="!!addressPendingDelete()"
+  title="REMOVE THIS ADDRESS?"
+  message="Are you sure you want to remove this saved address? This action cannot be undone."
+  [details]="pendingDeleteAddressDetails()"
+  confirmText="DELETE ADDRESS"
+  cancelText="CANCEL"
+  variant="danger"
+  (confirmed)="confirmDeleteAddress()"
+  (cancelled)="closeDeleteConfirmation()"
+/>
+
+<app-footer />

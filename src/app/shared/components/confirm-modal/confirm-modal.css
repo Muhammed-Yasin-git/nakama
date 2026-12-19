@@ -1,0 +1,151 @@
+
+:host {
+  display: contents;
+}
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+  animation: overlay-enter 180ms ease both;
+}
+
+.confirm-modal {
+  width: min(100%, 460px);
+  padding: 34px 32px 30px;
+  background: #111110;
+  border: 1px solid rgba(198, 166, 107, 0.48);
+  color: #f5f0e8;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  animation: modal-enter 220ms ease both;
+}
+
+.confirm-eyebrow {
+  display: block;
+  color: #c6a66b;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+}
+
+.confirm-modal h2 {
+  margin: 24px 0 16px;
+  font-size: clamp(22px, 4vw, 26px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.confirm-message {
+  margin: 0;
+  color: #a6a19a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.confirm-details {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid rgba(198, 166, 107, 0.2);
+  background: rgba(255, 255, 255, 0.015);
+  color: #d4cec2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.confirm-actions button {
+  min-height: 42px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.confirm-cancel {
+  border: 1px solid rgba(198, 166, 107, 0.4);
+  background: transparent;
+  color: #f5f0e8;
+}
+
+.confirm-cancel:hover {
+  border-color: #c6a66b;
+  color: #c6a66b;
+}
+
+.confirm-submit {
+  border: 1px solid #c6a66b;
+  background: #c6a66b;
+  color: #0b0b0c;
+}
+
+.confirm-submit.is-danger {
+  border-color: #8b2e2e;
+  background: #8b2e2e;
+  color: #f5f0e8;
+}
+
+.confirm-submit:hover {
+  filter: brightness(1.15);
+}
+
+.confirm-actions button:focus-visible {
+  outline: 2px solid #c6a66b;
+  outline-offset: 4px;
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .confirm-modal {
+    padding: 28px 22px 24px;
+  }
+
+  .confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .confirm-actions button {
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-overlay,
+  .confirm-modal {
+    animation: none;
+  }
+}

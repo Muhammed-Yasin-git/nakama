@@ -3,27 +3,55 @@
 @import 'tailwindcss';
 @import 'lenis/dist/lenis.css';
 
+
 :root {
-  --color-background: #0B0B0C;
+  --color-background: #0b0b0c;
   --color-surface: #151516;
-  --color-surface-secondary: #1C1B1A;
+  --color-surface-secondary: #1c1b1a;
 
-  --color-gold: #C6A66B;
-  --color-gold-border: #8C744D;
+  --color-gold: #c6a66b;
+  --color-gold-border: #8c744d;
 
-  --color-crimson: #8B2E2E;
-  --color-burgundy: #641F24;
+  --color-crimson: #8b2e2e;
+  --color-burgundy: #641f24;
 
-  --color-ivory: #F5F0E8;
-  --color-muted: #A6A19A;
+  --color-ivory: #f5f0e8;
+  --color-muted: #a6a19a;
 
-  --font-heading: Georgia, serif;
-  --font-body: Arial, sans-serif;
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Manrope', sans-serif;
 }
 
 html {
   background: var(--color-background);
   color: var(--color-ivory);
+  scrollbar-color: #8c744d #0b0b0c;
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #0b0b0c;
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 1px solid #0b0b0c;
+  border-radius: 999px;
+  background: #8c744d;
+  transition: background-color 180ms ease;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #c6a66b;
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
@@ -32,10 +60,338 @@ body {
   font-family: var(--font-body);
 }
 
+/* Catalogue-only controls and card details; its grid is scoped in NewArrivals. */
+.catalogue-mode .arrivals-heading {
+  margin-bottom: 28px;
+}
+.catalogue-count {
+  margin: 12px 0 0;
+  color: var(--color-gold);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+.catalogue-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.catalogue-search {
+  display: flex;
+  min-width: 0;
+  min-height: 46px;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid rgba(198, 166, 107, 0.25);
+  background: #151516;
+  color: #a6a19a;
+}
+.catalogue-search:focus-within {
+  border-color: #c6a66b;
+}
+.catalogue-search svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.catalogue-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f5f0e8;
+  font: 13px var(--font-body);
+}
+.catalogue-search input::placeholder {
+  color: #a6a19a;
+}
+.clear-search {
+  border: 0;
+  background: transparent;
+  color: #c6a66b;
+  font:
+    22px Manrope,
+    sans-serif;
+}
+.catalogue-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a6a19a;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+.catalogue-sort select {
+  min-height: 44px;
+  padding: 0 30px 0 12px;
+  border: 1px solid rgba(198, 166, 107, 0.25);
+  background: #151516;
+  color: #f5f0e8;
+  font: 12px var(--font-body);
+}
+.catalogue-mode .cover-art {
+  aspect-ratio: 2/3;
+}
+.catalogue-mode .cover-image {
+  object-fit: contain;
+  background: #151516;
+}
+.catalogue-mode .product-details {
+  align-content: start;
+}
+.saga-label {
+  grid-column: 1/-1;
+  width: max-content;
+  color: #c6a66b;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.saga-label:hover {
+  color: #f5f0e8;
+}
+.catalogue-mode .search-empty {
+  grid-column: 1/-1;
+}
+.new-arrivals .product-details {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.new-arrivals .product-prices {
+  grid-column: 1;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.stock-indicator.stock-indicator.stock-healthy {
+  color: #789875;
+}
+.stock-indicator.stock-indicator.stock-low {
+  color: #c58b68;
+}
+.stock-indicator.stock-indicator.stock-empty {
+  color: #b85c5c;
+}
+
+.new-arrivals.catalogue-mode .arrivals-heading {
+  align-items: center;
+}
+.new-arrivals.catalogue-mode .catalogue-heading .heading-copy {
+  min-width: 0;
+}
+.new-arrivals.catalogue-mode .catalogue-heading h2 {
+  margin-bottom: 0;
+}
+.catalogue-count {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.catalogue-count strong {
+  color: var(--color-gold);
+  font: 500 22px/1 var(--font-heading);
+  letter-spacing: 0;
+}
+.new-arrivals.catalogue-mode .catalogue-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, auto) minmax(190px, auto);
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.catalogue-search {
+  width: 100%;
+  flex: none;
+}
+.catalogue-sort,
+.catalogue-stock-filter {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.catalogue-sort select,
+.catalogue-stock-filter select {
+  min-width: 0;
+  flex: 1;
+  min-height: 46px;
+  padding: 0 30px 0 12px;
+  border: 1px solid rgba(198, 166, 107, 0.25);
+  background: var(--color-surface);
+  color: var(--color-ivory);
+  font: 12px var(--font-body);
+}
+.catalogue-sort select:focus-visible,
+.catalogue-stock-filter select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* All Mangas uses a normal-flow grid; the homepage keeps its horizontal track. */
+#new-arrivals.catalogue-mode {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: clamp(88px, 8vw, 124px) 0 clamp(72px, 7vw, 104px);
+}
+.new-arrivals.catalogue-mode .arrivals-container {
+  width: min(100% - 10%, 1400px);
+  min-width: 0;
+  margin-inline: auto;
+}
+.new-arrivals.catalogue-mode .arrivals-heading {
+  margin: 0 0 24px;
+}
+.new-arrivals.catalogue-mode .catalogue-controls {
+  margin-bottom: 20px;
+}
+.new-arrivals.catalogue-mode .product-viewport {
+  width: 100%;
+  overflow: visible;
+  margin: 0;
+  overscroll-behavior: auto;
+  scroll-snap-type: none;
+  scrollbar-width: none;
+}
+.new-arrivals.catalogue-mode .product-track {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 30px 28px;
+  padding: 0;
+  transform: none;
+  will-change: auto;
+}
+.new-arrivals.catalogue-mode .product-card {
+  width: auto;
+  min-width: 0;
+  flex: none;
+  scroll-snap-align: none;
+}
+.new-arrivals.catalogue-mode .collection-state {
+  grid-column: 1/-1;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .new-arrivals.catalogue-mode .product-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 22px;
+  }
+  .new-arrivals.catalogue-mode .catalogue-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, auto);
+    gap: 12px 16px;
+  }
+  .new-arrivals.catalogue-mode .catalogue-search {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 767px) {
+  #new-arrivals.catalogue-mode {
+    padding-block: 96px 72px;
+  }
+  .new-arrivals.catalogue-mode .arrivals-container {
+    width: min(100% - 32px, 640px);
+  }
+  .new-arrivals.catalogue-mode .arrivals-heading {
+    margin: 0 0 22px;
+  }
+  .new-arrivals.catalogue-mode .catalogue-heading {
+    align-items: flex-start;
+  }
+  .new-arrivals.catalogue-mode .catalogue-heading {
+    gap: 12px;
+  }
+  .new-arrivals.catalogue-mode .catalogue-heading h2 {
+    font-size: clamp(25px, 8vw, 32px);
+    white-space: nowrap;
+  }
+  .new-arrivals.catalogue-mode .catalogue-count {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+  .new-arrivals.catalogue-mode .catalogue-count strong {
+    font-size: 18px;
+  }
+  .new-arrivals.catalogue-mode .catalogue-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .new-arrivals.catalogue-mode .catalogue-search {
+    grid-column: 1/-1;
+  }
+  .new-arrivals.catalogue-mode .catalogue-sort,
+  .new-arrivals.catalogue-mode .catalogue-stock-filter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    white-space: normal;
+  }
+  .new-arrivals.catalogue-mode .catalogue-sort select,
+  .new-arrivals.catalogue-mode .catalogue-stock-filter select {
+    width: 100%;
+    padding-inline: 9px;
+  }
+  .new-arrivals.catalogue-mode .product-viewport {
+    width: 100%;
+    overflow: visible;
+  }
+  .new-arrivals.catalogue-mode .product-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+}
+@media (max-width: 767px) {
+  .new-arrivals.catalogue-mode .arrivals-heading {
+    align-items: center;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
 * {
   box-sizing: border-box;
 }
 
-button, a {
+button,
+a {
   cursor: pointer;
 }

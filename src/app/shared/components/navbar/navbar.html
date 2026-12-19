@@ -1,0 +1,345 @@
+﻿
+<header #navbar class="navbar">
+  <div class="navbar-container">
+
+    <!-- Brand -->
+    <a routerLink="/" class="brand" aria-label="NAKAMA Japanese Bookstore home">
+      <span class="brand-details">
+        <span class="brand-main">
+          <span class="brand-name">NAKAMA</span>
+          <span class="brand-divider"></span>
+          <span class="brand-japanese" lang="ja">仲間</span>
+        </span>
+
+        <span class="brand-subtitle" aria-label="Bookstore">
+          <span>B</span>
+          <span>O</span>
+          <span>O</span>
+          <span>K</span>
+          <span>S</span>
+          <span>T</span>
+          <span>O</span>
+          <span>R</span>
+          <span>E</span>
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Home
+      </a>
+
+      <a
+        routerLink="/sagas"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Explore by Saga
+      </a>
+
+      <a
+        routerLink="/products"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        All Mangas
+      </a>
+
+    </nav>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+
+      <!-- Search -->
+      <button
+        class="icon-button"
+        type="button"
+        aria-label="Search all mangas"
+        (click)="navigateToCatalogueSearch()"
+      >
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+      </button>
+
+      @if (authService.isAuthenticated()) {
+
+        <!-- Wishlist -->
+        <a
+          routerLink="/wishlist"
+          class="icon-button wishlist-button"
+          [attr.aria-label]="'Wishlist, ' + wishlistCount() + ' saved items'"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M20.8 8.8c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"></path>
+          </svg>
+
+          @if (wishlistCount() > 0) {
+            <span class="nav-count">{{ wishlistCount() }}</span>
+          }
+        </a>
+
+        <!-- Cart -->
+        <a
+          routerLink="/cart"
+          class="icon-button cart-button"
+          [attr.aria-label]="'Cart, ' + cartCount() + ' items'"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h2l2.5 12h11L21 7H6"></path>
+            <circle cx="9" cy="19" r="1"></circle>
+            <circle cx="18" cy="19" r="1"></circle>
+          </svg>
+
+          @if (cartCount() > 0) {
+            <span class="nav-count">{{ cartCount() }}</span>
+          }
+        </a>
+
+      }
+
+      <!-- Profile -->
+      <button
+        class="icon-button profile-action"
+        type="button"
+        aria-label="Profile"
+        [attr.aria-haspopup]="authService.isAuthenticated() ? 'menu' : 'dialog'"
+        [attr.aria-expanded]="authService.isAuthenticated() ? accountMenuOpen() : authService.authModalOpen()"
+        (click)="openProfile($event)"
+      >
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21a8 8 0 0 1 16 0"></path>
+        </svg>
+      </button>
+
+      <!-- Account Menu -->
+      @if (authService.isAuthenticated() && accountMenuOpen()) {
+        <div class="account-menu" role="menu" aria-label="Account menu">
+
+          <span class="account-menu-username">
+            {{ authService.currentUser()?.username }}
+          </span>
+
+          <a
+            routerLink="/profile"
+            role="menuitem"
+            (click)="accountMenuOpen.set(false)"
+          >
+            MY PROFILE
+          </a>
+
+          <button
+            type="button"
+            role="menuitem"
+            (click)="logout()"
+          >
+            LOG OUT
+          </button>
+
+        </div>
+      }
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        class="menu-toggle"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        [attr.aria-label]="isMenuOpen() ? 'Close navigation' : 'Open navigation'"
+        aria-controls="mobile-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Backdrop -->
+  <button
+    class="mobile-nav-backdrop"
+    [class.is-open]="isMenuOpen()"
+    type="button"
+    aria-label="Close navigation menu"
+    tabindex="-1"
+    [attr.aria-hidden]="isMenuOpen() ? null : 'true'"
+    [attr.inert]="isMenuOpen() ? null : ''"
+    (click)="closeMenu()"
+  ></button>
+
+  <!-- Mobile Navigation -->
+  <nav
+    #mobileNavigation
+    id="mobile-navigation"
+    class="mobile-nav"
+    [class.is-open]="isMenuOpen()"
+    [attr.aria-hidden]="isMenuOpen() ? null : 'true'"
+    [attr.inert]="isMenuOpen() ? null : ''"
+  >
+
+    <a
+      class="mobile-nav-link"
+      routerLink="/"
+      fragment="home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      (click)="closeMenu()"
+    >
+      <span class="mobile-nav-mark" aria-hidden="true">01</span>
+      <span class="mobile-nav-text">Home</span>
+      <span class="mobile-nav-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+
+    <a
+      class="mobile-nav-link"
+      routerLink="/sagas"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: false }"
+      ariaCurrentWhenActive="page"
+      (click)="closeMenu()"
+    >
+      <span class="mobile-nav-mark" aria-hidden="true">02</span>
+      <span class="mobile-nav-text">Explore by Saga</span>
+      <span class="mobile-nav-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+
+    <a
+      class="mobile-nav-link"
+      routerLink="/products"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      (click)="closeMenu()"
+    >
+      <span class="mobile-nav-mark" aria-hidden="true">03</span>
+      <span class="mobile-nav-text">All Mangas</span>
+      <span class="mobile-nav-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+
+    <a
+      class="mobile-nav-link"
+      href="/#best-sellers"
+      (click)="closeMenu()"
+    >
+      <span class="mobile-nav-mark" aria-hidden="true">04</span>
+      <span class="mobile-nav-text">Best Sellers</span>
+      <span class="mobile-nav-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+
+  </nav>
+</header>
+
+<!-- =========================================
+     LOGOUT CONFIRMATION MODAL
+========================================= -->
+
+@if (logoutModalOpen()) {
+  <div
+    class="logout-overlay"
+    (click)="cancelLogout()"
+  >
+    <section
+      class="logout-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="logout-title"
+      aria-describedby="logout-description"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- Close Button -->
+      <button
+        class="logout-close"
+        type="button"
+        aria-label="Close confirmation"
+        (click)="cancelLogout()"
+      >
+        &times;
+      </button>
+
+      <!-- Logout Icon -->
+      <div class="logout-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M10 17l5-5-5-5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M15 12H3"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+
+          <path
+            d="M12 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Modal Content -->
+      <span class="logout-eyebrow">
+        ACCOUNT SESSION
+      </span>
+
+      <h2 id="logout-title">
+        Leaving so soon?
+      </h2>
+
+      <p id="logout-description">
+        Are you sure you want to log out of your NAKAMA account?
+      </p>
+
+      <!-- Modal Actions -->
+      <div class="logout-actions">
+
+        <button
+          class="logout-cancel"
+          type="button"
+          (click)="cancelLogout()"
+        >
+          Stay signed in
+        </button>
+
+        <button
+          class="logout-confirm"
+          type="button"
+          (click)="confirmLogout()"
+        >
+          Log out
+        </button>
+
+      </div>
+
+      <!-- Footer -->
+      <span class="logout-footer">
+        YOUR NEXT CHAPTER AWAITS.
+      </span>
+
+    </section>
+  </div>
+}

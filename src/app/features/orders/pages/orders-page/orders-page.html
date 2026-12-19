@@ -1,0 +1,43 @@
+<app-navbar />
+<main class="orders-page">
+  <div class="orders-container">
+    <a class="orders-back" routerLink="/products">← CONTINUE SHOPPING</a>
+    <header class="orders-heading">
+      <span class="orders-eyebrow">YOUR NAKAMA ACCOUNT</span>
+      <h1>MY ORDERS</h1>
+      <p>Your stories, gathered in one place.</p>
+    </header>
+
+    @if (status() === 'loading' || status() === 'idle') {
+      <p class="orders-state" role="status">Loading your orders…</p>
+    } @else if (status() === 'error') {
+      <section class="orders-state orders-error" role="alert"><p>{{ error() }}</p><button type="button" (click)="retry()">TRY AGAIN</button></section>
+    } @else if (!orders().length) {
+      <section class="orders-empty"><span class="orders-eyebrow">NO CHAPTERS JUST YET</span><h2>Your orders will appear here.</h2><p>When you find your next volume, we’ll keep its details close.</p><a routerLink="/products">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></a></section>
+    } @else {
+      <section class="order-list" aria-label="Your orders">
+        @for (order of orders(); track order.id) {
+          <article class="order-card">
+            <div class="order-card-top">
+              <div><span class="orders-eyebrow">ORDER NUMBER</span><h2>{{ order.orderNumber }}</h2><p class="order-date">{{ order.createdAt | date:'d MMMM y' }}</p></div>
+              <span class="order-status" [class.cancelled]="order.status === 'cancelled'">{{ order.status | uppercase }}</span>
+            </div>
+            <div class="order-card-bottom">
+              <div class="order-thumbnails" aria-label="Ordered manga thumbnails">
+                @for (item of order.items.slice(0, 4); track item.productId) {
+                  @if (item.coverImage) { <img [src]="item.coverImage" [alt]="item.title + ' cover'" /> }
+                  @else { <span class="thumbnail-placeholder" aria-hidden="true">N</span> }
+                }
+                @if (order.items.length > 4) { <span class="thumbnail-more">+{{ order.items.length - 4 }}</span> }
+              </div>
+              <div class="order-summary"><span>{{ itemCount(order) }} {{ itemCount(order) === 1 ? 'ITEM' : 'ITEMS' }}</span><span>{{ paymentLabel(order) }} · {{ order.payment.status | uppercase }}</span></div>
+              <strong class="order-total">{{ order.total | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>
+              <a class="view-order" [routerLink]="['/orders', order.id]">VIEW DETAILS <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </div>
+</main>
+<app-footer />

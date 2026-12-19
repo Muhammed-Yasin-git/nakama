@@ -1,0 +1,300 @@
+:host {
+  position: fixed;
+  z-index: 11000;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.auth-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 3, 4, 0.76);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.auth-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.auth-modal-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(250px, 38%) minmax(0, 1fr);
+  width: min(900px, 100%);
+  min-height: 440px;
+  max-height: min(560px, calc(100dvh - 48px));
+  overflow: hidden;
+  border: 1px solid rgba(198, 166, 107, 0.58);
+  background: #0b0b0c;
+  color: #f5f0e8;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.44);
+  opacity: 1;
+  transform: none;
+}
+
+.auth-modal-artwork {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  background-color: #0b0b0c;
+  background-image: url('/images/auth-modal-image.png');
+  background-position: left center;
+  background-size: cover;
+}
+
+.auth-modal-artwork::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 54%, rgba(11, 11, 12, 0.58) 82%, #0b0b0c 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.auth-modal-content {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px clamp(36px, 6vw, 72px);
+  text-align: left;
+}
+
+.auth-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a6a19a;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.auth-modal-close:hover {
+  border-color: rgba(198, 166, 107, 0.35);
+  color: #c6a66b;
+}
+
+.auth-modal-close:focus-visible,
+.auth-modal-actions button:focus-visible {
+  outline: 2px solid #c6a66b;
+  outline-offset: 4px;
+}
+
+.auth-modal-close svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.auth-modal-eyebrow {
+  color: #c6a66b;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.auth-modal-dialog h2 {
+  margin: 13px 0 8px;
+  color: #f5f0e8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.auth-modal-dialog p {
+  margin: 0;
+  color: #a6a19a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.auth-modal-actions {
+  display: grid;
+  gap: 11px;
+  margin-top: 29px;
+}
+
+.auth-modal-actions button {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 46px 0 18px;
+  border: 1px solid rgba(220, 195, 143, 0.72);
+  border-radius: 3px;
+  background: #c6a66b;
+  color: #0b0b0c;
+  font-family: var(--font-body, sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease,
+    box-shadow 240ms ease, transform 160ms ease;
+}
+
+.auth-modal-actions button::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: 55%;
+  background: linear-gradient(105deg, transparent 8%, rgba(255, 255, 255, 0.19) 48%, transparent 88%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-125%);
+  transition: transform 380ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.auth-modal-actions button:hover::before {
+  transform: translateX(230%);
+}
+
+.auth-modal-actions button > span,
+.auth-modal-actions button > svg {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-modal-actions button:hover {
+  background: #d1b77f;
+  border-color: #dec38f;
+  box-shadow: 0 5px 16px rgba(198, 166, 107, 0.14);
+}
+
+.auth-modal-actions button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.auth-modal-actions .auth-modal-secondary {
+  border-color: #c6a66b;
+  background: #0b0b0c;
+  color: #f5f0e8;
+}
+
+.auth-modal-actions .auth-modal-secondary:hover {
+  border-color: #c6a66b;
+  background: #c6a66b;
+  color: #0b0b0c;
+  box-shadow: 0 5px 16px rgba(198, 166, 107, 0.12);
+}
+
+.auth-modal-actions button > .auth-modal-arrow {
+  position: absolute;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  transition: transform 240ms ease;
+}
+
+.auth-modal-actions button:hover .auth-modal-arrow {
+  transform: translateX(3px);
+}
+
+.auth-modal-intent {
+  margin-top: 18px !important;
+  color: #c6a66b !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 640px) {
+  .auth-modal-backdrop {
+    place-items: start center;
+    padding: 16px;
+  }
+
+  .auth-modal-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(440px, 100%);
+    min-height: 0;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+  }
+
+  .auth-modal-artwork {
+    height: clamp(150px, 30vh, 210px);
+    min-height: 0;
+    background-position: center 43%;
+  }
+
+  .auth-modal-artwork::after {
+    background: linear-gradient(180deg, transparent 48%, rgba(11, 11, 12, 0.42) 75%, #0b0b0c 100%);
+  }
+
+  .auth-modal-content {
+    padding: 22px 26px 28px;
+  }
+
+  .auth-modal-close {
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+  }
+
+  .auth-modal-dialog h2 {
+    margin-top: 10px;
+  }
+
+  .auth-modal-actions {
+    margin-top: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-modal-backdrop {
+    padding: 10px;
+  }
+
+  .auth-modal-dialog {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .auth-modal-content {
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-modal-close,
+  .auth-modal-actions button,
+  .auth-modal-actions button::before,
+  .auth-modal-arrow {
+    transition-duration: 0.01ms;
+  }
+
+  .auth-modal-actions button:hover::before {
+    transform: translateX(-125%);
+  }
+
+  .auth-modal-actions button:hover .auth-modal-arrow {
+    transform: none;
+  }
+}

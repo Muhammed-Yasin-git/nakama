@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.cinematic-intro {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #050505;
+  color: #f5f0e8;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cinematic-intro.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cinematic-wordmark {
+  display: block;
+  padding-left: 0.14em;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 15vw, 16rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 0.9;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}

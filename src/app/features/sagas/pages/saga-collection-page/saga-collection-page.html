@@ -1,0 +1,225 @@
+
+<app-navbar />
+
+<main class="saga-page">
+  <div class="saga-page-container">
+    <a class="saga-back" routerLink="/">&#8592; ALL SAGAS</a>
+
+    @if (loading()) {
+      <p class="saga-page-state" role="status">
+        Loading this saga&hellip;
+      </p>
+    } @else if (error()) {
+      <section class="saga-page-state" role="alert">
+        <h1>COLLECTION UNAVAILABLE</h1>
+        <p>
+          We couldn’t load this saga right now.
+          Please return and try again.
+        </p>
+        <a routerLink="/">BACK TO NAKAMA</a>
+      </section>
+    } @else if (notFound() || !saga()) {
+      <section class="saga-page-state" role="status">
+        <h1>SAGA NOT FOUND</h1>
+        <p>
+          This collection does not exist or is no longer available.
+        </p>
+        <a routerLink="/">EXPLORE THE SAGAS</a>
+      </section>
+    } @else {
+      <!-- Saga introduction -->
+      <header class="saga-page-heading">
+        <div class="saga-page-artwork">
+          @if (saga()!.coverImage) {
+            <img
+              [src]="saga()!.coverImage!"
+              [alt]="saga()!.name + ' artwork'"
+            />
+          } @else {
+            <div
+              class="saga-page-placeholder"
+              role="img"
+              [attr.aria-label]="
+                saga()!.name + ' artwork unavailable'
+              "
+            >
+              {{ saga()!.name }}
+            </div>
+          }
+        </div>
+
+        <div class="saga-page-copy">
+          <span class="saga-page-eyebrow">
+            ONE PIECE MANGA COLLECTION
+          </span>
+
+          <h1>{{ saga()!.name }}</h1>
+
+          <p>{{ saga()!.description }}</p>
+
+          <span class="saga-volume-count">
+            {{ products().length }} VOLUMES IN THIS COLLECTION
+          </span>
+        </div>
+      </header>
+
+      <!-- Saga manga collection -->
+      <section
+        class="saga-products"
+        aria-labelledby="saga-products-title"
+      >
+        <div class="saga-products-heading">
+          <div class="saga-products-title-group">
+
+            <h2 id="saga-products-title">
+              Related Volumes
+            </h2>
+          </div>
+
+          <span class="saga-products-count">
+            {{ products().length }} VOLUMES
+          </span>
+        </div>
+
+        @if (productsError()) {
+          <p class="saga-page-state" role="alert">
+            We couldn’t load the volumes for this saga.
+          </p>
+        } @else if (products().length === 0) {
+          <p class="saga-page-state" role="status">
+            No volumes are listed for this saga yet.
+          </p>
+        } @else {
+          <div class="saga-product-grid">
+            @for (product of products(); track product.id) {
+              <article
+                class="saga-product-card"
+                role="link"
+                tabindex="0"
+                [attr.aria-label]="
+                  'View details for ' + product.title
+                "
+                (click)="viewProduct(product.id)"
+                (keydown.enter)="viewProduct(product.id)"
+                (keydown.space)="
+                  $event.preventDefault();
+                  viewProduct(product.id)
+                "
+              >
+                <!-- Product cover -->
+                <div class="saga-product-cover">
+                  @if (
+                    product.coverImage &&
+                    !failedCovers().has(product.id)
+                  ) {
+                    <img
+                      [src]="product.coverImage"
+                      [alt]="product.title + ' cover'"
+                      loading="lazy"
+                      (error)="onCoverError(product.id)"
+                    />
+                  } @else {
+                    <div class="saga-cover-placeholder">
+                      <span>ONE PIECE</span>
+                      <small>VOL. {{ product.volume }}</small>
+                    </div>
+                  }
+
+                  <span class="saga-discount">
+                    {{ product.discountPercent }}% OFF
+                  </span>
+
+                  <button
+                    class="saga-wishlist"
+                    type="button"
+                    [class.is-active]="isWishlisted(product.id)"
+                    [attr.aria-pressed]="
+                      isWishlisted(product.id)
+                    "
+                    [attr.aria-label]="
+                      isWishlisted(product.id)
+                        ? 'Remove from wishlist'
+                        : 'Add to wishlist'
+                    "
+                    (click)="
+                      toggleWishlist(product, $event);
+                      $event.stopPropagation()
+                    "
+                  >
+                    ♥
+                  </button>
+                </div>
+
+                <!-- Product details -->
+                <div class="saga-product-details">
+                  <h3>{{ product.title }}</h3>
+
+                  <div class="saga-price-line">
+                    <s>
+                      {{
+                        product.originalPrice
+                          | currency:'INR':'symbol':'1.0-0':'en-IN'
+                      }}
+                    </s>
+
+                    <strong>
+                      {{
+                        product.price
+                          | currency:'INR':'symbol':'1.0-0':'en-IN'
+                      }}
+                    </strong>
+                  </div>
+
+                  <span
+                    class="saga-stock stock-indicator"
+                    [class.stock-healthy]="
+                      (product.stock | stockStatus).tone === 'healthy'
+                    "
+                    [class.stock-low]="
+                      (product.stock | stockStatus).tone === 'low'
+                    "
+                    [class.stock-empty]="
+                      (product.stock | stockStatus).tone === 'empty'
+                    "
+                  >
+                    {{ (product.stock | stockStatus).label }}
+                  </span>
+
+                  <!-- Product actions -->
+                  <div class="saga-product-actions">
+                    <button
+                      type="button"
+                      (click)="
+                        handleCartAction(product, $event);
+                        $event.stopPropagation()
+                      "
+                    >
+                      {{
+                        cartQuantity(product.id) > 0
+                          ? 'GO TO CART'
+                          : 'ADD TO CART'
+                      }}
+                    </button>
+
+                    <button
+                      type="button"
+                      [disabled]="product.stock <= 0"
+                      (click)="
+                        buyNow(product, $event);
+                        $event.stopPropagation()
+                      "
+                    >
+                      BUY NOW
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  </div>
+</main>
+
+<app-footer />

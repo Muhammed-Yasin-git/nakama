@@ -1,0 +1,625 @@
+
+:host {
+  display: block;
+}
+
+.saga-discovery {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding-block: clamp(18px, 4svh, 54px);
+  background: var(--color-background, #0b0b0c);
+  font-family: var(--font-body);
+}
+
+.saga-container {
+  width: min(100% - 14%, 1280px);
+  margin: 0 auto;
+}
+
+.saga-heading {
+  margin-bottom: clamp(18px, 3svh, 38px);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--color-gold, #c6a66b);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2.4px;
+}
+
+.kicker-line {
+  width: 25px;
+  height: 1px;
+  background: var(--color-gold-border, #8c744d);
+}
+
+h2 {
+  margin: 17px 0 10px;
+  color: var(--color-ivory, #f5f0e8);
+  font-family: var(--font-heading);
+  font-size: clamp(30px, min(5.4vw, 7.5svh), 70px);
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1;
+}
+
+.mobile-heading-break {
+  display: none;
+}
+
+.saga-viewport {
+  overflow: hidden;
+}
+
+.saga-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: clamp(18px, 2.2vw, 30px);
+  will-change: transform;
+}
+
+.saga-card {
+  position: relative;
+  display: block;
+  width: clamp(210px, min(24vw, 37svh), 330px);
+  flex: 0 0 auto;
+  color: inherit;
+  outline: none;
+  text-decoration: none;
+}
+
+.saga-card::before {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--color-gold, #c6a66b);
+  content: '';
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saga-poster {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  place-items: center;
+  overflow: hidden;
+  background: #151516;
+  isolation: isolate;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 440ms ease;
+}
+
+.saga-poster::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid rgba(198, 166, 107, 0.16);
+  content: '';
+  pointer-events: none;
+  transition: border-color 360ms ease, box-shadow 360ms ease;
+}
+
+.saga-image-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.saga-image-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.saga-poster img,
+.poster-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.saga-poster img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  transition:
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms ease;
+}
+
+.poster-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: rgba(198, 166, 107, 0.72);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.poster-placeholder-error {
+  background: linear-gradient(145deg, #292725, #151516 75%);
+}
+
+.poster-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 18%, rgba(0, 0, 0, 0.78) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.saga-card-info {
+  position: absolute;
+  z-index: 3;
+  right: 20px;
+  bottom: 22px;
+  left: 20px;
+  display: grid;
+  gap: 8px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 360ms ease,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 360ms;
+  pointer-events: none;
+}
+
+.saga-card-info h3 {
+  margin: 0;
+  color: var(--color-ivory, #f5f0e8);
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.saga-card-info p {
+  margin: 0;
+  color: rgba(245, 240, 232, 0.88);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.explore-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-gold, #c6a66b);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  opacity: 1;
+  transform: none;
+}
+
+.explore-arrow {
+  color: var(--color-gold, #c6a66b);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.saga-card:focus-visible .saga-poster {
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.35);
+}
+
+.saga-card:hover::before,
+.saga-card:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.saga-card:focus-visible .poster-scrim,
+.saga-card:focus-visible .saga-card-info {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.saga-card:focus-visible .saga-poster img {
+  filter: brightness(0.56);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .saga-card:hover .saga-poster {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.35);
+  }
+
+  .saga-card:hover .saga-poster img {
+    filter: brightness(0.56);
+  }
+
+  .saga-card:hover .poster-scrim,
+  .saga-card:hover .saga-card-info {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .saga-card:hover .saga-card-info p {
+    transition-delay: 70ms;
+  }
+
+  .saga-card:hover .explore-indicator {
+    transition-delay: 110ms;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 769px) {
+  .saga-heading {
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: clamp(26px, min(5.4vw, 6.5svh), 46px);
+  }
+}
+
+.saga-state {
+  margin: 0;
+  color: var(--color-muted, #a6a19a);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.retry-link {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-gold-border, #8c744d);
+  background: transparent;
+  color: var(--color-gold, #c6a66b);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.retry-link:focus-visible {
+  outline: 2px solid var(--color-gold, #c6a66b);
+  outline-offset: 5px;
+}
+
+@media (max-width: 1024px) {
+  .saga-container {
+    width: min(100% - 10%, 1280px);
+  }
+
+  .saga-card {
+    width: clamp(240px, 31vw, 300px);
+  }
+}
+
+@media (max-height: 520px) and (min-width: 769px) and (max-width: 1024px) {
+  .saga-card {
+    width: clamp(150px, min(31vw, 30svh), 210px);
+  }
+}
+
+@media (max-width: 768px) {
+  .saga-discovery {
+    min-height: 0;
+    padding: 82px 0 86px;
+  }
+
+  .saga-container {
+    width: 100%;
+  }
+
+  .saga-heading {
+    margin: 0 7% 30px;
+  }
+
+  h2 {
+    font-size: clamp(36px, 8vw, 54px);
+  }
+
+  .saga-viewport {
+    width: 86%;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .saga-track {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .saga-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .saga-card:focus-visible {
+    outline: 1px solid var(--color-gold-border, #8c744d);
+    outline-offset: 4px;
+  }
+}
+
+/* Full Saga Catalogue */
+.saga-discovery.is-catalogue {
+  display: block;
+  min-height: 100svh;
+  padding: 40px 0 70px;
+}
+
+.is-catalogue .saga-track {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 34px);
+}
+
+.is-catalogue .saga-card {
+  width: auto;
+  flex: initial;
+  opacity: 1;
+  filter: none;
+}
+
+.saga-view-all {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  border: 1px solid rgba(198, 166, 107, 0.42);
+  background: linear-gradient(155deg, #191817, #0f0f10 72%);
+  color: var(--color-ivory, #f5f0e8);
+  text-decoration: none;
+}
+
+.view-all-index {
+  margin-bottom: auto;
+  color: var(--color-gold, #c6a66b);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.view-all-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.05;
+}
+
+.view-all-arrow {
+  align-self: flex-end;
+  margin-top: 16px;
+  color: var(--color-gold, #c6a66b);
+  font-size: 24px;
+  transition: transform 240ms ease;
+}
+
+.saga-view-all:hover .view-all-arrow,
+.saga-view-all:focus-visible .view-all-arrow {
+  transform: translate(3px, -3px);
+}
+
+.saga-view-all:focus-visible {
+  outline: 2px solid var(--color-gold, #c6a66b);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .is-catalogue .saga-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .saga-view-all {
+    min-height: 0;
+    aspect-ratio: 0.72;
+    padding: 14px;
+  }
+
+  .view-all-title {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .is-catalogue .saga-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+  .saga-discovery {
+    display: block;
+    min-height: 0;
+  }
+
+  .saga-viewport {
+    overflow: visible;
+  }
+
+  .saga-track {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    will-change: auto;
+  }
+
+  .saga-card {
+    width: auto;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .saga-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saga-card,
+  .saga-poster,
+  .saga-poster::after,
+  .saga-image-inner img,
+  .saga-card-info p,
+  .explore-indicator,
+  .view-all-arrow {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile-heading-break {
+    display: inline;
+  }
+
+  h2 {
+    text-align: left;
+    line-height: 1.08;
+  }
+}
+
+@media (hover: none) and (max-width: 767px) {
+  .saga-card:active {
+    transform: scale(0.985);
+    transition: transform 150ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: none) and (max-width: 767px) {
+  .saga-card:active {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (hover: none) {
+  .saga-card .poster-scrim,
+  .saga-card .saga-card-info {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .saga-card:focus-visible .poster-scrim,
+  .saga-card:focus-visible .saga-card-info {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .saga-card .saga-poster img {
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saga-poster img,
+  .saga-card,
+  .saga-card::before,
+  .saga-poster,
+  .saga-poster::after,
+  .poster-scrim,
+  .saga-card-info,
+  .explore-indicator {
+    transition-duration: 0.01ms;
+  }
+}
+
+
+
+/* Saga Catalogue Pagination */
+.saga-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 48px auto 0;
+}
+
+.pagination-number,
+.pagination-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(198, 166, 107, 0.25);
+  border-radius: 0;
+  background: transparent;
+  color: #a6a19a;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    border-color 200ms ease;
+}
+
+.pagination-number:hover:not(.active),
+.pagination-arrow:hover:not(:disabled) {
+  border-color: #c6a66b;
+  color: #f5f0e8;
+}
+
+.pagination-number.active {
+  border-color: #c6a66b;
+  background: #c6a66b;
+  color: #0b0b0c;
+}
+
+.pagination-arrow {
+  color: #c6a66b;
+  font-size: 17px;
+}
+
+.pagination-arrow:disabled {
+  border-color: rgba(198, 166, 107, 0.1);
+  color: #55514a;
+  cursor: not-allowed;
+}
+
+.pagination-number:focus-visible,
+.pagination-arrow:focus-visible {
+  outline: 1px solid #c6a66b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .saga-pagination {
+    gap: 6px;
+    margin-top: 32px;
+  }
+
+  .pagination-number,
+  .pagination-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination-number,
+  .pagination-arrow {
+    transition-duration: 0.01ms;
+  }
+}

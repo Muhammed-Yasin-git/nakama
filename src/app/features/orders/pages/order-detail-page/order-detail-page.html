@@ -1,0 +1,85 @@
+<app-navbar />
+<main class="order-detail-page">
+  <div class="detail-container">
+    <a class="detail-back" routerLink="/orders">← MY ORDERS</a>
+    @if (detailStatus() === 'idle' || detailStatus() === 'loading') {
+      <p class="detail-state" role="status">Loading order details…</p>
+    } @else if (detailStatus() === 'error') {
+      <section class="detail-state" role="alert"><p>{{ detailError() }}</p><button class="detail-retry" type="button" (click)="retry()">TRY AGAIN</button><a routerLink="/orders">RETURN TO MY ORDERS</a></section>
+    } @else if (detailStatus() === 'not-found' || !order()) {
+      <section class="detail-state"><h1>ORDER NOT FOUND</h1><p>This order is unavailable in your account.</p><a routerLink="/orders">RETURN TO MY ORDERS</a></section>
+    } @else if (order(); as current) {
+      <header class="detail-heading">
+        <span class="detail-eyebrow">ORDER DETAILS</span>
+        <div class="detail-title-row"><div><h1>{{ current.orderNumber }}</h1><p>Placed {{ current.createdAt | date:'d MMMM y, h:mm a' }}</p></div><span class="detail-status" [class.cancelled]="current.status === 'cancelled'">{{ current.status | uppercase }}</span></div>
+      </header>
+
+      <div class="detail-layout">
+        <div class="detail-main">
+          <section class="detail-section">
+            <span class="detail-eyebrow">ITEMS</span>
+            <h2>YOUR VOLUMES</h2>
+            <div class="detail-items">
+              @for (item of current.items; track item.productId) {
+                <article class="detail-item">
+                  <div class="detail-cover">@if (item.coverImage) { <img [src]="item.coverImage" [alt]="item.title + ' cover'" /> } @else { <span>NAKAMA</span> }</div>
+                  <div class="detail-item-copy"><h3>{{ item.title }}</h3><p>Quantity {{ item.quantity }}</p><p>{{ item.finalUnitPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }} each</p></div>
+                  <strong>{{ item.lineTotal | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>
+                </article>
+              }
+            </div>
+          </section>
+
+          <section class="detail-section address-snapshot">
+            <span class="detail-eyebrow"> DELIVERY</span><h2>DELIVERY ADDRESS</h2>
+            <address><strong>{{ current.deliveryAddress.recipientName }}</strong><span>{{ current.deliveryAddress.addressLine1 }}</span>@if (current.deliveryAddress.addressLine2) { <span>{{ current.deliveryAddress.addressLine2 }}</span> }@if (current.deliveryAddress.landmark) { <span>Near {{ current.deliveryAddress.landmark }}</span> }<span>{{ current.deliveryAddress.city }}, {{ current.deliveryAddress.state }} {{ current.deliveryAddress.postalCode }}</span><span>{{ current.deliveryAddress.mobileNumber }}</span></address>
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <section class="detail-section">
+            <span class="detail-eyebrow"> PAYMENT</span><h2>PAYMENT DETAILS</h2>
+            <p class="payment-line"><span>Method</span><strong>{{ paymentLabel(current) }}</strong></p>
+            <p class="payment-line"><span>Status</span><strong>{{ current.payment.status | uppercase }}</strong></p>
+            @if (current.payment.method === 'upi' && current.status === 'cancelled') { <p class="demo-note">This was a simulated demo payment. Cancellation does not represent a real payment or refund.</p> }
+          </section>
+          <section class="detail-section total-section">
+            <span class="detail-eyebrow"> TOTAL</span><h2>PRICE SUMMARY</h2>
+            <p class="payment-line"><span>Original subtotal</span><span>{{ current.subtotal | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span></p>
+            <p class="payment-line"><span>Discount</span><span class="discount">−{{ current.discountTotal | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span></p>
+            <p class="payment-line"><span>Delivery</span><span>{{ current.deliveryCharge | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span></p>
+            <p class="payment-line final-total"><strong>ORDER TOTAL</strong><strong>{{ current.total | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong></p>
+          </section>
+          @if (current.cancellation) {
+            <section class="cancellation-record"><span class="detail-eyebrow">CANCELLATION</span><p>{{ current.cancellation.reason }}</p><small>{{ current.cancellation.cancelledAt | date:'d MMM y, h:mm a' }}</small></section>
+          }
+          @if (cancellationSuccessId() === current.id) { <p class="detail-feedback success" role="status">This order was cancelled. No refund has been initiated.</p> }
+          @if (cancellationError()) { <p class="detail-feedback" role="alert">{{ cancellationError() }}</p> }
+          @if (canCancel()) { <button class="cancel-order-button" type="button" (click)="startCancellation()" [disabled]="cancellationBusy()">CANCEL ORDER</button> }
+        </aside>
+      </div>
+    }
+  </div>
+</main>
+
+@if (cancelDialogOpen()) {
+  <div class="cancel-backdrop" (click)="closeCancellation()" (keydown.escape)="closeCancellation()">
+    <section class="cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-title" (click)="$event.stopPropagation()">
+      <span class="detail-eyebrow">ORDER CANCELLATION</span>
+      @if (!reviewCancellation()) {
+        <h2 id="cancel-title">WHY ARE YOU CANCELLING?</h2>
+        <label for="cancel-reason">Cancellation reason</label>
+        <textarea id="cancel-reason" [formControl]="cancellationReason" maxlength="500" rows="4"></textarea>
+        @if (cancellationReason.touched && !cancellationReason.value.trim()) { <small class="reason-error">Please enter a reason.</small> }
+        <div class="cancel-actions"><button type="button" class="cancel-secondary" (click)="closeCancellation()">KEEP ORDER</button><button type="button" class="cancel-primary" (click)="continueCancellation()">REVIEW CANCELLATION</button></div>
+      } @else {
+        <h2 id="cancel-title">CONFIRM CANCELLATION</h2>
+        <p>This will cancel <strong>{{ order()?.orderNumber }}</strong>.</p><p class="reason-review">{{ cancellationReason.value }}</p>
+        @if (order()?.payment?.method === 'upi') { <p class="demo-note">This demo UPI payment is simulated. Cancellation does not initiate a real refund.</p> }
+        @if (cancellationError()) { <p class="detail-feedback" role="alert">{{ cancellationError() }}</p> }
+        <div class="cancel-actions"><button type="button" class="cancel-secondary" (click)="reviewCancellation.set(false)" [disabled]="cancellationBusy()">GO BACK</button><button type="button" class="cancel-primary" (click)="confirmCancellation()" [disabled]="cancellationBusy()">{{ cancellationBusy() ? 'CANCELLING…' : 'CONFIRM CANCELLATION' }}</button></div>
+      }
+    </section>
+  </div>
+}
+<app-footer />

@@ -1,0 +1,584 @@
+
+<app-navbar />
+
+<main class="checkout-page">
+  <div class="checkout-container">
+    <a class="checkout-back" routerLink="/cart">&#8592; BACK TO CART</a>
+
+    <header class="checkout-heading">
+      <span class="checkout-eyebrow">A FEW DETAILS BEFORE THE NEXT CHAPTER</span>
+      <h1>CHECKOUT</h1>
+    </header>
+
+    @if (checkoutMessage()) {
+      <p class="checkout-feedback" role="alert">{{ checkoutMessage() }}</p>
+    }
+
+    @if (localError()) {
+      <p class="checkout-feedback" role="alert">{{ localError() }}</p>
+    }
+
+    <div class="checkout-layout">
+      <div class="checkout-main">
+
+        <section class="checkout-section" aria-labelledby="delivery-heading">
+          <div class="section-heading">
+            <div>
+              <span class="checkout-eyebrow"> DELIVERY</span>
+              <h2 id="delivery-heading">DELIVERY ADDRESS</h2>
+            </div>
+
+            @if (canAddAddress()) {
+              <button
+                class="text-action"
+                type="button"
+                (click)="openAddressEditor()"
+                [disabled]="checkoutBusy()"
+              >
+                + ADD ADDRESS
+              </button>
+            }
+          </div>
+
+          @if (addressesStatus() === 'loading' || addressesStatus() === 'idle') {
+            <p class="section-state" role="status">
+              Loading saved addresses…
+            </p>
+          } @else if (addressesStatus() === 'error') {
+            <div class="section-state" role="alert">
+              <p>{{ addressesError() }}</p>
+              <button class="text-action" type="button" (click)="retryAddresses()">
+                TRY AGAIN
+              </button>
+            </div>
+          } @else if (!addresses().length) {
+            <div class="address-empty">
+              <p>No delivery addresses saved yet.</p>
+              <span>Add an address to continue to payment.</span>
+              <button
+                class="gold-button"
+                type="button"
+                (click)="openAddressEditor()"
+              >
+                ADD DELIVERY ADDRESS
+              </button>
+            </div>
+          } @else {
+            @if (addressLimitReached()) {
+              <p class="address-limit-note" role="status">
+                You currently have {{ addresses().length }} saved addresses.
+                The limit is two; edit an existing address to replace its details.
+              </p>
+            }
+
+            <div class="address-options" role="radiogroup" aria-label="Choose a delivery address">
+              @for (address of addresses(); track address.id) {
+                <article
+                  class="address-option"
+                  [class.is-selected]="selectedAddressId() === address.id"
+                >
+                  <label class="address-choice">
+                    <input
+                      type="radio"
+                      name="delivery-address"
+                      [value]="address.id"
+                      [checked]="selectedAddressId() === address.id"
+                      (change)="selectAddress(address.id)"
+                      [disabled]="checkoutBusy()"
+                    />
+
+                    <span class="address-option-content">
+                      <span class="address-title">
+                        {{ address.recipientName }}
+                        <small>{{ address.label | uppercase }}</small>
+
+                        @if (address.isDefault) {
+                          <small class="default-label">DEFAULT</small>
+                        }
+                      </span>
+
+                      <span>
+                        {{ address.addressLine1 }}, {{ address.addressLine2 }}
+                      </span>
+
+                      @if (address.landmark) {
+                        <span>Near {{ address.landmark }}</span>
+                      }
+
+                      <span>
+                        {{ address.city }}, {{ address.state }}
+                        {{ address.postalCode }} · {{ address.mobileNumber }}
+                      </span>
+                    </span>
+                  </label>
+
+                  <button
+                    class="edit-address"
+                    type="button"
+                    (click)="openAddressEditor(address)"
+                    [disabled]="checkoutBusy()"
+                  >
+                    EDIT
+                  </button>
+                </article>
+              }
+            </div>
+          }
+        </section>
+
+        <section class="checkout-section payment-section" aria-labelledby="payment-heading">
+          <div class="section-heading">
+            <div>
+              <span class="checkout-eyebrow"> PAYMENT</span>
+              <h2 id="payment-heading">PAYMENT METHOD</h2>
+            </div>
+          </div>
+
+          <div class="payment-options">
+            <label class="payment-option" [class.is-selected]="paymentMethod() === 'cod'">
+              <input
+                type="radio"
+                name="payment-method"
+                [checked]="paymentMethod() === 'cod'"
+                (change)="setPaymentMethod('cod')"
+                [disabled]="checkoutBusy()"
+              />
+
+              <span>
+                <strong>CASH ON DELIVERY</strong>
+                <small>Pay when your order arrives.</small>
+              </span>
+            </label>
+
+            <label class="payment-option" [class.is-selected]="paymentMethod() === 'upi'">
+              <input
+                type="radio"
+                name="payment-method"
+                [checked]="paymentMethod() === 'upi'"
+                (change)="setPaymentMethod('upi')"
+                [disabled]="checkoutBusy()"
+              />
+
+              <span>
+                <strong>DEMO UPI SIMULATION</strong>
+                <small>UI-only test flow. No real payment is made.</small>
+              </span>
+            </label>
+          </div>
+
+          @if (paymentMethod() === 'upi') {
+            <div class="demo-payment" aria-label="Demonstration UPI payment">
+              <div
+                class="demo-qr"
+                role="img"
+                aria-label="Simulated QR placeholder. This is not a payable QR code."
+              >
+                <span>DEMO<br />ONLY</span>
+              </div>
+
+              <div class="demo-payment-info">
+                <span class="checkout-eyebrow">SIMULATED PAYMENT ONLY</span>
+                <p>Demo UPI ID <strong>{{ demoUpiId }}</strong></p>
+                <p class="demo-warning">
+                  This placeholder cannot accept payment. Never enter a UPI PIN or banking credentials.
+                </p>
+
+                <label for="demo-outcome">Demo outcome</label>
+
+                <select
+                  id="demo-outcome"
+                  [value]="demoOutcome()"
+                  (change)="onDemoOutcomeChange($event)"
+                >
+                  <option value="success">Simulate success</option>
+                  <option value="failure">Simulate failure</option>
+                </select>
+              </div>
+            </div>
+          }
+        </section>
+      </div>
+
+      <aside class="checkout-aside" aria-label="Order summary">
+        <div class="summary-heading">
+          <span class="checkout-eyebrow">
+            {{ checkoutMode() === 'direct' ? 'BUY NOW SELECTION' : 'YOUR SELECTION' }}
+          </span>
+          <h2>ORDER SUMMARY</h2>
+        </div>
+
+        @if (productLoading()) {
+          <p class="section-state" role="status">
+            Refreshing catalogue prices and availability…
+          </p>
+        }
+
+        @if (productStatus() === 'error') {
+          <p class="checkout-feedback" role="alert">
+            {{ productError() || 'Catalogue pricing could not be refreshed.' }}
+            <button class="text-action" type="button" (click)="retryProducts()">
+              RETRY
+            </button>
+          </p>
+        }
+
+        @if (directPurchaseError()) {
+          <p class="checkout-feedback" role="alert">
+            {{ directPurchaseError() }}
+          </p>
+        }
+
+        <div class="summary-items">
+          @for (item of items(); track item.product.id) {
+            <article class="summary-item">
+              <div class="summary-cover">
+                @if (item.product.coverImage) {
+                  <img
+                    [src]="item.product.coverImage"
+                    [alt]="item.product.title + ' cover'"
+                  />
+                } @else {
+                  <span aria-hidden="true">NAKAMA</span>
+                }
+              </div>
+
+              <div class="summary-item-copy">
+                <h3>{{ item.product.title }}</h3>
+                <p>{{ item.product.series }} · Qty {{ item.quantity }}</p>
+
+                <span
+                  class="stock-indicator"
+                  [class.stock-healthy]="(item.product.stock | stockStatus).tone === 'healthy'"
+                  [class.stock-low]="(item.product.stock | stockStatus).tone === 'low'"
+                  [class.stock-empty]="(item.product.stock | stockStatus).tone === 'empty'"
+                >
+                  {{ (item.product.stock | stockStatus).label }}
+                </span>
+
+                <div class="item-prices">
+                  @if (item.product.originalPrice && item.product.originalPrice > item.product.price) {
+                    <s>
+                      {{ item.product.originalPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+                    </s>
+                  }
+
+                  <strong>
+                    {{ item.product.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+                  </strong>
+                </div>
+              </div>
+
+              <strong class="item-line-total">
+                {{ item.product.price * item.quantity | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+              </strong>
+            </article>
+          }
+        </div>
+
+        <div class="price-summary">
+          <p>
+            <span>Items</span>
+            <span>{{ totalQuantity() }}</span>
+          </p>
+
+          <p>
+            <span>Original-price subtotal</span>
+            <span>{{ subtotal() | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+          </p>
+
+          <p>
+            <span>Discount</span>
+            <span class="discount-amount">
+              −{{ discountTotal() | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+            </span>
+          </p>
+
+          <p>
+            <span>Delivery</span>
+            <span>{{ deliveryCharge | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+          </p>
+
+          <p class="payable">
+            <strong>PAYABLE</strong>
+            <strong>{{ total() | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>
+          </p>
+
+          <small class="calculation-note">
+            Original subtotal − discount + delivery.
+          </small>
+        </div>
+
+        <button
+          class="place-order-button"
+          type="button"
+          (click)="submitOrder()"
+          [disabled]="checkoutBusy() || !items().length"
+          [attr.aria-busy]="checkoutBusy()"
+        >
+          @if (checkoutBusy()) {
+            {{ paymentMethod() === 'upi' && checkoutStatus() === 'simulating'
+              ? 'SIMULATING…'
+              : 'PLACING ORDER…' }}
+          } @else if (paymentMethod() === 'upi') {
+            SIMULATE PAYMENT
+          } @else {
+            PLACE COD ORDER
+          }
+        </button>
+
+        @if (paymentMethod() === 'cod') {
+          <p class="secure-note">
+            Cash is collected on delivery. No payment is taken now.
+          </p>
+        }
+      </aside>
+    </div>
+  </div>
+</main>
+
+@if (addressEditorOpen()) {
+  <div
+    class="checkout-modal-backdrop"
+    (click)="closeAddressEditor()"
+    (keydown.escape)="closeAddressEditor()"
+  >
+    <section
+      class="address-editor"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="address-editor-title"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="editor-heading">
+        <div>
+          <span class="checkout-eyebrow">DELIVERY DETAILS</span>
+          <h2 id="address-editor-title">
+            {{ editingAddressId() ? 'EDIT ADDRESS' : 'ADD AN ADDRESS' }}
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="close-editor"
+          aria-label="Close"
+          (click)="closeAddressEditor()"
+        >
+          ×
+        </button>
+      </header>
+
+      <form [formGroup]="addressForm" (ngSubmit)="saveAddress()" novalidate>
+        <label for="checkout-address-label">Address type</label>
+
+        <select id="checkout-address-label" formControlName="label">
+          <option value="home">Home</option>
+          <option value="work">Work</option>
+          <option value="other">Other</option>
+        </select>
+
+        <div class="editor-grid">
+          <div class="editor-field">
+            <label for="checkout-recipient">Full name</label>
+            <input
+              id="checkout-recipient"
+              formControlName="recipientName"
+              autocomplete="name"
+            />
+            @if (fieldInvalid('recipientName')) {
+              <small class="field-error">{{ fieldError('recipientName') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-mobile">Mobile number</label>
+            <input
+              id="checkout-mobile"
+              formControlName="mobileNumber"
+              autocomplete="tel"
+              inputmode="numeric"
+              maxlength="10"
+            />
+            @if (fieldInvalid('mobileNumber')) {
+              <small class="field-error">{{ fieldError('mobileNumber') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-building">House / building</label>
+            <input
+              id="checkout-building"
+              formControlName="addressLine1"
+              autocomplete="address-line1"
+            />
+            @if (fieldInvalid('addressLine1')) {
+              <small class="field-error">{{ fieldError('addressLine1') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-locality">Street / locality</label>
+            <input
+              id="checkout-locality"
+              formControlName="addressLine2"
+              autocomplete="address-line2"
+            />
+            @if (fieldInvalid('addressLine2')) {
+              <small class="field-error">{{ fieldError('addressLine2') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-city">City</label>
+            <input
+              id="checkout-city"
+              formControlName="city"
+              autocomplete="address-level2"
+            />
+            @if (fieldInvalid('city')) {
+              <small class="field-error">{{ fieldError('city') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-state">State</label>
+            <input
+              id="checkout-state"
+              formControlName="state"
+              autocomplete="address-level1"
+            />
+            @if (fieldInvalid('state')) {
+              <small class="field-error">{{ fieldError('state') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-pin">PIN code</label>
+            <input
+              id="checkout-pin"
+              formControlName="postalCode"
+              autocomplete="postal-code"
+              inputmode="numeric"
+              maxlength="6"
+            />
+            @if (fieldInvalid('postalCode')) {
+              <small class="field-error">{{ fieldError('postalCode') }}</small>
+            }
+          </div>
+
+          <div class="editor-field">
+            <label for="checkout-landmark">
+              Landmark <span>(optional)</span>
+            </label>
+            <input
+              id="checkout-landmark"
+              formControlName="landmark"
+            />
+          </div>
+        </div>
+
+        @if (showDefaultAddressOption()) {
+          <label class="default-address-toggle">
+            <input
+              type="checkbox"
+              formControlName="isDefault"
+            />
+            Set as my default address
+          </label>
+        }
+
+        @if (addressesError()) {
+          <p class="checkout-feedback" role="alert">
+            {{ addressesError() }}
+          </p>
+        }
+
+        <div class="editor-actions">
+          <button
+            class="secondary-button"
+            type="button"
+            (click)="closeAddressEditor()"
+          >
+            CANCEL
+          </button>
+
+          <button
+            class="place-order-button"
+            type="submit"
+            [disabled]="addressBusy()"
+          >
+            {{ addressBusy() ? 'SAVING…' : 'SAVE ADDRESS' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}
+
+@if (order(); as completedOrder) {
+  <div class="checkout-modal-backdrop success-backdrop">
+    <section
+      class="order-success"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-success-title"
+    >
+      <span class="success-mark" aria-hidden="true">✓</span>
+
+      <span class="checkout-eyebrow">
+        YOUR NEXT CHAPTER IS ON ITS WAY
+      </span>
+
+      <h2 id="order-success-title">ORDER CONFIRMED</h2>
+
+      <p class="success-message">
+        Thank you for choosing NAKAMA. Your order has been created successfully.
+      </p>
+
+      <div class="order-number">
+        <small>ORDER NUMBER</small>
+        <strong>{{ completedOrder.orderNumber }}</strong>
+      </div>
+
+      <div class="success-details">
+        <p>
+          <span>Payment</span>
+          <strong>
+            {{ completedOrder.payment.method === 'cod'
+              ? 'Cash on Delivery'
+              : 'Demo UPI · Simulated success' }}
+          </strong>
+        </p>
+
+        <p>
+          <span>Order total</span>
+          <strong>
+            {{ completedOrder.total | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+          </strong>
+        </p>
+      </div>
+
+      <ul class="success-items">
+        @for (item of completedOrder.items; track item.productId) {
+          <li>
+            <span>{{ item.title }} × {{ item.quantity }}</span>
+            <strong>
+              {{ item.lineTotal | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+            </strong>
+          </li>
+        }
+      </ul>
+
+      <div class="success-actions">
+        <a class="secondary-button" routerLink="/orders">
+          VIEW MY ORDERS
+        </a>
+
+        <a class="place-order-button" routerLink="/products">
+          CONTINUE SHOPPING
+        </a>
+      </div>
+    </section>
+  </div>
+}
+
+<app-footer />

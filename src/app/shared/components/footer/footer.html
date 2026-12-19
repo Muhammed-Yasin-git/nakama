@@ -1,0 +1,57 @@
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-main">
+      <div class="footer-brand-block">
+        <a class="footer-brand" href="#home" aria-label="NAKAMA home">
+          <span class="footer-wordmark">NAKAMA</span>
+          <span class="footer-japanese" lang="ja">仲間</span>
+        </a>
+
+        <p class="footer-tagline">FOR THE LOVE OF EVERY STORY.</p>
+      </div>
+
+      <nav class="footer-social" aria-label="Social links">
+        <h2 class="footer-label">FOLLOW</h2>
+
+        <ul>
+          @for (link of socialLinks; track link.label) {
+            <li>
+              <a
+                class="footer-social-link"
+                [attr.href]="link.href || null"
+                [attr.aria-label]="link.label"
+                [attr.aria-disabled]="link.href ? null : 'true'"
+                [attr.tabindex]="link.href ? 0 : -1"
+                [attr.target]="link.href ? '_blank' : null"
+                [attr.rel]="link.href ? 'noopener noreferrer' : null"
+              >
+                @if (link.label === 'Instagram') {
+                  <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle class="instagram-dot" cx="17.7" cy="6.6" r="1" />
+                  </svg>
+                } @else if (link.label === 'Facebook') {
+                  <svg class="facebook-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M13.35 21v-8.2h2.76l.41-3.2h-3.17V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14c-.3-.04-1.34-.14-2.55-.14-2.53 0-4.26 1.54-4.26 4.38V9.6H6.97v3.2h2.86V21h3.52Z" />
+                  </svg>
+                } @else {
+                  <svg class="youtube-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8Z" />
+                    <path class="youtube-play" d="m9.6 15.6 6.2-3.6-6.2-3.6v7.2Z" />
+                  </svg>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NAKAMA. ALL RIGHTS RESERVED.</p>
+      <p class="footer-made-for">MADE FOR MANGA LOVERS.</p>
+    </div>
+  </div>
+</footer>

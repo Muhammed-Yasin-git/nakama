@@ -1,1 +1,386 @@
-<p>new-arrivals works!</p>
+﻿<section
+  #arrivalsSection
+  class="new-arrivals"
+  [class.catalogue-mode]="catalogueMode()"
+  id="new-arrivals"
+  aria-labelledby="arrivals-title"
+>
+  <div class="arrivals-container">
+    <!-- Heading -->
+    <div class="arrivals-heading" [class.catalogue-heading]="catalogueMode()" data-arrivals-heading>
+      <div class="heading-copy">
+        <span class="section-kicker" data-arrivals-eyebrow>
+          <span class="kicker-line"></span>
+          {{ catalogueMode() ? 'THE COLLECTION' : 'THE LATEST EDITION' }}
+        </span>
+
+        <h2 id="arrivals-title" data-arrivals-title>
+          {{ catalogueMode() ? 'ALL MANGAS' : 'NEW ARRIVALS' }}
+        </h2>
+      </div>
+
+      @if (catalogueMode() && !loading() && !error()) {
+        <div class="catalogue-count" aria-label="Total volumes in the collection">
+          <strong>{{ products().length }}</strong>
+          <span>VOLUMES</span>
+        </div>
+      }
+
+      @if (!catalogueMode()) {
+        <a class="view-all" routerLink="/products" data-arrivals-view-all>
+          VIEW ALL MANGAS
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      }
+    </div>
+
+    <!-- Catalogue Search and Filters -->
+    @if (catalogueMode()) {
+      <div class="catalogue-controls" aria-label="Filter manga catalogue">
+        <!-- Search -->
+        <label class="catalogue-search">
+          <span class="visually-hidden"> Search manga by title, volume or saga </span>
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+
+          <input
+            id="catalogue-search"
+            type="search"
+            [value]="searchTerm()"
+            (input)="setSearchTerm($event)"
+            placeholder="Search manga, volume or saga"
+            autocomplete="off"
+          />
+
+          @if (searchTerm()) {
+            <button
+              class="clear-search"
+              type="button"
+              aria-label="Clear search"
+              (click)="clearSearch()"
+            >
+              &#215;
+            </button>
+          }
+        </label>
+
+        <!-- Sort -->
+        <label class="catalogue-sort">
+          <span>SORT</span>
+
+          <select aria-label="Sort manga" [value]="sortOrder()" (change)="setSortOrder($event)">
+            <option value="newest">Newest First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="volume-asc">Volume: Low to High</option>
+          </select>
+        </label>
+
+        <!-- Stock Filter -->
+        <label class="catalogue-stock-filter">
+          <span>STOCK</span>
+
+          <select
+            aria-label="Filter products by stock availability"
+            [value]="stockFilter()"
+            (change)="setStockFilter($event)"
+          >
+            <option value="all">All Products</option>
+            <option value="in-stock">In Stock</option>
+            <option value="out-of-stock">Out of Stock</option>
+          </select>
+        </label>
+      </div>
+    }
+
+    <!-- Product Collection -->
+    <div
+      class="product-viewport"
+      data-arrivals-viewport
+      role="region"
+      [attr.aria-label]="catalogueMode() ? 'Manga catalogue' : 'New manga releases'"
+      tabindex="0"
+    >
+      <div class="product-track" data-arrivals-track>
+        <!-- Loading -->
+        @if (loading()) {
+          <p class="collection-state" role="status">Loading new arrivals&hellip;</p>
+        }
+
+        <!-- Error -->
+        @else if (error()) {
+          <div class="collection-state" role="alert">
+            <p>We couldn't load the new arrivals.</p>
+
+            <button class="retry-button" type="button" (click)="loadProducts()">Try again</button>
+          </div>
+        }
+
+        <!-- Empty Results -->
+        @else if (visibleProducts().length === 0) {
+          @if (catalogueMode() && products().length > 0) {
+            <div class="collection-state search-empty" role="status">
+              <p>No manga match these search and stock filters.</p>
+
+              <button class="retry-button" type="button" (click)="clearCatalogueFilters()">
+                Clear filters
+              </button>
+            </div>
+          } @else {
+            <p class="collection-state" role="status">No manga arrivals are available right now.</p>
+          }
+        }
+
+        <!-- Products -->
+        @else {
+          @for (product of visibleProducts(); track product.id) {
+            <article class="product-card" data-arrivals-card>
+              <div class="card-reveal" data-arrivals-reveal>
+                <!-- Product Cover -->
+
+                <div
+                  class="cover-art"
+                  [class.is-wishlisted]="isWishlisted(product.id)"
+                  [attr.aria-label]="'Double-click to add ' + product.title + ' to your wishlist'"
+                >
+                  <span class="discount-badge"> {{ product.discountPercent }}% OFF </span>
+
+                  <div class="cover-depth" data-arrivals-cover-depth>
+                    <a
+                      class="cover-link"
+                      [attr.aria-label]="'View ' + product.title"
+                      (click)="handleCoverClick(product, $event)"
+                      (dblclick)="handleCoverDoubleClick(product, $event)"
+                    >
+                      @if (product.coverImage && !failedCoverImages().has(product.id)) {
+                        <img
+                          class="cover-image"
+                          [src]="product.coverImage"
+                          [alt]="product.title + ' cover'"
+                          width="400"
+                          height="600"
+                          loading="lazy"
+                          (error)="onCoverImageError(product.id)"
+                        />
+                      } @else {
+                        <div class="cover-placeholder" aria-label="Cover image unavailable">
+                          <span>{{ product.series }}</span>
+                          <small>VOL. {{ product.volume }}</small>
+                        </div>
+                      }
+                    </a>
+                  </div>
+
+                  <!-- Instagram-style Wishlist Heart -->
+                  <div
+                    class="wishlist-heart-overlay"
+                    [attr.data-wishlist-heart]="product.id"
+                    [class.is-active]="pulseTarget() === 'wishlist:' + product.id"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="wishlistHeartGradient" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#F5E3B3" />
+                          <stop offset="45%" stop-color="#C6A66B" />
+                          <stop offset="100%" stop-color="#8C744D" />
+                        </linearGradient>
+                      </defs>
+
+                      <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                          2 5.42 4.42 3 7.5 3
+                          9.24 3 10.91 3.81 12 5.09
+                          13.09 3.81 14.76 3 16.5 3
+                          19.58 3 22 5.42 22 8.5
+                          22 12.28 18.6 15.36 13.45 20.04
+                          L12 21.35Z"
+                        fill="url(#wishlistHeartGradient)"
+                      />
+                    </svg>
+                  </div>
+
+                  <!-- Subtle Hover Hint -->
+                  <div class="wishlist-hint" aria-hidden="true">
+                    <span class="hint-heart">♥</span>
+                    DOUBLE TAP TO FAVOURITE
+                  </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="product-details">
+                  <a class="product-title-link" [routerLink]="['/products', product.id]">
+                    <h3>{{ product.title }}</h3>
+                  </a>
+
+                  @if (sagaForProduct(product); as saga) {
+                    <a class="saga-label" [routerLink]="['/sagas', saga.slug]">
+                      {{ saga.name }}
+                    </a>
+                  } @else if (sagaDataReady()) {
+                    <span class="saga-label saga-label-unavailable">
+                      SAGA DETAILS UNAVAILABLE
+                    </span>
+                  }
+
+                  <!-- Prices -->
+                  <div class="product-prices">
+                    <s class="product-original-price">
+                      {{ product.originalPrice | currency: 'INR' : 'symbol' : '1.0-0' : 'en-IN' }}
+                    </s>
+
+                    <span class="product-price">
+                      {{ product.price | currency: 'INR' : 'symbol' : '1.0-0' : 'en-IN' }}
+                    </span>
+                  </div>
+
+                  <!-- Stock Status -->
+                  <span
+                    class="stock-status stock-indicator"
+                    [class.stock-healthy]="(product.stock | stockStatus).tone === 'healthy'"
+                    [class.stock-low]="(product.stock | stockStatus).tone === 'low'"
+                    [class.stock-empty]="(product.stock | stockStatus).tone === 'empty'"
+                  >
+                    {{ (product.stock | stockStatus).label }}
+                  </span>
+                </div>
+
+                <!-- Product Actions -->
+                <div class="product-actions">
+                  <!-- Add to Cart -->
+                  <button
+                    class="cart-action"
+                    type="button"
+                    [class.is-added]="
+                      cartQuantity(product.id) > 0 && !addingToCart().has(product.id)
+                    "
+                    [class.is-loading]="addingToCart().has(product.id)"
+                    [class.is-pulsing]="pulseTarget() === 'cart:' + product.id"
+                    [class.is-out-of-stock]="product.stock <= 0"
+                    [disabled]="addingToCart().has(product.id)"
+                    [attr.aria-disabled]="product.stock <= 0"
+                    [attr.aria-label]="cartButtonAriaLabel(product)"
+                    [attr.title]="
+                      product.stock <= 0
+                        ? 'Out of stock'
+                        : cartQuantity(product.id) > 0
+                          ? 'Go to cart'
+                          : 'Add to cart'
+                    "
+                    (click)="handleCartAction(product, $event)"
+                  >
+                    <span class="cart-icon-slot" aria-hidden="true">
+                      <span class="cart-loader"></span>
+                    </span>
+
+                    <span class="cart-label">
+                      {{ cartButtonLabel(product.id) }}
+                    </span>
+                  </button>
+
+                  <!-- Buy Now -->
+                  <button
+                    class="buy-action"
+                    type="button"
+                    [class.is-pulsing]="pulseTarget() === 'buy:' + product.id"
+                    [class.is-out-of-stock]="product.stock <= 0"
+                    [attr.aria-disabled]="product.stock <= 0"
+                    [attr.title]="
+                      product.stock <= 0 ? 'Out of stock' : 'Buy ' + product.title + ' now'
+                    "
+                    (click)="buyNow(product, $event)"
+                  >
+                    <span>BUY NOW</span>
+
+                    <svg class="buy-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Catalogue Pagination -->
+    @if (catalogueMode() && !loading() && !error() && totalPages() > 1) {
+      <nav class="catalogue-pagination" aria-label="Manga catalogue pagination">
+        <button
+          class="pagination-arrow"
+          type="button"
+          [disabled]="currentPage() === 1"
+          (click)="previousPage()"
+          aria-label="Previous page"
+        >
+          &#8592;
+        </button>
+
+        @for (page of pageNumbers(); track page) {
+          <button
+            class="pagination-number"
+            type="button"
+            [class.active]="currentPage() === page"
+            [attr.aria-current]="currentPage() === page ? 'page' : null"
+            [attr.aria-label]="'Page ' + page"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+
+        <button
+          class="pagination-arrow"
+          type="button"
+          [disabled]="currentPage() === totalPages()"
+          (click)="nextPage()"
+          aria-label="Next page"
+        >
+          &#8594;
+        </button>
+      </nav>
+    }
+  </div>
+
+  <!-- Pending Intent Toast -->
+  @if (pendingIntentProduct(); as pending) {
+    <div class="arrivals-toast arrivals-toast-intent" role="status" aria-live="polite">
+      Signed in. Continue with {{ pending.product.title }}?
+
+      <button
+        class="view-all arrivals-continue"
+        type="button"
+        (click)="continuePendingIntent()"
+        style="appearance: none; border: 0; background: transparent; font-family: inherit"
+      >
+        @switch (pending.intent.action) {
+          @case ('add-to-cart') {
+            ADD TO CART
+          }
+
+          @case ('go-to-cart') {
+            GO TO CART
+          }
+
+          @case ('buy-now') {
+            CONTINUE TO BUY NOW
+          }
+        }
+
+        <span aria-hidden="true">&#8599;</span>
+      </button>
+    </div>
+  }
+
+  <!-- General Toast -->
+  @else if (toastMessage()) {
+    <div class="arrivals-toast" role="status" aria-live="polite">
+      {{ toastMessage() }}
+    </div>
+  }
+</section>

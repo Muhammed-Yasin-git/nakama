@@ -1,0 +1,606 @@
+
+:host {
+  display: block;
+  background: #0b0b0c;
+  color: #f5f0e8;
+}
+
+.saga-page {
+  min-height: 70vh;
+  padding: 38px 0 90px;
+  background: #0b0b0c;
+}
+
+.saga-page-container {
+  width: min(90%, 1280px);
+  margin-inline: auto;
+}
+
+/* =========================================
+   BACK NAVIGATION
+========================================= */
+
+.saga-back {
+  display: inline-flex;
+  margin-bottom: 26px;
+  color: #c6a66b;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.saga-back:hover {
+  color: #f5f0e8;
+}
+
+/* =========================================
+   SAGA INTRODUCTION
+========================================= */
+
+.saga-page-heading {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 42px;
+  max-width: 1050px;
+}
+
+.saga-page-artwork {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 255px;
+  overflow: hidden;
+  background: #151516;
+}
+
+.saga-page-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.saga-page-placeholder {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  padding: 16px;
+  color: #c6a66b;
+  font: 500 20px var(--font-heading);
+  text-align: center;
+}
+
+.saga-page-copy {
+  min-width: 0;
+}
+
+.saga-page-eyebrow {
+  color: #c6a66b;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.saga-page-copy h1 {
+  margin: 12px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.saga-page-copy p {
+  max-width: 560px;
+  margin: 0;
+  color: #a6a19a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.saga-volume-count {
+  display: inline-block;
+  margin-top: 20px;
+  color: #a6a19a;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+/* =========================================
+   SAGA MANGA COLLECTION
+========================================= */
+
+.saga-products {
+  margin-top: 68px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(198, 166, 107, 0.22);
+}
+
+.saga-products-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.saga-products-title-group {
+  display: grid;
+  gap: 10px;
+}
+
+.saga-products-eyebrow {
+  color: #c6a66b;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.saga-products-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+}
+
+.saga-products-title-group p {
+  margin: 0;
+  color: #a6a19a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.saga-products-count {
+  flex-shrink: 0;
+  padding-bottom: 3px;
+  color: #a6a19a;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.saga-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.saga-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(198, 166, 107, 0.24);
+  border-radius: 6px;
+  background: #111112;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease;
+}
+
+.saga-product-card:hover {
+  transform: translateY(-3px);
+  border-color: #c6a66b;
+}
+
+.saga-product-card:focus-visible {
+  outline: 1px solid #c6a66b;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   MANGA COVER
+========================================= */
+
+.saga-product-cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #151516;
+}
+
+.saga-product-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 350ms ease;
+}
+
+.saga-product-card:hover .saga-product-cover > img {
+  transform: scale(1.025);
+}
+
+.saga-cover-placeholder {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  gap: 10px;
+  color: #f5f0e8;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  text-align: center;
+}
+
+.saga-cover-placeholder small {
+  color: #c6a66b;
+  font: 10px var(--font-body);
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   DISCOUNT LABEL
+========================================= */
+
+.saga-discount {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 5px 7px;
+  background: #8b2e2e;
+  color: #fff;
+  font-size: 8px;
+}
+
+/* =========================================
+   WISHLIST
+========================================= */
+
+.saga-wishlist {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(245, 240, 232, 0.28);
+  border-radius: 50%;
+  background: rgba(11, 11, 12, 0.75);
+  color: #a6a19a;
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.saga-wishlist:hover {
+  border-color: #c6a66b;
+}
+
+.saga-wishlist.is-active {
+  color: #c65b5b;
+  border-color: #8b2e2e;
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.saga-product-details {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+}
+
+.saga-product-details h3 {
+  min-height: 36px;
+  margin: 0;
+  font: 500 13px/1.4 var(--font-heading);
+}
+
+.saga-price-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.saga-price-line s {
+  color: #77736d;
+  font-size: 10px;
+}
+
+.saga-price-line strong {
+  color: #c6a66b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.saga-stock {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================
+   PRODUCT ACTIONS
+========================================= */
+
+.saga-product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.saga-product-actions button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 5px;
+  border: 1px solid #8c744d;
+  border-radius: 24px;
+  background: transparent;
+  color: #f5f0e8;
+  font: 500 8px var(--font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.saga-product-actions button:first-child:hover:not(:disabled) {
+  background: rgba(198, 166, 107, 0.12);
+}
+
+.saga-product-actions button:last-child {
+  border-color: #c6a66b;
+  background: #c6a66b;
+  color: #0b0b0c;
+}
+
+.saga-product-actions button:last-child:hover:not(:disabled) {
+  background: #dfc18a;
+}
+
+.saga-product-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   FOCUS STATES
+========================================= */
+
+.saga-product-actions button:focus-visible,
+.saga-wishlist:focus-visible,
+.saga-back:focus-visible {
+  outline: 1px solid #c6a66b;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   LOADING AND ERROR STATES
+========================================= */
+
+.saga-page-state {
+  padding-block: 40px;
+  color: #a6a19a;
+  line-height: 1.7;
+}
+
+.saga-page-state h1 {
+  color: #f5f0e8;
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+.saga-page-state a {
+  color: #c6a66b;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+/* =========================================
+   TOAST NOTIFICATION
+========================================= */
+
+.saga-toast {
+  position: fixed;
+  z-index: 10000;
+  top: 100px;
+  right: 24px;
+  bottom: auto;
+  left: auto;
+
+  width: max-content;
+  max-width: min(380px, calc(100vw - 32px));
+
+  padding: 14px 18px;
+  border: 1px solid rgba(198, 166, 107, 0.45);
+  border-radius: 3px;
+
+  background: #151516;
+  color: #f5f0e8;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  animation: saga-toast-in 250ms ease both;
+}
+
+@keyframes saga-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   TABLET AND SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1050px) {
+  .saga-page-heading {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .saga-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+  .saga-products {
+    margin-top: 52px;
+    padding-top: 24px;
+  }
+
+  .saga-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .saga-page {
+    padding: 28px 0 60px;
+  }
+
+  .saga-page-container {
+    width: min(90%, 520px);
+  }
+
+  .saga-back {
+    margin-bottom: 20px;
+  }
+
+  .saga-page-heading {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .saga-page-artwork {
+    max-height: 160px;
+  }
+
+  .saga-page-copy h1 {
+    margin: 8px 0;
+    font-size: clamp(23px, 6vw, 32px);
+  }
+
+  .saga-page-copy p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .saga-volume-count {
+    margin-top: 12px;
+    font-size: 8px;
+  }
+
+  .saga-products {
+    margin-top: 42px;
+    padding-top: 22px;
+  }
+
+  .saga-products-heading {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .saga-products-title-group {
+    gap: 8px;
+  }
+
+  .saga-products-heading h2 {
+    font-size: 23px;
+  }
+
+  .saga-products-title-group p {
+    font-size: 11px;
+  }
+
+  .saga-products-count {
+    padding-top: 3px;
+    font-size: 8px;
+  }
+
+  .saga-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .saga-product-details {
+    gap: 6px;
+    padding: 10px 8px;
+  }
+
+  .saga-product-details h3 {
+    min-height: 32px;
+    font-size: 12px;
+  }
+
+  .saga-product-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .saga-toast {
+    top: 88px;
+    right: 16px;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .saga-page-heading {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .saga-product-grid {
+    gap: 9px;
+  }
+
+  .saga-product-actions button {
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .saga-product-card,
+  .saga-product-cover > img,
+  .saga-wishlist,
+  .saga-product-actions button,
+  .saga-toast {
+    transition-duration: 0.01ms;
+    animation: none;
+  }
+}

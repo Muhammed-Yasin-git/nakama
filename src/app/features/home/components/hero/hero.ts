@@ -1,7 +1,21 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { CinematicIntroService } from '../../../../core/services/cinematic-intro.service';
+import { LenisControllerService } from '../../../../core/services/lenis-controller.service';
 
 @Component({
   selector: 'app-hero',
@@ -10,120 +24,251 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
   styleUrl: './hero.css',
 })
 export class Hero implements AfterViewInit, OnDestroy {
+
   @ViewChild('heroSection', { static: true })
   heroSection!: ElementRef<HTMLElement>;
+
+  private readonly cinematicIntro = inject(CinematicIntroService);
+  private readonly lenisController = inject(LenisControllerService);
+  private readonly destroyRef = inject(DestroyRef);
 
   private animationContext?: gsap.Context;
 
   ngAfterViewInit(): void {
-    const section = this.heroSection.nativeElement;
-
     gsap.registerPlugin(ScrollTrigger);
 
+    this.cinematicIntro.completed$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.playEntrance());
+  }
+
+  ngOnDestroy(): void {
+    this.animationContext?.revert();
+  }
+
+  // ========================================
+  // LENIS SECTION NAVIGATION
+  // ========================================
+
+  scrollToSection(event: MouseEvent, sectionId: string): void {
+    event.preventDefault();
+
+    const target = document.getElementById(sectionId);
+
+    if (!target) {
+      console.warn(`Section not found: ${sectionId}`);
+      return;
+    }
+
+    // Update the URL without native browser scrolling.
+    history.replaceState(null, '', `#${sectionId}`);
+
+    // Use the existing global Lenis instance.
+    this.lenisController.scrollTo(target, {
+      duration: 1.5,
+      easing: (t: number) =>
+        Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      offset: -85,
+      force: true,
+    });
+  }
+
+  // ========================================
+  // HERO GSAP ANIMATIONS
+  // ========================================
+
+  private playEntrance(): void {
+    const section = this.heroSection.nativeElement;
+
+    this.animationContext?.revert();
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     this.animationContext = gsap.context(() => {
-      // 1. Initial hero entrance animation
-      const timeline = gsap.timeline({
+
+      if (reducedMotion) {
+        gsap.set(
+          [
+            '[data-hero-eyebrow]',
+            '[data-hero-title]',
+            '[data-hero-actions]',
+            '[data-hero-signature]',
+            '[data-hero-visual]',
+            '[data-hero-scroll]',
+          ],
+          {
+            clearProps: 'all',
+          },
+        );
+
+        return;
+      }
+
+      // Initial states
+      gsap.set('[data-hero-eyebrow]', {
+        autoAlpha: 0,
+        y: 18,
+      });
+
+      gsap.set('[data-hero-title]', {
+        autoAlpha: 0,
+        y: 35,
+      });
+
+      gsap.set('[data-hero-actions]', {
+        autoAlpha: 0,
+        y: 20,
+      });
+
+      gsap.set('[data-hero-signature]', {
+        autoAlpha: 0,
+        y: 12,
+      });
+
+      gsap.set('[data-hero-visual]', {
+        autoAlpha: 0,
+        x: 45,
+        scale: 0.94,
+      });
+
+      gsap.set('[data-hero-scroll]', {
+        autoAlpha: 0,
+      });
+
+      // Hero entrance timeline
+      const entrance = gsap.timeline({
         defaults: {
           ease: 'power3.out',
         },
       });
 
-      timeline
-        .from('[data-hero-eyebrow]', {
-          opacity: 0,
-          y: 20,
-          duration: 0.7,
+      entrance
+        .to('[data-hero-eyebrow]', {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
         })
-        .from(
+
+        .to(
           '[data-hero-title]',
           {
-            opacity: 0,
-            y: 45,
-            duration: 1,
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.85,
           },
           '-=0.3',
         )
+
         .from(
-          '[data-hero-description]',
+          '[data-hero-title] span',
           {
-            opacity: 0,
-            y: 25,
+            clipPath: 'inset(0 0 100% 0)',
             duration: 0.8,
+            ease: 'power4.out',
           },
-          '-=0.5',
+          '-=0.55',
         )
-        .from(
-          '[data-hero-actions]',
+
+        .to(
+          '[data-hero-visual]',
           {
-            opacity: 0,
-            y: 20,
-            duration: 0.7,
-          },
-          '-=0.5',
-        )
-        .from(
-          '[data-hero-artwork]',
-          {
-            opacity: 0,
-            scale: 0.88,
-            x: 55,
-            duration: 1.4,
+            autoAlpha: 1,
+            x: 0,
+            scale: 1,
+            duration: 1.1,
             ease: 'power3.out',
           },
-          '-=1',
+          '-=0.85',
         )
-        .from(
+
+        .to(
+          '[data-hero-actions]',
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.6,
+          },
+          '-=0.55',
+        )
+
+        .to(
           '[data-hero-signature]',
           {
-            opacity: 0,
-            y: 15,
-            duration: 0.7,
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.5,
           },
-          '-=0.5',
+          '-=0.35',
+        )
+
+        .to(
+          '[data-hero-scroll]',
+          {
+            autoAlpha: 1,
+            duration: 0.5,
+          },
+          '-=0.2',
         );
 
-      // 2. Luffy parallax
+      // Luffy floating animation
       gsap.to('[data-hero-artwork]', {
-        y: -140,
-        scale: 1.08,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
+        y: -12,
+        duration: 3.5,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
       });
 
-      // 3. Background sun movement
+      // Luffy scroll enlargement
+      gsap.fromTo(
+        '[data-hero-visual]',
+        {
+          scale: 1,
+        },
+        {
+          scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.5,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
+
+      // Red sun parallax
       gsap.to('.red-sun', {
-        yPercent: -80,
-        scale: 1.2,
+        yPercent: -65,
+        scale: 1.18,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: 'bottom top',
-          scrub: 1,
+          scrub: 1.2,
         },
       });
 
-      // 4. Background glow movement
+      // Background glow
       gsap.to('.background-glow', {
-        y: -180,
+        y: -120,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: 'bottom top',
-          scrub: 1,
+          scrub: 1.3,
         },
       });
 
-      // 5. Hero content moves slightly upward
+      // Hero content parallax
       gsap.to('.hero-content', {
-        y: -100,
-        opacity: 0.3,
+        y: -65,
+        autoAlpha: 0.25,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
@@ -132,10 +277,9 @@ export class Hero implements AfterViewInit, OnDestroy {
           scrub: 1,
         },
       });
-    }, section);
-  }
 
-  ngOnDestroy(): void {
-    this.animationContext?.revert();
+      ScrollTrigger.refresh();
+
+    }, section);
   }
 }

@@ -1,0 +1,192 @@
+﻿
+<section
+  #sagaSection
+  class="saga-discovery"
+  [class.is-catalogue]="showAll()"
+  id="sagas"
+  aria-labelledby="saga-title"
+>
+  <div class="saga-container">
+
+    <!-- Section Heading -->
+    <div #sagaHeading class="saga-heading">
+      <div>
+        <span class="section-kicker">
+          <span class="kicker-line"></span>
+          THE GRAND VOYAGE
+        </span>
+
+        <h2 id="saga-title">
+          EXPLORE BY<span class="mobile-heading-break"><br /></span> SAGA
+        </h2>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <p class="saga-state" role="status">
+        Loading sagas&hellip;
+      </p>
+    }
+
+    <!-- Error State -->
+    @else if (error()) {
+      <div class="saga-state" role="alert">
+        <p>The saga collection is unavailable right now.</p>
+
+        <button
+          class="retry-link"
+          type="button"
+          (click)="loadSagas()"
+        >
+          Try again
+        </button>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @else if (sagas().length === 0) {
+      <p class="saga-state" role="status">
+        No sagas are available right now.
+      </p>
+    }
+
+    <!-- Saga Collection -->
+    @else {
+      <div
+        class="saga-viewport"
+        aria-label="One Piece saga collection"
+      >
+        <div class="saga-track">
+
+          @for (saga of visibleSagas(); track saga.id) {
+            <a
+              class="saga-card"
+              [routerLink]="['/sagas', saga.slug]"
+              [attr.aria-label]="'Explore ' + saga.name + ': ' + saga.description"
+            >
+              <div class="saga-poster">
+
+                @if (saga.coverImage) {
+                  <span class="saga-image-inner">
+                    <img
+                      [src]="saga.coverImage"
+                      [alt]="saga.name + ' artwork'"
+                      loading="lazy"
+                      (load)="refreshGalleryLayout()"
+                    />
+                  </span>
+                }
+
+                @else {
+                  <div
+                    class="poster-placeholder"
+                    role="img"
+                    [attr.aria-label]="saga.name + ' artwork unavailable'"
+                  >
+                    <span>{{ saga.name }}</span>
+                  </div>
+                }
+
+                <span
+                  class="poster-scrim"
+                  aria-hidden="true"
+                ></span>
+
+                <div class="saga-card-info">
+                  <h3>{{ saga.name }}</h3>
+
+                  <p>{{ saga.description }}</p>
+
+                  <span class="explore-indicator">
+                    <span>EXPLORE SAGA</span>
+
+                    <span
+                      class="explore-arrow"
+                      aria-hidden="true"
+                    >
+                      &#8594;
+                    </span>
+                  </span>
+                </div>
+
+              </div>
+            </a>
+          }
+
+          <!-- View All Card: Homepage Only -->
+          @if (!showAll()) {
+            <a
+              class="saga-card saga-view-all"
+              routerLink="/sagas"
+              aria-label="View all sagas"
+            >
+              <span class="view-all-index">
+                01 &#8212; 11
+              </span>
+
+              <span class="view-all-title">
+                VIEW ALL<br />SAGAS
+              </span>
+
+              <span
+                class="view-all-arrow"
+                aria-hidden="true"
+              >
+                &#8599;
+              </span>
+            </a>
+          }
+
+        </div>
+      </div>
+
+      <!-- Catalogue Pagination -->
+      @if (showAll() && totalPages() > 1) {
+        <nav
+          class="saga-pagination"
+          aria-label="Saga catalogue pagination"
+        >
+
+          <!-- Previous Page -->
+          <button
+            type="button"
+            class="pagination-arrow"
+            [disabled]="currentPage() === 1"
+            (click)="previousPage()"
+            aria-label="Previous page"
+          >
+            &#8592;
+          </button>
+
+          <!-- Page Numbers -->
+          @for (page of pageNumbers(); track page) {
+            <button
+              type="button"
+              class="pagination-number"
+              [class.active]="currentPage() === page"
+              [attr.aria-current]="currentPage() === page ? 'page' : null"
+              [attr.aria-label]="'Page ' + page"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+          }
+
+          <!-- Next Page -->
+          <button
+            type="button"
+            class="pagination-arrow"
+            [disabled]="currentPage() === totalPages()"
+            (click)="nextPage()"
+            aria-label="Next page"
+          >
+            &#8594;
+          </button>
+
+        </nav>
+      }
+    }
+
+  </div>
+</section>

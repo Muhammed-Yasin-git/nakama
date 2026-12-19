@@ -1,0 +1,979 @@
+
+:host {
+  display: block;
+  min-height: 100svh;
+  background: #0b0b0c;
+  color: #f5f0e8;
+}
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+.profile-page {
+  min-height: 68svh;
+  padding: 16px 0 36px;
+}
+
+.profile-container {
+  width: min(88%, 1160px);
+  margin-inline: auto;
+}
+
+.profile-back {
+  color: #a6a19a;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.profile-back:hover {
+  color: #c6a66b;
+}
+
+/* Focus indicators for links and buttons only */
+.profile-back:focus-visible,
+.profile-page button:focus-visible,
+.address-backdrop button:focus-visible {
+  outline: 1px solid #c6a66b;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 12px 0 20px;
+}
+
+.profile-heading-copy {
+  min-width: 0;
+}
+
+.profile-eyebrow {
+  color: #c6a66b;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.profile-heading h1 {
+  margin: 5px 0 0;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+}
+
+/* My Orders */
+
+.my-orders-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 280px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #3b3529;
+  color: #f5f0e8;
+  text-decoration: none;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.my-orders-action:hover {
+  border-color: #c6a66b;
+  color: #c6a66b;
+}
+
+.my-orders-action:focus-visible {
+  outline: 1px solid #c6a66b;
+  outline-offset: 3px;
+}
+
+.my-orders-action span:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.my-orders-action small {
+  color: #a6a19a;
+  font: 500 8px Manrope, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.my-orders-action strong {
+  font: 500 12px Manrope, sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.my-orders-action > span:last-child {
+  color: #c6a66b;
+}
+
+/* =========================================
+   MAIN TWO-COLUMN LAYOUT
+========================================= */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(22px, 3vw, 36px);
+}
+
+.profile-panel,
+.addresses-panel {
+  min-width: 0;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.panel-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.12);
+}
+
+.panel-heading h2 {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.addresses-heading {
+  align-items: end;
+}
+
+/* =========================================
+   PROFILE PHOTO
+========================================= */
+
+.profile-photo-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  margin: 0 0 10px;
+  border-bottom: 1px solid #302d28;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #594b32;
+  border-radius: 50%;
+  background: #151516;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar span {
+  color: #c6a66b;
+  font: 600 24px Bricolage Grotesque, sans-serif;
+}
+
+.profile-photo-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.profile-photo-copy > strong {
+  color: #f5f0e8;
+  font: 500 10px Manrope, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.profile-photo-copy > small {
+  color: #a6a19a;
+  font: 400 10px Manrope, sans-serif;
+  line-height: 1.5;
+}
+
+.photo-upload-button {
+  justify-self: start;
+  color: #c6a66b;
+  font: 500 9px Manrope, sans-serif;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.photo-upload-button:hover {
+  text-decoration: underline;
+}
+
+.photo-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.photo-upload-button:focus-within {
+  outline: 2px solid #c6a66b;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   PROFILE FORM
+========================================= */
+
+.profile-form {
+  display: grid;
+  gap: 5px;
+}
+
+.profile-form label,
+.address-form > label,
+.address-field label {
+  margin-top: 3px;
+  color: #a6a19a;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.profile-form input,
+.address-form input:not([type="checkbox"]),
+.address-form select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(245, 240, 232, 0.16);
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: #151516;
+  color: #f5f0e8;
+  font: 400 12px var(--font-body, Manrope, sans-serif);
+  transition: border-color 180ms ease;
+}
+
+/* Focus stays within the actual input border */
+.profile-form input:focus,
+.address-form input:not([type="checkbox"]):focus,
+.address-form select:focus {
+  border-color: #c6a66b;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Prevent browser focus-visible outline on form fields */
+.profile-form input:focus-visible,
+.address-form input:not([type="checkbox"]):focus-visible,
+.address-form select:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.profile-form input[readonly] {
+  color: #a6a19a;
+}
+
+.field-note {
+  color: #77736d;
+  font-size: 9px;
+}
+
+.profile-field-error {
+  color: #c58b68;
+  font-size: 10px;
+}
+
+/* Account metadata */
+
+.account-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(245, 240, 232, 0.1);
+  color: #a6a19a;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.account-meta strong {
+  color: #f5f0e8;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Form messages */
+
+.profile-message {
+  margin: 4px 0;
+  color: #789875;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.profile-message.is-error {
+  color: #c58b68;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.gold-button,
+.outline-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid #c6a66b;
+  background: #c6a66b;
+  color: #0b0b0c;
+  font: 500 9px var(--font-body, Manrope, sans-serif);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.gold-button:hover {
+  border-color: #d4b77f;
+  background: #d4b77f;
+}
+
+.gold-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.profile-form > .gold-button {
+  justify-self: start;
+  min-width: 140px;
+  margin-top: 7px;
+}
+
+.outline-button {
+  background: transparent;
+  color: #c6a66b;
+}
+
+.outline-button:hover {
+  background: rgba(198, 166, 107, 0.12);
+  color: #f5f0e8;
+}
+
+/* =========================================
+   ADDRESSES
+========================================= */
+
+.address-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.address-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(198, 166, 107, 0.2);
+  background: rgba(21, 21, 22, 0.45);
+}
+
+.address-card.is-default {
+  border-color: rgba(198, 166, 107, 0.5);
+}
+
+.address-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.address-label,
+.default-tag {
+  color: #c6a66b;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.default-tag {
+  padding: 4px 6px;
+  border: 1px solid rgba(198, 166, 107, 0.4);
+}
+
+.address-card h3 {
+  margin: 0 0 7px;
+  color: #f5f0e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.address-card p {
+  margin: 4px 0 0;
+  color: #a6a19a;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(245, 240, 232, 0.08);
+}
+
+.text-button {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(198, 166, 107, 0.28);
+  background: transparent;
+  color: #a6a19a;
+  font: 500 8px var(--font-body, Manrope, sans-serif);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: #c6a66b;
+}
+
+.remove-address:hover {
+  color: #c58b68;
+}
+
+/* Address empty state */
+
+.address-empty,
+.profile-state {
+  padding: 12px 0;
+  color: #a6a19a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.address-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.address-empty > span {
+  color: #c6a66b;
+  font-size: 24px;
+}
+
+.address-empty p {
+  margin: 0;
+  color: #f5f0e8;
+}
+
+.address-empty small {
+  color: #a6a19a;
+}
+
+/* Address limit message */
+
+.address-limit-message {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 2px solid #c6a66b;
+  background: #141312;
+  color: #a6a19a;
+  font: 400 11px/1.5 Manrope, sans-serif;
+}
+
+/* General loading/error state */
+
+.profile-state h2 {
+  color: #f5f0e8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.profile-state button {
+  min-height: 34px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid rgba(198, 166, 107, 0.5);
+  background: transparent;
+  color: #c6a66b;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+/* =========================================
+   ADDRESS MODAL
+========================================= */
+
+.address-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.address-dialog {
+  width: min(100%, 700px);
+  max-height: min(90svh, 820px);
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid rgba(198, 166, 107, 0.4);
+  background: #111112;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.dialog-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.12);
+}
+
+.dialog-heading h2 {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.dialog-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(245, 240, 232, 0.15);
+  background: transparent;
+  color: #a6a19a;
+  font: 300 22px/1 var(--font-body, Manrope, sans-serif);
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  border-color: #c6a66b;
+  color: #c6a66b;
+}
+
+.address-form {
+  display: grid;
+  gap: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+}
+
+.address-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 7px;
+}
+
+.address-field label {
+  margin: 0;
+}
+
+.address-field label span {
+  color: #77736d;
+}
+
+.default-checkbox {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 4px;
+  color: #a6a19a;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.default-checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: #c6a66b;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dialog-actions button {
+  min-width: 120px;
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 760px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .address-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+  .profile-container {
+    width: 90%;
+  }
+
+  .profile-heading {
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 18px;
+  }
+
+  .profile-heading h1 {
+    font-size: 34px;
+  }
+
+  .profile-heading .my-orders-action {
+    width: auto;
+    max-width: 46%;
+    padding: 9px 10px;
+  }
+
+  .profile-heading .my-orders-action small {
+    font-size: 7px;
+  }
+
+  .panel-heading {
+    align-items: start;
+  }
+
+  .addresses-heading {
+    flex-direction: column;
+  }
+
+  .profile-photo-section {
+    align-items: flex-start;
+  }
+
+  .address-list,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    gap: 10px;
+  }
+
+  .address-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .address-dialog {
+    width: 100%;
+    max-height: 94svh;
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+  }
+
+  .dialog-actions button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-back,
+  .profile-form input,
+  .address-form input,
+  .address-form select,
+  .gold-button,
+  .outline-button {
+    transition-duration: 0.01ms;
+  }
+}
+
+
+/* ========================================
+   DELETE ADDRESS CONFIRMATION MODAL
+======================================== */
+
+.delete-backdrop {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(7px);
+  animation: deleteFadeIn 180ms ease;
+}
+
+.delete-dialog {
+  width: min(100%, 430px);
+  padding: 32px;
+  border: 1px solid rgba(198, 166, 107, 0.4);
+  background: #111112;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  animation: deleteSlideIn 220ms ease;
+}
+
+.delete-eyebrow {
+  color: #c6a66b;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+
+.delete-dialog h2 {
+  margin: 0;
+  color: #f5f0e8;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.delete-dialog > p {
+  margin: 12px 0 20px;
+  color: #a6a19a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.delete-address-preview {
+  display: grid;
+  gap: 7px;
+  padding: 15px;
+  border: 1px solid rgba(198, 166, 107, 0.18);
+  background: #151516;
+}
+
+.delete-address-preview span {
+  color: #c6a66b;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.delete-address-preview strong {
+  color: #f5f0e8;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.delete-address-preview small {
+  color: #a6a19a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.delete-cancel,
+.delete-confirm {
+  min-height: 42px;
+  padding: 0 16px;
+  font: 600 9px Manrope, sans-serif;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.delete-cancel {
+  border: 1px solid rgba(198, 166, 107, 0.4);
+  background: transparent;
+  color: #f5f0e8;
+}
+
+.delete-cancel:hover {
+  border-color: #c6a66b;
+  color: #c6a66b;
+}
+
+.delete-confirm {
+  border: 1px solid #8b2e2e;
+  background: #8b2e2e;
+  color: #f5f0e8;
+}
+
+.delete-confirm:hover {
+  border-color: #a33b3b;
+  background: #a33b3b;
+}
+
+.delete-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.delete-cancel:focus-visible,
+.delete-confirm:focus-visible {
+  outline: 1px solid #c6a66b;
+  outline-offset: 3px;
+}
+
+@keyframes deleteFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deleteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .delete-dialog {
+    padding: 24px 20px;
+  }
+
+  .delete-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-dialog-actions button {
+    width: 100%;
+  }
+}
+
+
+/* Address form validation */
+.address-field input.ng-invalid.ng-dirty,
+.address-field input.ng-invalid.ng-touched,
+.address-field select.ng-invalid.ng-dirty,
+.address-field select.ng-invalid.ng-touched {
+  border-color: #c66b6b;
+  box-shadow: 0 0 0 1px rgba(198, 107, 107, 0.12);
+}
+
+/* Error message */
+.profile-field-error {
+  display: block;
+  margin-top: 6px;
+  color: #d98282;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: errorFadeIn 200ms ease;
+}
+
+/* Error animation */
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Valid field */
+.address-field input.ng-valid.ng-dirty,
+.address-field select.ng-valid.ng-dirty {
+  border-color: rgba(198, 166, 107, 0.45);
+}
+
+/* ========================================
+   NAKAMA - CUSTOM SCROLLBAR
+======================================== */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8C744D;
+  border-radius: 10px;
+  border: 1px solid #0B0B0C;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6A66B;
+}
+
+::-webkit-scrollbar-corner {
+  background: #0B0B0C;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8C744D #0B0B0C;
+}

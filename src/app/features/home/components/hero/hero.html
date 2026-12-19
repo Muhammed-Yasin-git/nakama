@@ -3,11 +3,14 @@
   <div class="hero-background">
     <div class="red-sun"></div>
     <div class="background-glow"></div>
+    <div class="hero-grain"></div>
   </div>
 
   <div class="hero-container">
-    <!-- Hero Content -->
+
+    <!-- Hero content -->
     <div class="hero-content">
+
       <span class="hero-eyebrow" data-hero-eyebrow>
         <span class="eyebrow-line"></span>
         THE WORLD OF MANGA
@@ -18,46 +21,54 @@
         <span>A NEW WORLD.</span>
       </h1>
 
-      <p class="hero-description" data-hero-description>
-        Discover legendary stories, unforgettable characters and the worlds that stay with you long
-        after the final page.
-      </p>
 
+      <!-- Hero actions -->
       <div class="hero-actions" data-hero-actions>
-        <a href="/shop" class="primary-button">
-          EXPLORE COLLECTION
-          <span>↗</span>
+
+        <a
+          href="#saga-discovery"
+          class="primary-button"
+          (click)="scrollToSection($event, 'saga-discovery')"
+        >
+          <span class="button-label">EXPLORE COLLECTION</span>
+          <span class="button-arrow" aria-hidden="true">&#8599;</span>
         </a>
 
-        <a href="#new-arrivals" class="secondary-link">
-          Discover what's new
-          <span>↓</span>
+        <a
+          href="#new-arrivals"
+          class="secondary-link"
+          (click)="scrollToSection($event, 'new-arrivals')"
+        >
+          <span class="secondary-label">WHAT'S NEW</span>
+          <span class="secondary-arrow" aria-hidden="true">&#8595;</span>
         </a>
+
       </div>
 
       <div class="hero-bottom-note" data-hero-signature>
-        <span>仲間</span>
+        <span>&#x4EF2;&#x9593;</span>
         <p>FOR THE LOVE OF EVERY STORY.</p>
       </div>
+
     </div>
 
-    <!-- Hero Artwork -->
-    <div class="hero-visual">
+    <!-- Luffy artwork -->
+    <div class="hero-visual" data-hero-visual>
+      <div class="hero-artwork-glow"></div>
+
       <img
         src="/images/luffy-gear5.png"
         alt="Monkey D. Luffy in Gear 5"
         class="luffy-artwork"
         data-hero-artwork
+        fetchpriority="high"
       />
-
-      <div class="artwork-label">
-        <span>01 / THE JOURNEY</span>
-        <span>GEAR FIFTH</span>
-      </div>
     </div>
+
   </div>
 
-  <div class="hero-scroll-indicator">
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-indicator" data-hero-scroll>
     <span>SCROLL TO EXPLORE</span>
     <span class="scroll-line"></span>
   </div>

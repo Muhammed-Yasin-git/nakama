@@ -1,0 +1,255 @@
+
+:host {
+  display: block;
+  background: var(--color-background, #0b0b0c);
+  color: var(--color-ivory, #f5f0e8);
+}
+
+.site-footer {
+  border-top: 1px solid rgba(198, 166, 107, 0.24);
+  background: var(--color-background, #0b0b0c);
+}
+
+.footer-container {
+  width: min(100% - 14%, 1280px);
+  margin-inline: auto;
+}
+
+/* Main footer */
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-block: clamp(48px, 5.5vw, 68px) 46px;
+}
+
+.footer-brand-block {
+  align-self: center;
+}
+
+.footer-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--color-ivory, #f5f0e8);
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.footer-wordmark {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(23px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.footer-japanese {
+  color: var(--color-gold, #c6a66b);
+  font-family: var(--font-body, sans-serif);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.footer-tagline {
+  margin: 23px 0 0;
+  color: var(--color-muted, #a6a19a);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  line-height: 1.7;
+}
+
+/* Social links */
+
+.footer-social {
+  margin-left: auto;
+  align-self: center;
+  text-align: right;
+}
+
+.footer-label {
+  margin: 0 0 17px;
+  color: var(--color-gold, #c6a66b);
+  font-family: var(--font-body, sans-serif);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.footer-social ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social-link {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--color-muted, #a6a19a);
+  text-decoration: none;
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.footer-social-link svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.instagram-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.instagram-icon .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.facebook-icon,
+.youtube-icon {
+  fill: currentColor;
+}
+
+.youtube-icon .youtube-play {
+  fill: var(--color-background, #0b0b0c);
+}
+
+.footer-social-link:hover {
+  color: var(--color-gold, #c6a66b);
+  transform: translateY(-2px);
+}
+
+.footer-brand:focus-visible,
+.footer-social-link:focus-visible {
+  outline: 1px solid var(--color-gold, #c6a66b);
+  outline-offset: 5px;
+}
+
+.footer-social-link[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* Bottom strip */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+  border-top: 1px solid rgba(245, 240, 232, 0.12);
+  color: var(--color-muted, #a6a19a);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+}
+
+.footer-bottom p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer-made-for {
+  color: rgba(198, 166, 107, 0.85);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .footer-container {
+    width: calc(100% - 36px);
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    padding-block: 42px 34px;
+  }
+
+  .footer-brand-block {
+    min-width: 0;
+  }
+
+  .footer-wordmark {
+    font-size: 22px;
+  }
+
+  .footer-tagline {
+    margin-top: 19px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .footer-social {
+    margin-left: 0;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .footer-social ul {
+    gap: 9px;
+  }
+
+  .footer-social-link {
+    width: 25px;
+    height: 25px;
+  }
+
+  .footer-social-link svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .footer-bottom {
+    min-height: 52px;
+    gap: 10px;
+    font-size: clamp(6px, 1.8vw, 8px);
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-container {
+    width: calc(100% - 28px);
+  }
+
+  .footer-main {
+    column-gap: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 7px;
+  }
+
+  .footer-social ul {
+    gap: 5px;
+  }
+
+  .footer-bottom {
+    font-size: 6px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social-link,
+  .footer-brand {
+    transition: none;
+  }
+}

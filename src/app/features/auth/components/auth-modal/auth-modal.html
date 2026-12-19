@@ -1,0 +1,57 @@
+<div
+  #backdrop
+  class="auth-modal-backdrop"
+  [class.is-open]="authService.authModalOpen()"
+  [attr.aria-hidden]="authService.authModalOpen() ? null : 'true'"
+  [attr.inert]="authService.authModalOpen() ? null : ''"
+  (click)="onBackdropClick($event)"
+>
+  <section
+    #dialog
+    class="auth-modal-dialog"
+      [class.has-intent]="!!authService.pendingAuthIntent()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-heading"
+    aria-describedby="auth-modal-description"
+    (click)="$event.stopPropagation()"
+  >
+      <div class="auth-modal-artwork" role="img" aria-label="Manga inspired NAKAMA artwork"></div>
+      <div class="auth-modal-content">
+        <button
+          class="auth-modal-close"
+          type="button"
+          aria-label="Close sign in options"
+          (click)="dismiss()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+
+        <span class="auth-modal-eyebrow" data-auth-modal-content>YOUR NEXT CHAPTER</span>
+        <h2 id="auth-modal-heading" data-auth-modal-content>JOIN THE NAKAMA</h2>
+        <p id="auth-modal-description" data-auth-modal-content>Sign in or create an account to continue.</p>
+
+        <div class="auth-modal-actions" data-auth-modal-content>
+          <button #signInAction class="auth-modal-primary" type="button" (click)="navigateTo('/login')">
+            <span>SIGN IN</span>
+            <svg class="auth-modal-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button class="auth-modal-secondary" type="button" (click)="navigateTo('/register')">
+            <span>CREATE ACCOUNT</span>
+            <svg class="auth-modal-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        @if (authService.pendingAuthIntent(); as intent) {
+          <p class="auth-modal-intent" data-auth-modal-content>
+            Sign in to continue with {{ intent.productTitle }}.
+          </p>
+        }
+      </div>
+  </section>
+</div>

@@ -1,0 +1,269 @@
+
+<app-navbar />
+
+<main class="product-page">
+  <div class="product-page-container">
+    @if (loading()) {
+      <p class="page-state" role="status">Loading this volume&hellip;</p>
+    } @else if (error()) {
+      <section class="page-state state-panel" role="alert">
+        <span class="eyebrow">THE COLLECTION</span>
+        <h1>VOLUME UNAVAILABLE</h1>
+        <p>We couldn&rsquo;t load this manga right now. Please try again.</p>
+        <a routerLink="/products">RETURN TO ALL MANGAS</a>
+      </section>
+    } @else if (notFound() || !product()) {
+      <section class="page-state state-panel" role="status">
+        <span class="eyebrow">NAKAMA CATALOGUE</span>
+        <h1>VOLUME NOT FOUND</h1>
+        <p>This manga volume does not exist or is no longer listed.</p>
+        <a routerLink="/products">EXPLORE ALL MANGAS</a>
+      </section>
+    } @else {
+      @if (product(); as item) {
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a routerLink="/">HOME</a>
+          <span aria-hidden="true">/</span>
+          <a routerLink="/products">ALL MANGAS</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ item.series }}</span>
+        </nav>
+
+        <section class="product-layout" aria-labelledby="product-title">
+          <div class="artwork-column">
+            <div class="product-artwork">
+              @if (item.coverImage && !imageFailed()) {
+                <img
+                  [src]="item.coverImage"
+                  [alt]="item.title + ' manga cover'"
+                  fetchpriority="high"
+                  (error)="imageFailed.set(true)"
+                />
+              } @else {
+                <div
+                  class="artwork-placeholder"
+                  role="img"
+                  [attr.aria-label]="item.title + ' cover unavailable'"
+                >
+                  <span>{{ item.series }}</span>
+                  <small>VOLUME {{ item.volume }}</small>
+                </div>
+              }
+
+              @if (item.discountPercent > 0) {
+                <span class="discount-badge">
+                  {{ item.discountPercent }}% OFF
+                </span>
+              }
+            </div>
+
+            <p class="artwork-note">A PHYSICAL MANGA VOLUME</p>
+          </div>
+
+          <div class="product-copy">
+            <div class="product-identity">
+              @if (saga(); as associatedSaga) {
+                <a
+                  class="saga-link"
+                  [routerLink]="['/sagas', associatedSaga.slug]"
+                >
+                  {{ associatedSaga.name }}
+                </a>
+              } @else if (sagaError()) {
+                <span class="saga-unavailable">
+                  SAGA DETAILS UNAVAILABLE
+                </span>
+              } @else {
+                <span class="saga-link-text">{{ item.series }}</span>
+              }
+
+              <h1 id="product-title">{{ item.title }}</h1>
+
+              @if (item.rating > 0) {
+                <p
+                  class="rating"
+                  [attr.aria-label]="'Rating ' + item.rating + ' out of 5'"
+                >
+                  <span aria-hidden="true">&#9733;</span>
+                  {{ item.rating.toFixed(1) }}
+                </p>
+              }
+            </div>
+
+            <div class="price-block">
+              <strong class="current-price">
+                {{ item.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+              </strong>
+
+              @if (item.originalPrice !== null && item.originalPrice > item.price) {
+                <s class="original-price">
+                  {{ item.originalPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+                </s>
+              }
+
+              @if (item.discountPercent > 0) {
+                <span class="discount-copy">
+                  SAVE {{ item.discountPercent }}%
+                </span>
+              }
+            </div>
+
+            <p
+              class="stock-status stock-indicator"
+              [class.stock-healthy]="(item.stock | stockStatus).tone === 'healthy'"
+              [class.stock-low]="(item.stock | stockStatus).tone === 'low'"
+              [class.stock-empty]="(item.stock | stockStatus).tone === 'empty'"
+            >
+              {{ (item.stock | stockStatus).label }}
+            </p>
+
+            <div class="purchase-controls">
+              <div class="quantity-control" aria-label="Choose quantity">
+                <span class="quantity-label">QUANTITY</span>
+
+                <div class="quantity-stepper">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    [disabled]="quantity() <= 1"
+                    (click)="changeQuantity(-1)"
+                  >
+                    &minus;
+                  </button>
+
+                  <output aria-live="polite">{{ quantity() }}</output>
+
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    [disabled]="maxSelectableQuantity() <= 0 || quantity() >= maxSelectableQuantity()"
+                    (click)="changeQuantity(1)"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="purchase-actions">
+                @if (cartQuantity() > 0) {
+                  <a class="add-button" routerLink="/cart">
+                    GO TO CART
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                } @else {
+                  <button
+                    class="add-button"
+                    type="button"
+                    [disabled]="item.stock <= 0 || adding()"
+                    (click)="addToCart($event)"
+                  >
+                    {{ adding() ? 'ADDING…' : 'ADD TO CART' }}
+                  </button>
+                }
+
+                <button
+                  class="buy-button"
+                  type="button"
+                  [disabled]="item.stock <= 0"
+                  (click)="buyNow($event)"
+                >
+                  BUY NOW
+                  <span aria-hidden="true">&#8599;</span>
+                </button>
+              </div>
+
+              <button
+                class="wishlist-action"
+                type="button"
+                [attr.aria-pressed]="isWishlisted(item.id)"
+                [attr.aria-label]="isWishlisted(item.id) ? 'Remove from wishlist' : 'Add to wishlist'"
+                (click)="toggleWishlist($event)"
+              >
+                <span aria-hidden="true">
+                  @if (isWishlisted(item.id)) {
+                    &#9829;
+                  } @else {
+                    &#9825;
+                  }
+                </span>
+
+                {{ isWishlisted(item.id) ? 'REMOVE FROM WISHLIST' : 'ADD TO WISHLIST' }}
+              </button>
+            </div>
+
+            <section
+              class="description-section"
+              aria-labelledby="description-title"
+            >
+              <span class="eyebrow" id="description-title">
+                ABOUT THIS VOLUME
+              </span>
+
+              @if (item.description) {
+                <p class="description">{{ item.description }}</p>
+              }
+
+              <dl class="product-facts">
+                @if (item.series) {
+                  <div>
+                    <dt>Series</dt>
+                    <dd>{{ item.series }}</dd>
+                  </div>
+                }
+
+                @if (item.volume) {
+                  <div>
+                    <dt>Volume</dt>
+                    <dd>{{ item.volume }}</dd>
+                  </div>
+                }
+
+                @if (item.edition) {
+                  <div>
+                    <dt>Edition</dt>
+                    <dd>{{ item.edition }}</dd>
+                  </div>
+                }
+
+                @if (saga(); as associatedSaga) {
+                  <div>
+                    <dt>Associated saga</dt>
+                    <dd>
+                      <a [routerLink]="['/sagas', associatedSaga.slug]">
+                        {{ associatedSaga.name }}
+                      </a>
+                    </dd>
+                  </div>
+                }
+              </dl>
+            </section>
+          </div>
+        </section>
+      }
+    }
+  </div>
+
+  @if (pendingIntent(); as pending) {
+    <div class="product-toast intent-toast" role="status" aria-live="polite">
+      Signed in. Continue with this volume?
+
+      <button type="button" (click)="continueAfterSignIn()">
+        @switch (pending.intent.action) {
+          @case ('add-to-cart') {
+            ADD TO CART
+          }
+          @case ('go-to-cart') {
+            GO TO CART
+          }
+          @case ('buy-now') {
+            CONTINUE TO BUY NOW
+          }
+        }
+
+        <span aria-hidden="true">&#8599;</span>
+      </button>
+    </div>
+  }
+</main>
+
+<app-footer />

@@ -1,0 +1,91 @@
+
+<main class="not-found">
+
+  <!-- Background artwork -->
+  <img
+    class="not-found__artwork"
+    src="/images/404-image.png"
+    alt="Monkey D. Luffy relaxing aboard a pirate ship"
+    fetchpriority="high"
+  />
+
+  <!-- Dark overlay -->
+  <div class="not-found__overlay"></div>
+
+  <!-- Brand -->
+  <header class="not-found__brand">
+    <a routerLink="/" aria-label="NAKAMA home">
+      <span class="not-found__brand-japanese">仲間</span>
+
+      <span class="not-found__brand-details">
+        <span class="not-found__brand-name">NAKAMA</span>
+        <span class="not-found__brand-subtitle">
+          MANGA BOOKSTORE
+        </span>
+      </span>
+    </a>
+  </header>
+
+  <!-- Error content -->
+  <section
+    class="not-found__content"
+    aria-labelledby="error-title"
+  >
+    <span class="not-found__eyebrow">
+      <span class="not-found__eyebrow-line"></span>
+      LOST AT SEA
+      <span class="not-found__eyebrow-line"></span>
+    </span>
+
+    <h1 id="error-title" class="not-found__number">
+      404
+    </h1>
+
+    <h2 class="not-found__title">
+      PAGE NOT FOUND
+    </h2>
+
+    <span class="not-found__divider"></span>
+
+    <p class="not-found__message">
+      Looks like this story hasn't been written yet.
+    </p>
+
+    <!-- Navigation buttons -->
+    <div class="not-found__actions">
+
+      <a
+        class="not-found__button not-found__button--primary"
+        routerLink="/"
+      >
+        RETURN HOME
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10" />
+        </svg>
+      </a>
+
+      <a
+        class="not-found__button not-found__button--secondary"
+        routerLink="/products"
+      >
+        EXPLORE MANGA
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </a>
+
+    </div>
+
+    <span class="not-found__footer-note">
+      EVERY STORY FINDS ITS WAY.
+    </span>
+  </section>
+
+  <!-- Bottom label -->
+  <span class="not-found__corner-label">
+    NAKAMA · EST. FOR THE LOVE OF STORIES
+  </span>
+
+</main>

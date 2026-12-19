@@ -1,0 +1,217 @@
+
+<app-navbar />
+
+<main class="cart-page">
+  <div class="cart-container">
+    <a class="cart-back" routerLink="/products">
+      <span aria-hidden="true">←</span>
+      CONTINUE SHOPPING
+    </a>
+
+    <header class="cart-heading">
+      <h1>YOUR CART</h1>
+
+      @if (items().length) {
+        <button
+          class="clear-cart"
+          type="button"
+          (click)="openClearCartModal()"
+        >
+          CLEAR CART
+        </button>
+      }
+    </header>
+
+    @if (!persistenceAvailable()) {
+      <p class="cart-feedback" role="status">
+        Your cart is available for this visit, but browser storage could not save the latest change.
+      </p>
+    }
+
+    @if (notice() === 'quantity-limited') {
+      <p class="cart-feedback" role="status">
+        Quantity was limited by stock or the five-unit maximum.
+      </p>
+    }
+
+    @if (notice() === 'out-of-stock') {
+      <p class="cart-feedback" role="status">
+        This volume is currently out of stock.
+      </p>
+    }
+
+    @if (items().length === 0) {
+      <section class="cart-empty" aria-live="polite">
+        <p>Your cart is waiting for a story.</p>
+        <a routerLink="/products">DISCOVER MANGA</a>
+      </section>
+    } @else {
+      <div class="cart-layout">
+        <ul class="cart-items" aria-label="Cart items">
+          @for (item of items(); track item.currentProduct.id) {
+            <li class="cart-item">
+              <a
+                class="cart-cover"
+                [routerLink]="['/products', item.currentProduct.id]"
+                [attr.aria-label]="'View ' + item.currentProduct.title"
+              >
+                @if (item.currentProduct.coverImage) {
+                  <img
+                    [src]="item.currentProduct.coverImage"
+                    [alt]="item.currentProduct.title + ' cover'"
+                  />
+                } @else {
+                  <span class="cart-cover-placeholder" aria-hidden="true">
+                    NAKAMA
+                  </span>
+                }
+              </a>
+
+              <div class="cart-item-details">
+                <a
+                  class="cart-title"
+                  [routerLink]="['/products', item.currentProduct.id]"
+                >
+                  <h2>{{ item.currentProduct.title }}</h2>
+                </a>
+
+                <p>
+                  {{ item.currentProduct.series }} · Volume
+                  {{ item.currentProduct.volume }}
+                </p>
+
+                <span
+                  class="stock-indicator"
+                  [class.stock-healthy]="(item.currentProduct.stock | stockStatus).tone === 'healthy'"
+                  [class.stock-low]="(item.currentProduct.stock | stockStatus).tone === 'low'"
+                  [class.stock-empty]="(item.currentProduct.stock | stockStatus).tone === 'empty'"
+                >
+                  {{ (item.currentProduct.stock | stockStatus).label }}
+                </span>
+
+                <div class="cart-price-line">
+                  @if (
+                    item.currentProduct.originalPrice &&
+                    item.currentProduct.originalPrice > item.currentProduct.price
+                  ) {
+                    <s>
+                      {{ item.currentProduct.originalPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+                    </s>
+                  }
+
+                  <strong>
+                    {{ item.currentProduct.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+                  </strong>
+
+                  @if (item.currentProduct.discountPercent > 0) {
+                    <small>{{ item.currentProduct.discountPercent }}% OFF</small>
+                  }
+                </div>
+
+                <div class="cart-item-actions">
+                  <div
+                    class="quantity-control"
+                    [attr.aria-label]="'Quantity for ' + item.currentProduct.title"
+                  >
+                    <button
+                      type="button"
+                      [disabled]="item.quantity <= 1"
+                      [attr.aria-label]="'Decrease quantity of ' + item.currentProduct.title"
+                      (click)="decrement(item)"
+                    >
+                      −
+                    </button>
+
+                    <output aria-live="polite">{{ item.quantity }}</output>
+
+                    <button
+                      type="button"
+                      [disabled]="item.quantity >= maximumFor(item)"
+                      [attr.aria-label]="'Increase quantity of ' + item.currentProduct.title"
+                      (click)="increment(item)"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  @if (
+                    item.quantity >= maximumFor(item) &&
+                    item.currentProduct.stock > 0
+                  ) {
+                    <span class="quantity-limit">
+                      MAX {{ maximumFor(item) }}
+                    </span>
+                  }
+
+                  <button
+                    class="remove-item"
+                    type="button"
+                    (click)="remove(item.currentProduct.id)"
+                    [attr.aria-label]="'Remove ' + item.currentProduct.title + ' from cart'"
+                  >
+                    REMOVE
+                  </button>
+                </div>
+              </div>
+
+              <strong class="line-total">
+                {{ item.currentProduct.price * item.quantity | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+              </strong>
+            </li>
+          }
+        </ul>
+
+        <aside class="cart-summary" aria-label="Cart summary">
+          <span class="cart-eyebrow">NAKAMA ORDER</span>
+          <h2>ORDER SUMMARY</h2>
+
+          <p><span>Items</span><span>{{ itemCount() }}</span></p>
+
+          <p>
+            <span>Subtotal</span>
+            <span>{{ subtotal() | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+          </p>
+
+          <p>
+            <span>Discount</span>
+            <span class="discount-value">
+              −{{ discountTotal() | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+            </span>
+          </p>
+
+          <p>
+            <span>Delivery</span>
+            <span>{{ deliveryCharge | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+          </p>
+
+          <p class="cart-total">
+            <strong>Total</strong>
+            <strong>{{ total() | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>
+          </p>
+
+          <button
+            class="checkout-button"
+            type="button"
+            (click)="proceedToCheckout()"
+          >
+            PROCEED TO CHECKOUT
+            <span aria-hidden="true">↗</span>
+          </button>
+        </aside>
+      </div>
+    }
+  </div>
+</main>
+
+<app-confirm-modal
+  [open]="clearCartModalOpen()"
+  title="CLEAR YOUR CART?"
+  message="Are you sure you want to remove all items from your cart? This action cannot be undone."
+  confirmText="CLEAR CART"
+  cancelText="CANCEL"
+  variant="danger"
+  (confirmed)="confirmClearCart()"
+  (cancelled)="closeClearCartModal()"
+/>
+
+<app-footer />

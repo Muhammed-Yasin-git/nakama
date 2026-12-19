@@ -1,10 +1,16 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideState, provideStore } from '@ngrx/store';
 import { App } from './app';
+import { authFeature } from './features/auth/state/auth.reducer';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideStore(), provideState(authFeature)],
     })
       .compileComponents();
   });
@@ -15,10 +21,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('renders the root outlet and shared authentication modal', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, nakama');
+    expect(compiled.querySelector('.app-route-content router-outlet')).toBeTruthy();
+    expect(compiled.querySelector('app-auth-modal')).toBeTruthy();
   });
 });
