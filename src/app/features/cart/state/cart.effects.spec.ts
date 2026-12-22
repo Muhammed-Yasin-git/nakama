@@ -44,7 +44,7 @@ describe('CartEffects', () => {
   });
 
   it('loads only the authenticated users scoped cart after session restoration', async () => {
-    const user = { id: 'reader-a', username: 'Reader', email: 'reader@example.com' };
+    const user = { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' as const };
     const items: CartItem[] = [{ product: product(), quantity: 1 }];
     persistence.loadCart.mockReturnValueOnce(items);
     const result = firstValueFrom(effects.restoreForUser$);

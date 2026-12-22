@@ -13,6 +13,9 @@
     @if (checkoutMessage()) {
       <p class="checkout-feedback" role="alert">{{ checkoutMessage() }}</p>
     }
+    @if (priceReviewRequired()) {
+      <p class="checkout-feedback" role="status">The order was not submitted. Review the refreshed total, then use the confirmation button to approve the updated amount.</p>
+    }
 
     @if (localError()) {
       <p class="checkout-feedback" role="alert">{{ localError() }}</p>
@@ -319,6 +322,8 @@
             {{ paymentMethod() === 'upi' && checkoutStatus() === 'simulating'
               ? 'SIMULATING…'
               : 'PLACING ORDER…' }}
+          } @else if (priceReviewRequired()) {
+            {{ paymentMethod() === 'upi' ? 'CONFIRM UPDATED TOTAL & SIMULATE PAYMENT' : 'CONFIRM UPDATED TOTAL & PLACE ORDER' }}
           } @else if (paymentMethod() === 'upi') {
             SIMULATE PAYMENT
           } @else {

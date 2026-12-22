@@ -32,6 +32,7 @@ export const CheckoutActions = createActionGroup({
     'Payment Simulation Failed': props<{ message: string }>(),
     'Order Created': props<{ order: Order }>(),
     'Order Creation Failed': props<{ message: string }>(),
+    'Price Review Required': props<{ message: string }>(),
 
     // State cleanup
     'State Cleared': emptyProps(),

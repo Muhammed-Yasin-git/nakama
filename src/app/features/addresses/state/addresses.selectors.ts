@@ -1,8 +1,8 @@
 import { createSelector } from '@ngrx/store';
-import { addressesAdapter, addressesFeature } from './addresses.reducer';
+import { addressesAdapter, addressesFeature, type AddressesState } from './addresses.reducer';
 
 const entitySelectors = addressesAdapter.getSelectors();
-export const selectAddressesState = addressesFeature.selectAddressesState;
+export const selectAddressesState = (state: { addresses: AddressesState }) => state.addresses;
 export const selectAllAddresses = createSelector(selectAddressesState, entitySelectors.selectAll);
 export const selectAddressEntities = createSelector(selectAddressesState, entitySelectors.selectEntities);
 export const selectAddressesStatus = addressesFeature.selectStatus;

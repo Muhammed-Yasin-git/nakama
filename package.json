@@ -2,14 +2,14 @@
   "name": "nakama",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve --host 0.0.0.0",
-    "server": "json-server --watch db.json --port 3000",
-    "dev": "concurrently -k \"npm:start\" \"npm:server\"",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
+  "ng": "ng",
+  "start": "ng serve --host 0.0.0.0",
+  "server": "json-server --watch db.json --port 3000",
+  "dev": "concurrently -k \"npm:start\" \"npm:server\"",
+  "build": "ng build",
+  "watch": "ng build --watch --configuration development",
+  "test": "ng test"
+},
   "private": true,
   "packageManager": "npm@12.2.2",
   "dependencies": {

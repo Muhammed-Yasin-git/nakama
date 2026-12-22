@@ -1,0 +1,47 @@
+:host { display: block; min-width: 0; }
+.editor-form { display: grid; gap: 12px; }
+.editor-panel { min-width: 0; border: 1px solid var(--admin-border); border-radius: 12px; background: var(--admin-surface); padding: 15px; }
+.editor-section-title { margin: 0 0 13px; color: var(--admin-text); font-family: var(--font-heading); font-size: 13px; font-weight: 600; }
+.editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.editor-grid-pricing { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.editor-field { display: grid; min-width: 0; align-content: start; gap: 5px; color: var(--admin-muted); font-size: 10px; font-weight: 600; }
+.editor-field-wide { grid-column: 1 / -1; }
+.editor-field input, .editor-field textarea { width: 100%; min-width: 0; min-height: 37px; border: 1px solid var(--admin-border); border-radius: 7px; outline: none; background: var(--admin-elevated); padding: 8px 10px; color: var(--admin-text); font: inherit; font-size: 12px; font-weight: 400; }
+.editor-field textarea { resize: vertical; }
+.editor-field input:focus-visible, .editor-field textarea:focus-visible { border-color: var(--admin-focus); outline: 2px solid color-mix(in srgb, var(--admin-focus) 35%, transparent); outline-offset: 1px; }
+.editor-field small, .editor-help { margin: 0; color: var(--admin-muted); font-size: 9px; font-weight: 400; }
+.editor-error { color: var(--admin-error); font-size: 10px; font-weight: 500; }
+.editor-feedback { border: 1px solid var(--admin-error); border-radius: 8px; background: var(--admin-surface); padding: 10px 12px; color: var(--admin-text); font-size: 11px; }
+.editor-calculated-price { display: flex; min-height: 37px; align-items: center; border: 1px solid var(--admin-border); border-radius: 7px; background: var(--admin-active); padding: 0 10px; color: var(--admin-accent); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.editor-button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; border: 1px solid var(--admin-border); border-radius: 7px; padding: 0 12px; color: var(--admin-text); font-size: 10px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.editor-button-secondary { background: var(--admin-surface); }
+.editor-button-secondary:hover { border-color: var(--admin-accent); background: var(--admin-hover); }
+.editor-button-primary { border-color: var(--admin-accent); background: var(--admin-accent); color: var(--admin-background); }
+.editor-button-primary:hover { filter: brightness(1.06); }
+.editor-button-primary:disabled, .editor-button:disabled { cursor: wait; opacity: .65; }
+.editor-button:focus-visible, .editor-link-button:focus-visible, .editor-image-tabs button:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+.editor-image-tabs { display: flex; width: fit-content; gap: 3px; margin-bottom: 12px; border: 1px solid var(--admin-border); border-radius: 8px; background: var(--admin-elevated); padding: 3px; }
+.editor-image-tabs button { min-height: 31px; border: 1px solid transparent; border-radius: 6px; background: transparent; padding: 0 10px; color: var(--admin-muted); font: inherit; font-size: 10px; cursor: pointer; }
+.editor-image-tabs button.is-active { border-color: var(--admin-border); background: var(--admin-surface); color: var(--admin-accent); }
+.editor-cover-layout { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: start; gap: 16px; }
+.editor-image-source { display: grid; min-width: 0; align-content: start; gap: 9px; }
+.editor-dropzone { display: grid; min-height: 142px; place-content: center; justify-items: center; gap: 7px; border: 1px dashed var(--admin-border); border-radius: 9px; background: var(--admin-elevated); padding: 14px; color: var(--admin-text); text-align: center; }
+.editor-dropzone svg { width: 24px; height: 24px; fill: none; stroke: var(--admin-accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.editor-dropzone strong { font-size: 11px; font-weight: 600; }
+.editor-dropzone > span { color: var(--admin-muted); font-size: 9px; }
+.editor-file-button { position: relative; overflow: hidden; cursor: pointer; }
+.editor-file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.editor-file-button:focus-within { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+.editor-file-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--admin-muted); font-size: 10px; }
+.editor-cover-preview { display: grid; justify-items: start; gap: 7px; }
+.editor-cover-frame { display: grid; width: 150px; aspect-ratio: 2 / 3; place-items: center; overflow: hidden; border: 1px solid var(--admin-border); border-radius: 8px; background: var(--admin-elevated); color: var(--admin-muted); font-size: 10px; text-align: center; }
+.editor-cover-frame img { width: 100%; height: 100%; object-fit: contain; }
+.editor-cover-status { color: var(--admin-muted); font-size: 9px; }
+.editor-link-button { border: 0; background: transparent; padding: 0; color: var(--admin-warning); font: inherit; font-size: 10px; cursor: pointer; }
+.editor-uploading { display: flex; align-items: center; gap: 8px; color: var(--admin-muted); font-size: 10px; }
+.editor-spinner { width: 13px; height: 13px; border: 2px solid var(--admin-border); border-top-color: var(--admin-accent); border-radius: 50%; animation: editor-spin .8s linear infinite; }
+.editor-form-actions { display: flex; justify-content: flex-end; }
+@keyframes editor-spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .editor-grid-pricing { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .editor-panel { padding: 12px; } .editor-grid, .editor-grid-pricing { grid-template-columns: minmax(0, 1fr); } .editor-cover-layout { grid-template-columns: minmax(0, 1fr); } .editor-cover-preview { grid-row: 1; } .editor-cover-frame { width: 112px; } }
+@media (prefers-reduced-motion: reduce) { .editor-button, .editor-spinner { transition: none; animation: none; } }

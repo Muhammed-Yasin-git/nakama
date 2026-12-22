@@ -1,0 +1,71 @@
+<section class="mx-auto w-full max-w-[1120px]" aria-labelledby="product-editor-title">
+  <header class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <h1 id="product-editor-title" class="m-0 font-admin-heading text-2xl font-semibold tracking-tight text-admin-text">{{ isEdit() ? 'Edit product' : 'Add product' }}</h1>
+    <a class="editor-button editor-button-secondary" routerLink="/admin/products">Cancel</a>
+  </header>
+  @if (missingProduct()) {
+    <section class="editor-panel" role="alert"><p>This product could not be found.</p><a class="editor-button editor-button-secondary" routerLink="/admin/products">Back to products</a></section>
+  } @else {
+    <form class="editor-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (formError()) { <div class="editor-feedback" role="alert">{{ formError() }}</div> }
+
+      <section class="editor-panel" aria-labelledby="product-info-title">
+        <h2 id="product-info-title" class="editor-section-title">Product information</h2>
+        <div class="editor-grid">
+          <label class="editor-field editor-field-wide">Product title<input formControlName="title" autocomplete="off" />@if (fieldInvalid('title')) { <span class="editor-error">A title is required (120 characters maximum).</span> }</label>
+          <div class="editor-field"><span>Saga</span><app-admin-select label="Product saga" [options]="sagaOptions()" [value]="form.controls.sagaId.value" (valueChange)="setSaga($event)" />@if (fieldInvalid('sagaId')) { <span class="editor-error">Choose a valid saga.</span> }</div>
+          <label class="editor-field">Volume<input formControlName="volume" type="number" min="1" step="1" />@if (fieldInvalid('volume')) { <span class="editor-error">Enter a whole volume number greater than zero.</span> }</label>
+          <label class="editor-field">Edition<input formControlName="edition" />@if (fieldInvalid('edition')) { <span class="editor-error">An edition is required.</span> }</label>
+        </div>
+      </section>
+
+      <section class="editor-panel" aria-labelledby="pricing-title">
+        <h2 id="pricing-title" class="editor-section-title">Pricing and inventory</h2>
+        <div class="editor-grid editor-grid-pricing">
+          <label class="editor-field">Original price (₹)<input formControlName="originalPrice" type="number" min="1" step="0.01" />@if (fieldInvalid('originalPrice')) { <span class="editor-error">Enter a finite positive price.</span> }</label>
+          <label class="editor-field">Discount percentage<input formControlName="discountPercent" type="number" min="0" max="99.99" step="0.01" />@if (fieldInvalid('discountPercent')) { <span class="editor-error">Enter a discount from 0% to less than 100%.</span> }</label>
+          <div class="editor-field"><span>Calculated selling price</span><output class="editor-calculated-price" aria-live="polite">{{ calculatedSellingPrice() | currency:'INR':'symbol':'1.0-0':'en-IN' }}</output>@if (pricingInvalid()) { <span class="editor-error">This price would be zero or invalid.</span> } @else if (savings > 0) { <small>Customer saves {{ savings | currency:'INR':'symbol':'1.0-0':'en-IN' }}</small> }</div>
+          <label class="editor-field">Stock quantity<input formControlName="stock" type="number" min="0" step="1" />@if (fieldInvalid('stock')) { <span class="editor-error">Enter a whole stock quantity of zero or more.</span> }</label>
+        </div>
+      </section>
+
+      <section class="editor-panel" aria-labelledby="cover-title">
+        <h2 id="cover-title" class="editor-section-title">Product cover</h2>
+        <div class="editor-image-tabs" role="group" aria-label="Choose image source">
+          <button type="button" [class.is-active]="imageMode() === 'upload'" [attr.aria-pressed]="imageMode() === 'upload'" (click)="setImageMode('upload')">Upload image</button>
+          <button type="button" [class.is-active]="imageMode() === 'import'" [attr.aria-pressed]="imageMode() === 'import'" (click)="setImageMode('import')">Import from URL</button>
+        </div>
+        <div class="editor-cover-layout">
+          <div class="editor-image-source">
+            @if (imageMode() === 'upload') {
+              <div class="editor-dropzone" (drop)="onDrop($event)" (dragover)="onDragOver($event)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>
+                <strong>Drop a manga cover here</strong><span>JPG, PNG or WEBP · up to 5 MB</span>
+                <label class="editor-button editor-button-secondary editor-file-button">Browse files<input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" (change)="onFileInput($event)" /></label>
+              </div>
+            } @else {
+              <label class="editor-field">Public image URL<input type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/cover.jpg" [value]="remoteUrl()" (input)="setRemoteUrl($any($event.target).value)" /></label>
+              <button class="editor-button editor-button-secondary" type="button" [disabled]="uploading() || saving()" (click)="importImage()">{{ uploading() ? 'Importing image…' : 'Import into Cloudinary' }}</button>
+              <p class="editor-help">Only public HTTPS images are accepted. The imported copy is stored in Cloudinary.</p>
+            }
+            @if (selectedFile(); as file) { <div class="editor-file-meta"><span>{{ file.name }}</span><span>{{ (file.size / 1024 / 1024) | number:'1.1-1' }} MB</span></div> }
+            @if (imageError()) { <p class="editor-error" role="alert">{{ imageError() }}</p> }
+            @if (uploading()) { <div class="editor-uploading" role="status"><span class="editor-spinner" aria-hidden="true"></span>{{ imageMode() === 'import' ? 'Importing image into Cloudinary…' : 'Uploading image to Cloudinary…' }}</div> }
+          </div>
+          <div class="editor-cover-preview">
+            <div class="editor-cover-frame">@if (imagePreview()) { <img [src]="imagePreview()" alt="Selected product cover preview" /> } @else { <span>Cover preview</span> }</div>
+            <div class="editor-cover-status">@if (imageIsTemporary()) { <span>Temporary preview — upload is required before saving</span> } @else if (imagePreview()) { <span>{{ selectedFile() || remoteUrl() ? 'Stored image ready' : 'Current saved image' }}</span> } @else { <span>No cover selected</span> }</div>
+            @if (imagePreview() && (selectedFile() || hasPreparedUpload())) { <button class="editor-link-button" type="button" (click)="removeSelectedImage()">Remove selected image</button> }
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-panel" aria-labelledby="description-title">
+        <h2 id="description-title" class="editor-section-title">Description</h2>
+        <label class="editor-field">Product description<textarea formControlName="description" rows="4" maxlength="3000"></textarea>@if (fieldInvalid('description')) { <span class="editor-error">Description must be 3,000 characters or fewer.</span> }</label>
+      </section>
+
+      <div class="editor-form-actions"><button class="editor-button editor-button-primary" type="submit" [disabled]="saving() || uploading()">{{ uploading() ? 'Uploading cover…' : saving() ? 'Saving…' : isEdit() ? 'Save changes' : 'Create product' }}</button></div>
+    </form>
+  }
+</section>

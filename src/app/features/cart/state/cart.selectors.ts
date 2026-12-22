@@ -1,9 +1,9 @@
 import { createSelector } from '@ngrx/store';
 import { CHECKOUT_CONFIG } from '../../../core/config/checkout.config';
-import { cartAdapter, cartFeature } from './cart.reducer';
+import { cartAdapter, cartFeature, type CartState } from './cart.reducer';
 
+export const selectCartState = (state: { cart: CartState }) => state.cart;
 const entitySelectors = cartAdapter.getSelectors();
-export const selectCartState = cartFeature.selectCartState;
 export const selectAllCartItems = createSelector(selectCartState, entitySelectors.selectAll);
 export const selectCartItemEntities = createSelector(selectCartState, entitySelectors.selectEntities);
 export const selectCartItemCount = createSelector(selectAllCartItems, (items) =>

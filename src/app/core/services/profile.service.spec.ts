@@ -27,11 +27,11 @@ describe('ProfileService', () => {
 
   it('patches only editable profile fields, never ID or email', () => {
     let username = '';
-    service.updateProfile('reader-a', { username: 'NewReader', mobileNumber: '9876543210' }).subscribe((value) => username = value.username);
+    service.updateProfile('reader-a', { username: 'NewReader', mobileNumber: '9000000000' }).subscribe((value) => username = value.username);
     const request = http.expectOne('http://localhost:3000/users/reader-a');
     expect(request.request.method).toBe('PATCH');
-    expect(request.request.body).toEqual({ username: 'NewReader', mobileNumber: '9876543210' });
-    request.flush({ ...user(), username: 'NewReader', mobileNumber: '9876543210' });
+    expect(request.request.body).toEqual({ username: 'NewReader', mobileNumber: '9000000000' });
+    request.flush({ ...user(), username: 'NewReader', mobileNumber: '9000000000' });
     expect(username).toBe('NewReader');
   });
 

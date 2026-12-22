@@ -12,7 +12,12 @@ export interface MangaProduct {
   stock: number;
   rating: number;
   addedAt: string;
+  /** Reliable catalogue creation time for newly created records; legacy rows may not have it. */
+  createdAt?: string;
   sagaId: string;
   sagaSlug: string;
+  /** Missing visibility keeps legacy catalogue records listed by default. */
+  isListed?: boolean;
+  imagePublicId?: string;
 }
 

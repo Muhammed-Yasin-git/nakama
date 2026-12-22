@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, exhaustMap, map, of, tap } from 'rxjs';
+import { catchError, exhaustMap, map, of, switchMap, tap } from 'rxjs';
 import {
   AuthService,
   InvalidCredentialsError,
@@ -19,7 +19,7 @@ export class AuthEffects {
 
   readonly restoreSession$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.restoreSessionRequested),
-    map(() => this.authService.restoreSession()),
+    switchMap(() => this.authService.restoreSession()),
     map((user) => AuthActions.sessionRestored({ user })),
   ));
 

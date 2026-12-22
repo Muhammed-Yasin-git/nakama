@@ -8,11 +8,14 @@ import type {
 
 export type CheckoutValidation =
   | { valid: true; request: CreateOrderRequest }
-  | { valid: false; message: string };
+  | { valid: false; message: string; priceChanges?: MangaProduct[] };
 
 export interface CheckoutLine {
   productId: string;
   quantity: number;
+  /** The amount rendered in the customer's checkout when the submit action was dispatched. */
+  expectedUnitPrice?: number;
+  productTitle?: string;
 }
 
 export function preferredDeliveryAddress(addresses: Address[]): Address | null {
@@ -79,13 +82,17 @@ export function createOrderRequest(
     if (!product) {
       return {
         valid: false,
-        message: `Product ${productId} is no longer available.`,
+        message: `${lines.find((line) => line.productId === productId)?.productTitle ?? productId} is no longer available. Please review your items before proceeding.`,
       };
+    }
+
+    if (product.isListed === false) {
+      return { valid: false, message: `${product.title} is no longer available for purchase. Please review your items before proceeding.` };
     }
 
     if (
       !Number.isFinite(product.price) ||
-      product.price < 0 ||
+      product.price <= 0 ||
       (product.originalPrice !== null &&
         (!Number.isFinite(product.originalPrice) ||
           product.originalPrice < product.price))
@@ -102,6 +109,15 @@ export function createOrderRequest(
         message: product.stock > 0
           ? `Only ${product.stock} ${product.stock === 1 ? 'copy is' : 'copies are'} available for ${product.title}.`
           : `${product.title} is out of stock.`,
+      };
+    }
+
+    const presentedPrice = lines.find((line) => line.productId === productId)?.expectedUnitPrice;
+    if (presentedPrice !== undefined && presentedPrice !== product.price) {
+      return {
+        valid: false,
+        message: `The price for ${product.title} has changed. The updated total is shown below; confirm it before placing the order.`,
+        priceChanges: [product],
       };
     }
 

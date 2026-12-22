@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CreateOrderRequest, Order } from '../interfaces/order.interface';
-import { OrderService } from './order.service';
+import { OrderService, type CancellationResult } from './order.service';
 
 const now = new Date('2026-12-17T12:00:00.000Z');
 
@@ -64,7 +64,7 @@ describe('OrderService', () => {
       ...existingOrder(), id: 'order-a', status,
       payment: { method: 'upi', status: 'simulated_success' },
     };
-    let result: Order | undefined;
+    let result: CancellationResult | undefined;
     service.cancelOrder('order-a', 'reader-a', 'Ordered by mistake').subscribe((order) => result = order);
     const lookup = http.expectOne((entry) => entry.url === 'http://localhost:3000/orders'
       && entry.params.get('id') === 'order-a' && entry.params.get('userId') === 'reader-a');
@@ -76,8 +76,8 @@ describe('OrderService', () => {
     expect(update.request.body.cancellation.cancelledAt).toBe(now.toISOString());
     expect(update.request.body.payment).toBeUndefined();
     update.flush({ ...current, ...update.request.body });
-    expect(result?.status).toBe('cancelled');
-    expect(result?.payment).toEqual({ method: 'upi', status: 'simulated_success' });
+    expect(result?.order.status).toBe('cancelled');
+    expect(result?.order.payment).toEqual({ method: 'upi', status: 'simulated_success' });
   });
 
   it('rejects an empty cancellation reason without making an API request', () => {
@@ -101,7 +101,7 @@ describe('OrderService', () => {
 
 const orderRequest: CreateOrderRequest = {
   userId: 'reader-a', items: [], subtotal: 0, discountTotal: 0, deliveryCharge: 0, total: 0,
-  deliveryAddress: { recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '12 Manga House', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
+  deliveryAddress: { recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '12 Manga House', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
   status: 'placed', payment: { method: 'cod', status: 'pending' }, cancellation: null,
 };
 function existingOrder(): Order {

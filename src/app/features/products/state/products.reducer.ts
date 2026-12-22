@@ -14,7 +14,7 @@ export interface ProductsState extends EntityState<MangaProduct> {
 export const productsAdapter = createEntityAdapter<MangaProduct>({
   selectId: (product: MangaProduct) => product.id,
   sortComparer: (first, second) =>
-    Date.parse(second.addedAt) - Date.parse(first.addedAt),
+    compareCatalogueAge(first, second),
 });
 
 const initialState: ProductsState = productsAdapter.getInitialState({
@@ -54,9 +54,34 @@ export const productsReducer = createReducer(
       state,
     ),
   ),
+  on(ProductsActions.productListingsChanged, (state, { products }) =>
+    productsAdapter.upsertMany(products, { ...state, error: null }),
+  ),
+  on(ProductsActions.productListingsPartiallyChanged, (state, { products }) =>
+    productsAdapter.upsertMany(products, { ...state, error: null }),
+  ),
+  on(ProductsActions.productCreated, (state, { product }) =>
+    productsAdapter.addOne(product, { ...state, error: null }),
+  ),
+  on(ProductsActions.productUpdated, (state, { product }) =>
+    productsAdapter.upsertOne(product, { ...state, error: null }),
+  ),
+  on(ProductsActions.productListingChangeFailed, (state, { message }) => ({ ...state, error: message })),
+  on(ProductsActions.productCreateFailed, (state, { message }) => ({ ...state, error: message })),
+  on(ProductsActions.productUpdateFailed, (state, { message }) => ({ ...state, error: message })),
 );
 
 export const productsFeature = createFeature({
   name: 'products',
   reducer: productsReducer,
 });
+
+function compareCatalogueAge(first: MangaProduct, second: MangaProduct): number {
+  const firstTime = first.createdAt ? Date.parse(first.createdAt) : Number.NaN;
+  const secondTime = second.createdAt ? Date.parse(second.createdAt) : Number.NaN;
+  if (Number.isFinite(firstTime) && Number.isFinite(secondTime)) return secondTime - firstTime;
+  if (Number.isFinite(firstTime)) return -1;
+  if (Number.isFinite(secondTime)) return 1;
+  // Entity adapter stable sorting retains JSON Server insertion order for legacy records.
+  return 0;
+}

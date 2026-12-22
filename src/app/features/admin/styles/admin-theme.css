@@ -1,0 +1,85 @@
+/* Scoped semantic surfaces prevent admin theme preferences from affecting the storefront. */
+@theme inline {
+  --color-admin-background: var(--admin-background);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-elevated: var(--admin-elevated);
+  --color-admin-text: var(--admin-text);
+  --color-admin-muted: var(--admin-muted);
+  --color-admin-border: var(--admin-border);
+  --color-admin-accent: var(--admin-accent);
+  --color-admin-success: var(--admin-success);
+  --color-admin-warning: var(--admin-warning);
+  --color-admin-error: var(--admin-error);
+  --color-admin-info: var(--admin-info);
+  --color-admin-hover: var(--admin-hover);
+  --color-admin-active: var(--admin-active);
+  --color-admin-focus: var(--admin-focus);
+  --color-admin-disabled: var(--admin-disabled);
+  --shadow-admin-subtle: var(--admin-shadow);
+  --font-admin-heading: var(--font-heading);
+}
+
+.admin-shell {
+  --admin-background: #f7f6f2;
+  --admin-surface: #ffffff;
+  --admin-elevated: #f0eee9;
+  --admin-text: #18181b;
+  --admin-muted: #64646d;
+  --admin-border: #e0ded8;
+  --admin-accent: #80663e;
+  --admin-success: #397553;
+  --admin-warning: #956419;
+  --admin-error: #a34141;
+  --admin-info: #3d6e91;
+  --admin-hover: #f1efeb;
+  --admin-active: #eee9df;
+  --admin-focus: #8c744d;
+  --admin-disabled: #64646d;
+  --admin-shadow: 0 16px 40px rgb(18 18 20 / 12%);
+  color-scheme: light;
+}
+
+.admin-shell[data-theme='dark'] {
+  --admin-background: #0c0c0e;
+  --admin-surface: #151517;
+  --admin-elevated: #1c1c20;
+  --admin-text: #f5f0e8;
+  --admin-muted: #a6a19a;
+  --admin-border: #2b2b30;
+  --admin-accent: #c6a66b;
+  --admin-success: #82a985;
+  --admin-warning: #d1a258;
+  --admin-error: #c87979;
+  --admin-info: #7ca9c4;
+  --admin-hover: #202023;
+  --admin-active: #29251e;
+  --admin-focus: #d3b878;
+  --admin-disabled: #8e8a84;
+  --admin-shadow: 0 18px 42px rgb(0 0 0 / 34%);
+  color-scheme: dark;
+}
+
+/* Only admin-owned native scroll regions use a thin, theme-aware scrollbar. */
+.admin-shell .admin-main,
+.admin-shell .admin-nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--admin-border) transparent;
+}
+
+.admin-shell .admin-main::-webkit-scrollbar,
+.admin-shell .admin-nav::-webkit-scrollbar { width: 5px; height: 5px; }
+.admin-shell .admin-main::-webkit-scrollbar-track,
+.admin-shell .admin-nav::-webkit-scrollbar-track { background: transparent; }
+.admin-shell .admin-main::-webkit-scrollbar-thumb,
+.admin-shell .admin-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--admin-border); }
+.admin-shell .admin-main::-webkit-scrollbar-thumb:hover,
+.admin-shell .admin-nav::-webkit-scrollbar-thumb:hover { background: var(--admin-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell *, .admin-shell *::before, .admin-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

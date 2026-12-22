@@ -24,6 +24,7 @@ export interface CheckoutState {
   message: string | null;
   order: Order | null;
   restored: boolean;
+  priceReviewRequired: boolean;
 }
 
 export const initialCheckoutState: CheckoutState = {
@@ -33,6 +34,7 @@ export const initialCheckoutState: CheckoutState = {
   message: null,
   order: null,
   restored: false,
+  priceReviewRequired: false,
 };
 
 export const checkoutReducer = createReducer(
@@ -84,6 +86,7 @@ export const checkoutReducer = createReducer(
       ...state,
       status: 'creating' as const,
       message: null,
+      priceReviewRequired: false,
     }),
   ),
 
@@ -96,6 +99,7 @@ export const checkoutReducer = createReducer(
       status: 'simulating' as const,
       message: null,
       order: null,
+      priceReviewRequired: false,
     }),
   ),
 
@@ -105,6 +109,7 @@ export const checkoutReducer = createReducer(
     status: 'success' as const,
     message: null,
     directPurchase: null,
+    priceReviewRequired: false,
     order,
   })),
 
@@ -116,8 +121,16 @@ export const checkoutReducer = createReducer(
       ...state,
       status: 'error' as const,
       message,
+      priceReviewRequired: false,
     }),
   ),
+
+  on(CheckoutActions.priceReviewRequired, (state, { message }) => ({
+    ...state,
+    status: 'idle' as const,
+    message,
+    priceReviewRequired: true,
+  })),
 
   // Reset checkout state
   on(

@@ -26,7 +26,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import type { Saga } from '../../../../core/interfaces/saga.interface';
 import { ProductsActions } from '../../../products/state/products.actions';
 import {
-  selectAllProducts,
+  selectListedProducts,
   selectProductsHasError,
   selectProductsLoading,
 } from '../../../products/state/products.selectors';
@@ -54,7 +54,7 @@ export class NewArrivals implements OnInit, AfterViewInit, OnDestroy {
 
   private readonly store = inject(Store);
 
-  readonly products = toSignal(this.store.select(selectAllProducts), {
+  readonly products = toSignal(this.store.select(selectListedProducts), {
     initialValue: [] as MangaProduct[],
   });
 

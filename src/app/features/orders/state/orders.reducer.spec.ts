@@ -43,7 +43,7 @@ describe('ordersReducer and selectors', () => {
     const loading = ordersReducer(initialOrdersState, OrdersActions.loadStarted({ userId: 'reader-a' }));
     const loaded = ordersReducer(loading, OrdersActions.loadSucceeded({ userId: 'reader-a', orders: [order('a', 'reader-a')] }));
     expect(ordersReducer(loaded, AuthActions.logoutRequested())).toEqual(initialOrdersState);
-    expect(ordersReducer(loaded, AuthActions.loginSucceeded({ user: { id: 'reader-b', username: 'Reader B', email: 'b@example.com' } }))).toEqual(initialOrdersState);
+    expect(ordersReducer(loaded, AuthActions.loginSucceeded({ user: { id: 'reader-b', username: 'Reader B', email: 'b@example.com', role: 'customer' } }))).toEqual(initialOrdersState);
   });
 
   it('stores the server cancellation snapshot only for the current user', () => {
@@ -60,7 +60,7 @@ describe('ordersReducer and selectors', () => {
 function order(id: string, userId: string, createdAt = '2026-12-17T00:00:00.000Z'): Order {
   return {
     id, userId, orderNumber: `NK-${id}`, items: [], subtotal: 0, discountTotal: 0, deliveryCharge: 0, total: 0,
-    deliveryAddress: { recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '1 Story Road', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
+    deliveryAddress: { recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '1 Story Road', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
     status: 'placed', payment: { method: 'cod', status: 'pending' }, cancellation: null, createdAt, updatedAt: createdAt,
   };
 }

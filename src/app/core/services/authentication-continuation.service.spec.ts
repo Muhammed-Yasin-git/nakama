@@ -70,4 +70,10 @@ describe('AuthenticationContinuationService', () => {
 
     expect(navigateByUrl).toHaveBeenCalledWith('/');
   });
+
+  it('routes an authenticated administrator to the admin dashboard regardless of return URL', () => {
+    pendingIntent.set(null);
+    service.continue('/profile', 'admin');
+    expect(navigateByUrl).toHaveBeenCalledWith('/admin/dashboard');
+  });
 });

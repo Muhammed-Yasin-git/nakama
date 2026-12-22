@@ -72,11 +72,11 @@ describe('AddressesEffects', () => {
   });
 });
 
-const user: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com' };
+const user: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' };
 
 function address(id: string, userId: string): Address {
   return {
-    id, userId, label: 'home', recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '12 Manga House',
+    id, userId, label: 'home', recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '12 Manga House',
     addressLine2: 'Story Street', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001', isDefault: true,
     createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
   };

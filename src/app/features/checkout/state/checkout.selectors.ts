@@ -1,14 +1,15 @@
 
 import { createSelector } from '@ngrx/store';
-import { checkoutFeature } from './checkout.reducer';
+import { type CheckoutState } from './checkout.reducer';
 
-export const selectCheckoutState = checkoutFeature.selectCheckoutState;
+export const selectCheckoutState = (state: { checkout: CheckoutState }) => state.checkout;
 
-export const selectCheckoutMode = checkoutFeature.selectMode;
-export const selectDirectPurchase = checkoutFeature.selectDirectPurchase;
-export const selectCheckoutStatus = checkoutFeature.selectStatus;
-export const selectCheckoutMessage = checkoutFeature.selectMessage;
-export const selectCreatedOrder = checkoutFeature.selectOrder;
+export const selectCheckoutMode = createSelector(selectCheckoutState, (state) => state.mode);
+export const selectDirectPurchase = createSelector(selectCheckoutState, (state) => state.directPurchase);
+export const selectCheckoutStatus = createSelector(selectCheckoutState, (state) => state.status);
+export const selectCheckoutMessage = createSelector(selectCheckoutState, (state) => state.message);
+export const selectCreatedOrder = createSelector(selectCheckoutState, (state) => state.order);
+export const selectPriceReviewRequired = createSelector(selectCheckoutState, (state) => state.priceReviewRequired);
 
 // Checkout restoration
 export const selectCheckoutRestored = createSelector(

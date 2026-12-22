@@ -14,7 +14,7 @@ import { ConfirmModal } from '../../../../shared/components/confirm-modal/confir
 
 import { ProductsActions } from '../../../products/state/products.actions';
 import {
-  selectAllProducts,
+  selectListedProducts,
   selectProductsHasError,
   selectProductsResolved,
 } from '../../../products/state/products.selectors';
@@ -56,8 +56,8 @@ export class WishlistPage implements OnInit {
     { initialValue: true },
   );
 
-  private readonly allProducts = toSignal(
-    this.store.select(selectAllProducts),
+  private readonly listedProducts = toSignal(
+    this.store.select(selectListedProducts),
     { initialValue: [] as MangaProduct[] },
   );
 
@@ -78,12 +78,12 @@ export class WishlistPage implements OnInit {
 
   readonly products = computed(() => {
     const ids = new Set(this.productIds());
-    return this.allProducts().filter((product) => ids.has(product.id));
+    return this.listedProducts().filter((product) => ids.has(product.id));
   });
 
   readonly unavailableIds = computed(() => {
     const available = new Set(
-      this.allProducts().map((product) => product.id),
+      this.listedProducts().map((product) => product.id),
     );
 
     return this.productIds().filter((id) => !available.has(id));

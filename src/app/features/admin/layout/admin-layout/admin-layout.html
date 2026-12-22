@@ -1,0 +1,27 @@
+<div #adminShell class="admin-shell min-h-dvh bg-admin-background text-admin-text transition-colors duration-200" [attr.data-theme]="theme.resolvedTheme()">
+  <!-- Persistent desktop rail and mobile drawer -->
+  <app-admin-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [mobileOpen]="mobileDrawerOpen()"
+    [mobileClosed]="isMobileViewport() && !mobileDrawerOpen()"
+    #drawerPanel
+    (keydown)="onDrawerKeydown($event)"
+    (navigate)="closeMobileDrawer(false)"
+    (requestClose)="closeMobileDrawer()"
+    (logoutRequest)="logout()"
+  />
+
+  @if (mobileDrawerOpen()) {
+    <button class="admin-drawer-backdrop" type="button" aria-label="Close navigation menu" (click)="closeMobileDrawer()"></button>
+  }
+
+  <!-- Workspace header and the nested route outlet stay mounted across admin navigation. -->
+  <div class="admin-workspace" [class.is-collapsed]="sidebarCollapsed()">
+    <app-admin-header #header data-admin-shell-header [sidebarExpanded]="isMobileViewport() ? mobileDrawerOpen() : !sidebarCollapsed()" (toggleSidebar)="toggleSidebar()" />
+    <main #adminScrollWrapper class="admin-main" id="admin-main" tabindex="0" aria-label="Admin page content">
+      <div #adminScrollContent class="admin-scroll-content">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

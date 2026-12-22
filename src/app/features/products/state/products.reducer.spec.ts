@@ -11,15 +11,15 @@ describe('productsReducer', () => {
     expect(productsAdapter.getSelectors().selectAll(state)).toEqual([]);
   });
 
-  it('tracks loading, replaces entities on success, and sorts newest first', () => {
+  it('tracks loading, replaces entities on success, sorts by createdAt, and preserves legacy insertion order', () => {
     const loading = productsReducer(undefined, ProductsActions.productsLoadStarted());
-    const products = [product('old', '2026-01-01'), product('new', '2026-12-01')];
+    const products = [product('old', '2026-01-01', '2026-01-01'), product('new', '2026-12-01', '2026-12-01'), product('legacy-b'), product('legacy-a')];
     const loaded = productsReducer(loading, ProductsActions.productsLoadSucceeded({ products }));
 
     expect(loading.status).toBe('loading');
     expect(loaded.status).toBe('loaded');
     expect(loaded.error).toBeNull();
-    expect(productsAdapter.getSelectors().selectAll(loaded).map((item) => item.id)).toEqual(['new', 'old']);
+    expect(productsAdapter.getSelectors().selectAll(loaded).map((item) => item.id)).toEqual(['new', 'old', 'legacy-b', 'legacy-a']);
   });
 
   it('stores a load error without discarding entity state', () => {
@@ -30,9 +30,17 @@ describe('productsReducer', () => {
     expect(failed.error).toBe('Unavailable');
     expect(productsAdapter.getSelectors().selectAll(failed).map((item) => item.id)).toEqual(['kept']);
   });
+
+  it('updates visibility in the existing entity collection without deleting products', () => {
+    const initial = productsReducer(undefined, ProductsActions.productsLoadSucceeded({ products: [product('kept')] }));
+    const unlisted = { ...product('kept'), isListed: false };
+    const changed = productsReducer(initial, ProductsActions.productListingsChanged({ products: [unlisted] }));
+    expect(productsAdapter.getSelectors().selectAll(changed)).toEqual([unlisted]);
+    expect(changed.ids).toEqual(['kept']);
+  });
 });
 
-function product(id: string, addedAt = '2026-06-01'): MangaProduct {
+function product(id: string, addedAt = '2026-06-01', createdAt?: string): MangaProduct {
   return {
     id,
     title: `Volume ${id}`,
@@ -47,6 +55,7 @@ function product(id: string, addedAt = '2026-06-01'): MangaProduct {
     stock: 4,
     rating: 4.5,
     addedAt,
+    createdAt,
     sagaId: 'one-piece',
     sagaSlug: 'one-piece',
   };

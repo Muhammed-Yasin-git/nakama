@@ -76,7 +76,7 @@ describe('AddressService with user-embedded addresses', () => {
     const save = http.expectOne('http://localhost:3000/users/reader-a');
     expect(save.request.body.addresses).toEqual([]);
     save.flush(user('reader-a', []));
-    await expect(deletion).resolves.toBeUndefined();
+    await expect(deletion).resolves.toEqual([]);
 
     const addition = firstValueFrom(service.createForUser('reader-a', input()));
     http.expectOne('http://localhost:3000/users/reader-a').flush(user('reader-a', []));
@@ -105,7 +105,7 @@ describe('AddressService with user-embedded addresses', () => {
 
 function input(): AddressInput {
   return {
-    label: 'home', recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '12 Manga House',
+    label: 'home', recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '12 Manga House',
     addressLine2: 'Story Street', landmark: '', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001', isDefault: false,
   };
 }

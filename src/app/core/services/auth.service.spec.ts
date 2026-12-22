@@ -22,6 +22,8 @@ describe('AuthService', () => {
 
   afterEach(() => {
     httpTesting.verify();
+    window.sessionStorage.removeItem('nakama-auth-session-v1');
+    window.sessionStorage.removeItem('nakama-auth-tab-scope-v1');
     window.localStorage.removeItem('nakama-auth-session-v1');
     vi.restoreAllMocks();
   });
@@ -90,7 +92,7 @@ describe('AuthService', () => {
       passwordHash: 'pbkdf2-sha256$120000$salt$derived',
     });
     expect(Object.keys(request.request.body as User).sort()).toEqual(
-      ['addresses', 'createdAt', 'email', 'id', 'passwordHash', 'profilePhoto', 'username'].sort(),
+      ['addresses', 'createdAt', 'email', 'id', 'passwordHash', 'profilePhoto', 'role', 'username'].sort(),
     );
     expect(request.request.body).toMatchObject({ profilePhoto: null, addresses: [] });
 
@@ -100,6 +102,7 @@ describe('AuthService', () => {
       id: createdUser.id,
       username: createdUser.username,
       email: createdUser.email,
+      role: 'customer',
     });
   });
 
@@ -118,9 +121,9 @@ describe('AuthService', () => {
 
     const registeredSession = await registration;
     expect(service.currentUser()).toBeNull();
-    expect(Object.keys(registeredSession).sort()).toEqual(['email', 'id', 'username']);
+    expect(Object.keys(registeredSession).sort()).toEqual(['email', 'id', 'role', 'username']);
 
-    const storedSession: unknown = JSON.parse(window.localStorage.getItem('nakama-auth-session-v1') ?? 'null');
+    const storedSession: unknown = JSON.parse(window.sessionStorage.getItem('nakama-auth-session-v1') ?? 'null');
     expect(storedSession).toEqual(registeredSession);
     expect(storedSession).not.toHaveProperty('passwordHash');
 
@@ -135,25 +138,66 @@ describe('AuthService', () => {
     httpTesting.expectOne('http://localhost:3000/users').flush([createdUser]);
     await expect(rejectedLogin).rejects.toBeInstanceOf(InvalidCredentialsError);
     expect(service.currentUser()).toBeNull();
-    expect(window.localStorage.getItem('nakama-auth-session-v1')).toBeNull();
+    expect(window.sessionStorage.getItem('nakama-auth-session-v1')).toBeNull();
   });
 
-  it('restores the minimal authenticated user from localStorage', () => {
-    const session: AuthenticatedUser = {
+  it('authenticates the disposable demo administrator only with the matching PBKDF2 password', async () => {
+    const administrator: User = {
+      id: 'd39b3b2a-e536-4a5d-8f37-0bb7e0a128f1', username: 'Nakama Admin Demo', email: 'nakamaadmin@gmail.com',
+      passwordHash: 'pbkdf2-sha256$120000$98JJgh/GsVrQsG9wyoh2eg==$KoSLN+T/Lo1HwPuO5IeShQAoFbFTI3og7FavywNosh4=',
+      createdAt: '2026-12-21T00:00:00.000Z', role: 'admin',
+    };
+    const login = firstValueFrom(service.login('nakamaadmin@gmail.com', 'nakamaAdmin@123'));
+    httpTesting.expectOne('http://localhost:3000/users').flush([administrator]);
+    await expect(login).resolves.toEqual({ id: administrator.id, username: administrator.username, email: administrator.email, role: 'admin' });
+
+    service.clearSession();
+    const wrongPassword = firstValueFrom(service.login(administrator.email, 'incorrect-password'));
+    httpTesting.expectOne('http://localhost:3000/users').flush([administrator]);
+    await expect(wrongPassword).rejects.toBeInstanceOf(InvalidCredentialsError);
+  });
+
+  it('restores the current role from the JSON Server user record', async () => {
+    const session = {
       id: 'restored-user-id',
       username: 'RestoredReader',
       email: 'restored@example.com',
+      role: 'customer' as const,
     };
-    window.localStorage.setItem('nakama-auth-session-v1', JSON.stringify(session));
+    window.sessionStorage.setItem('nakama-auth-session-v1', JSON.stringify(session));
 
-    TestBed.resetTestingModule();
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideStore({ auth: authReducer })],
+    const result = firstValueFrom(service.restoreSession());
+    const request = await vi.waitFor(() => {
+      const matches = httpTesting.match('http://localhost:3000/users/restored-user-id');
+      expect(matches).toHaveLength(1);
+      return matches[0];
     });
-    service = TestBed.inject(AuthService);
-    httpTesting = TestBed.inject(HttpTestingController);
-
-    expect(service.restoreSession()).toEqual(session);
+    request.flush({
+      ...session, passwordHash: 'not-in-session', role: 'admin',
+    });
+    await expect(result).resolves.toEqual({ ...session, role: 'admin' });
     expect(service.currentUser()).toBeNull();
+  });
+
+  it.each([undefined, null, 'unexpected'])('normalizes legacy or invalid role %s to customer', async (role) => {
+    const session = { id: 'reader', username: 'Reader', email: 'reader@example.com' };
+    window.sessionStorage.setItem('nakama-auth-session-v1', JSON.stringify(session));
+    const result = firstValueFrom(service.restoreSession());
+    const request = await vi.waitFor(() => {
+      const matches = httpTesting.match('http://localhost:3000/users/reader');
+      expect(matches).toHaveLength(1);
+      return matches[0];
+    });
+    request.flush({ ...session, role });
+    await expect(result).resolves.toMatchObject({ role: 'customer' });
+  });
+
+  it('ignores a legacy shared localStorage session when no tab-scoped session exists', async () => {
+    const session = { id: 'legacy-user', username: 'Legacy', email: 'legacy@example.com' };
+    window.localStorage.setItem('nakama-auth-session-v1', JSON.stringify(session));
+    const result = firstValueFrom(service.restoreSession());
+    await expect(result).resolves.toBeNull();
+    httpTesting.expectNone('http://localhost:3000/users/legacy-user');
+    expect(window.localStorage.getItem('nakama-auth-session-v1')).toBe(JSON.stringify(session));
   });
 });

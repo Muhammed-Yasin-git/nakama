@@ -12,6 +12,7 @@ import { CartActions } from '../../features/cart/state/cart.actions';
 import { selectProductById } from '../../features/products/state/products.selectors';
 
 import { NotificationService } from '../../shared/notifications/notification.service';
+import type { UserRole } from '../interfaces/user.interface';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationContinuationService {
@@ -21,7 +22,12 @@ export class AuthenticationContinuationService {
   private readonly store = inject(Store);
   private readonly notifications = inject(NotificationService);
 
-  continue(returnUrl: string | null): void {
+  continue(returnUrl: string | null, role: UserRole = 'customer'): void {
+    if (role === 'admin') {
+      this.authService.clearPendingAuthIntent();
+      void this.router.navigateByUrl('/admin/dashboard');
+      return;
+    }
     const intent = this.authService.pendingAuthIntent();
     const target = safeReturnUrl(returnUrl) ?? '/';
 

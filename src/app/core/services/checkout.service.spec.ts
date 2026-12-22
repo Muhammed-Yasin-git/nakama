@@ -85,7 +85,7 @@ function product(): MangaProduct {
 
 function makeRootState(items: CartItem[]) {
   return {
-    auth: { ...initialAuthState, currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com' }, status: 'authenticated' as const, sessionRestored: true },
+    auth: { ...initialAuthState, currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' }, status: 'authenticated' as const, sessionRestored: true },
     cart: cartReducer(initialCartState, CartActions.userScopeLoaded({ userId: 'reader-a', items })),
   };
 }

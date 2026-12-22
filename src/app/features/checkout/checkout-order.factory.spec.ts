@@ -28,6 +28,12 @@ describe('createOrderRequest', () => {
     expect(result.valid && result.request.payment).toEqual({ method: 'upi', status: 'simulated_success' });
   });
 
+  it('rejects unlisted products and requests explicit review when the displayed price is stale', () => {
+    expect(createOrderRequest('reader-a', 'home-a', [line(1)], [address()], [{ ...product(), isListed: false }], 'cod', 0)).toMatchObject({ valid: false, message: expect.stringContaining('no longer available') });
+    const changed = createOrderRequest('reader-a', 'home-a', [{ ...line(1), expectedUnitPrice: 500 }], [address()], [{ ...product(), price: 525 }], 'cod', 0);
+    expect(changed).toMatchObject({ valid: false, priceChanges: [{ price: 525 }], message: expect.stringContaining('confirm it') });
+  });
+
   it('prefers the default saved address while allowing a different selected address', () => {
     const home = address();
     const work = { ...address(), id: 'work-a', label: 'work' as const, recipientName: 'Work Reader', isDefault: false };
@@ -48,7 +54,7 @@ function product(): MangaProduct {
 }
 function address(): Address {
   return {
-    id: 'home-a', userId: 'reader-a', label: 'home', recipientName: 'Reader', mobileNumber: '9876543210',
+    id: 'home-a', userId: 'reader-a', label: 'home', recipientName: 'Reader', mobileNumber: '9000000000',
     addressLine1: '12 Manga House', addressLine2: 'Story Street', city: 'Mumbai', state: 'Maharashtra',
     postalCode: '400001', isDefault: true, createdAt: '2026-01-01', updatedAt: '2026-01-01',
   };

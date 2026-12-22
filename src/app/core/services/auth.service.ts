@@ -1,16 +1,18 @@
 import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
-import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { inject, Injectable, OnDestroy, PLATFORM_ID, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { from, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
+import { catchError, defer, from, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { API_BASE_URL } from '../config/api.config';
-import type { AuthenticatedUser, User } from '../interfaces/user.interface';
+import type { AuthenticatedUser, User, UserRole } from '../interfaces/user.interface';
 import type { AuthModalIntent } from '../interfaces/auth-modal-intent.interface';
 import { AuthActions } from '../../features/auth/state/auth.actions';
 import { selectCurrentUser, selectIsAuthenticated } from '../../features/auth/state/auth.selectors';
 
 const PBKDF2_ITERATIONS = 120_000;
 const SESSION_STORAGE_KEY = 'nakama-auth-session-v1';
+const TAB_SCOPE_KEY = 'nakama-auth-tab-scope-v1';
+const TAB_CHANNEL_NAME = 'nakama-auth-tab-scope-v1';
 
 export class RegistrationConflictError extends Error {
   constructor(readonly field: 'username' | 'email') {
@@ -27,16 +29,22 @@ export class InvalidCredentialsError extends Error {
 }
 
 @Injectable({ providedIn: 'root' })
-export class AuthService {
+export class AuthService implements OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly store = inject(Store);
   private modalReturnFocus: HTMLElement | null = null;
+  private tabChannel: BroadcastChannel | null = null;
+  private tabScopeId: string | null = null;
 
   readonly currentUser = this.store.selectSignal(selectCurrentUser);
   readonly isAuthenticated = this.store.selectSignal(selectIsAuthenticated);
   readonly authModalOpen = signal(false);
   readonly pendingAuthIntent = signal<AuthModalIntent | null>(null);
+
+  ngOnDestroy(): void {
+    this.tabChannel?.close();
+  }
 
   register(username: string, email: string, password: string): Observable<AuthenticatedUser> {
     const normalizedUsername = username.trim();
@@ -68,6 +76,7 @@ export class AuthService {
               createdAt: new Date().toISOString(),
               profilePhoto: null,
               addresses: [],
+              role: 'customer',
             };
 
             return this.http
@@ -114,7 +123,7 @@ export class AuthService {
     if (!isPlatformBrowser(this.platformId)) return;
 
     try {
-      window.localStorage.removeItem(SESSION_STORAGE_KEY);
+      window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
     } catch {
       // Keep in-memory logout effective even when browser storage is unavailable.
     }
@@ -157,25 +166,84 @@ export class AuthService {
     if (!isPlatformBrowser(this.platformId)) return;
 
     try {
-      window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
+      window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
     } catch {
       // The session remains available in memory for the current application run.
     }
   }
 
-  restoreSession(): AuthenticatedUser | null {
-    if (!isPlatformBrowser(this.platformId)) return null;
+  /** Revalidates the stored demo identity against JSON Server before restoring its role. */
+  restoreSession(): Observable<AuthenticatedUser | null> {
+    if (!isPlatformBrowser(this.platformId)) return of(null);
+    // Restoration waits for the brief opener-tab collision handshake before reading copied sessionStorage.
+    return defer(() => from(this.claimTabSession())).pipe(switchMap(() => {
+      try {
+        const stored: unknown = JSON.parse(window.sessionStorage.getItem(SESSION_STORAGE_KEY) ?? 'null');
+        if (!isSessionIdentity(stored)) return of(null);
+        return this.http.get<User>(`${API_BASE_URL}/users/${encodeURIComponent(stored.id)}`).pipe(
+          map((user) => user.id === stored.id ? this.toAuthenticatedUser(user) : null),
+          // A failed lookup cannot validate administrator status, so fail closed.
+          catchError(() => of(null)),
+          tap((user) => { if (user) this.storeSession(user); else this.clearSession(); }),
+        );
+      } catch {
+        this.clearSession();
+        return of(null);
+      }
+    }));
+  }
 
+  /**
+   * Browsers copy sessionStorage when a tab is opened with an opener. The channel
+   * handshake detects a live tab with that copied ID and drops only the new tab's
+   * copied auth record, so its next login is independent. Normal refreshes retain it.
+   */
+  private async claimTabSession(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
-      const stored: unknown = JSON.parse(window.localStorage.getItem(SESSION_STORAGE_KEY) ?? 'null');
-      return isAuthenticatedUser(stored) ? stored : null;
+      const copiedScope = window.sessionStorage.getItem(TAB_SCOPE_KEY);
+      this.tabScopeId = copiedScope || globalThis.crypto.randomUUID();
+      window.sessionStorage.setItem(TAB_SCOPE_KEY, this.tabScopeId);
+      if (typeof BroadcastChannel === 'undefined') return;
+      this.tabChannel ??= new BroadcastChannel(TAB_CHANNEL_NAME);
+      this.tabChannel.onmessage = (event: MessageEvent<unknown>) => {
+        const message = event.data as { kind?: unknown; scopeId?: unknown; nonce?: unknown };
+        if (message.kind === 'probe' && message.scopeId === this.tabScopeId && typeof message.nonce === 'string') {
+          this.tabChannel?.postMessage({ kind: 'present', nonce: message.nonce });
+        }
+      };
+      if (!window.opener || !copiedScope) return;
+      const channel = this.tabChannel;
+      if (!channel) return;
+
+      const nonce = globalThis.crypto.randomUUID();
+      const collision = await new Promise<boolean>((resolve) => {
+        const timeout = window.setTimeout(() => resolve(false), 90);
+        const previousHandler = channel.onmessage;
+        channel.onmessage = (event: MessageEvent<unknown>) => {
+          const message = event.data as { kind?: unknown; scopeId?: unknown; nonce?: unknown };
+          if (message.kind === 'probe' && message.scopeId === this.tabScopeId && typeof message.nonce === 'string') {
+            this.tabChannel?.postMessage({ kind: 'present', nonce: message.nonce });
+          } else if (message.kind === 'present' && message.nonce === nonce) {
+            window.clearTimeout(timeout);
+            resolve(true);
+          } else previousHandler?.call(channel, event);
+        };
+        channel.postMessage({ kind: 'probe', scopeId: copiedScope, nonce });
+      });
+
+      if (collision) {
+        window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        this.tabScopeId = globalThis.crypto.randomUUID();
+        window.sessionStorage.setItem(TAB_SCOPE_KEY, this.tabScopeId);
+      }
     } catch {
-      return null;
+      // If storage or BroadcastChannel is unavailable, auth remains in-memory; never fall back to shared localStorage.
     }
   }
 
   private toAuthenticatedUser(user: User): AuthenticatedUser {
-    return { id: user.id, username: user.username, email: user.email };
+    return { id: user.id, username: user.username, email: user.email, role: normalizeRole(user.role) };
   }
 
   private async hashPassword(password: string): Promise<string> {
@@ -230,7 +298,12 @@ export class AuthService {
   }
 }
 
-function isAuthenticatedUser(value: unknown): value is AuthenticatedUser {
+/** Only the exact supported admin value grants demo administrator access. */
+export function normalizeRole(role: unknown): UserRole {
+  return role === 'admin' ? 'admin' : 'customer';
+}
+
+function isSessionIdentity(value: unknown): value is Omit<AuthenticatedUser, 'role'> {
   return (
     typeof value === 'object' &&
     value !== null &&

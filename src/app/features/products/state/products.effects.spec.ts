@@ -14,11 +14,11 @@ describe('ProductsEffects', () => {
   let actions$: Subject<Action>;
   let effects: ProductsEffects;
   let store: MockStore;
-  let service: { getMangaProducts: ReturnType<typeof vi.fn> };
+  let service: { getMangaProducts: ReturnType<typeof vi.fn>; updateProduct: ReturnType<typeof vi.fn>; createProduct: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
     actions$ = new Subject<Action>();
-    service = { getMangaProducts: vi.fn() };
+    service = { getMangaProducts: vi.fn(), updateProduct: vi.fn(), createProduct: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
         ProductsEffects,
@@ -68,6 +68,22 @@ describe('ProductsEffects', () => {
 
     expect(service.getMangaProducts).not.toHaveBeenCalled();
     subscription.unsubscribe();
+  });
+
+  it('persists a batch visibility change and emits one shared-state success action', async () => {
+    const updated = { ...product(), isListed: false };
+    service.updateProduct.mockReturnValue(of(updated));
+    const result = firstValueFrom(effects.changeListing$.pipe(take(1)));
+    actions$.next(ProductsActions.productListingChangeRequested({ productIds: [updated.id], isListed: false }));
+    await expect(result).resolves.toEqual(ProductsActions.productListingsChanged({ products: [updated] }));
+    expect(service.updateProduct).toHaveBeenCalledWith(updated.id, { isListed: false });
+  });
+
+  it('reports a failed listing persistence request without claiming success', async () => {
+    service.updateProduct.mockReturnValue(throwError(() => new Error('offline')));
+    const result = firstValueFrom(effects.changeListing$.pipe(take(1)));
+    actions$.next(ProductsActions.productListingChangeRequested({ productIds: ['op-1'], isListed: false }));
+    await expect(result).resolves.toEqual(ProductsActions.productListingChangeFailed({ message: 'The product visibility could not be saved. Please retry.' }));
   });
 });
 

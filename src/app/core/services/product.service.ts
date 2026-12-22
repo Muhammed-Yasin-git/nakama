@@ -11,14 +11,8 @@ export class ProductService {
   private readonly http = inject(HttpClient);
 
   getMangaProducts(): Observable<MangaProduct[]> {
-    return this.http.get<MangaProduct[]>(`${API_BASE_URL}/products`).pipe(
-      map((products) =>
-        [...products].sort(
-          (first, second) =>
-            Date.parse(second.addedAt) - Date.parse(first.addedAt),
-        ),
-      ),
-    );
+    // Preserve JSON Server insertion order so records without createdAt have a stable legacy fallback.
+    return this.http.get<MangaProduct[]>(`${API_BASE_URL}/products`);
   }
 
   getProductsBySaga(sagaId: string): Observable<MangaProduct[]> {
@@ -43,5 +37,17 @@ export class ProductService {
       `${API_BASE_URL}/products/${encodeURIComponent(productId)}`,
       { stock },
     );
+  }
+
+  /** JSON Server remains the prototype source of truth for product edits. */
+  updateProduct(productId: string, changes: Partial<MangaProduct>): Observable<MangaProduct> {
+    return this.http.patch<MangaProduct>(
+      `${API_BASE_URL}/products/${encodeURIComponent(productId)}`,
+      changes,
+    );
+  }
+
+  createProduct(product: MangaProduct): Observable<MangaProduct> {
+    return this.http.post<MangaProduct>(`${API_BASE_URL}/products`, product);
   }
 }

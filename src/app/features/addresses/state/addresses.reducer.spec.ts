@@ -32,7 +32,7 @@ describe('addressesReducer', () => {
 
 function address(id: string, userId: string, isDefault = false): Address {
   return {
-    id, userId, label: 'home', recipientName: 'Reader', mobileNumber: '9876543210',
+    id, userId, label: 'home', recipientName: 'Reader', mobileNumber: '9000000000',
     addressLine1: '12 Manga House', addressLine2: 'Story Street', city: 'Mumbai', state: 'Maharashtra',
     postalCode: '400001', isDefault, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
   };

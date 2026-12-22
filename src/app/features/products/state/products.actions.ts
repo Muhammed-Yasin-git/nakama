@@ -13,5 +13,15 @@ export const ProductsActions = createActionGroup({
       productId: string;
       stock: number;
     }>(),
+    'Product Listing Change Requested': props<{ productIds: string[]; isListed: boolean }>(),
+    'Product Listings Changed': props<{ products: MangaProduct[] }>(),
+    'Product Listings Partially Changed': props<{ products: MangaProduct[]; failedProductIds: string[] }>(),
+    'Product Listing Change Failed': props<{ message: string }>(),
+    'Product Create Requested': props<{ product: MangaProduct }>(),
+    'Product Created': props<{ product: MangaProduct }>(),
+    'Product Create Failed': props<{ message: string }>(),
+    'Product Update Requested': props<{ productId: string; changes: Partial<MangaProduct> }>(),
+    'Product Updated': props<{ product: MangaProduct }>(),
+    'Product Update Failed': props<{ message: string }>(),
   },
 });

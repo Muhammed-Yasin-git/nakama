@@ -30,6 +30,7 @@ import type {
 } from '../../../core/interfaces/checkout.interface';
 import type { MangaProduct } from '../../../core/interfaces/manga-product.interface';
 import type { AuthenticatedUser } from '../../../core/interfaces/user.interface';
+import type { CreateOrderRequest } from '../../../core/interfaces/order.interface';
 
 import { DemoPaymentService } from '../../../core/services/demo-payment.service';
 import { OrderService } from '../../../core/services/order.service';
@@ -51,6 +52,7 @@ import {
 } from './checkout.selectors';
 
 import { ProductsActions } from '../../products/state/products.actions';
+import { selectProductEntities } from '../../products/state/products.selectors';
 import { NotificationService } from '../../../shared/notifications/notification.service';
 
 const DIRECT_PURCHASE_STORAGE_KEY = 'nakama_direct_purchase';
@@ -145,9 +147,10 @@ export class CheckoutEffects {
         this.store.select(selectAllAddresses),
         this.store.select(selectCheckoutMode),
         this.store.select(selectDirectPurchase),
+        this.store.select(selectProductEntities),
       ]),
       exhaustMap(
-        ([action, user, items, addresses, mode, directPurchase]) =>
+        ([action, user, items, addresses, mode, directPurchase, productEntities]) =>
           this.handlePurchase(
             action,
             user,
@@ -155,6 +158,7 @@ export class CheckoutEffects {
             addresses,
             mode,
             directPurchase,
+            productEntities,
           ),
       ),
     ),
@@ -300,6 +304,7 @@ export class CheckoutEffects {
     addresses: Address[],
     mode: CheckoutMode,
     directPurchase: DirectPurchaseIntent | null,
+    productEntities: Record<string, MangaProduct | undefined>,
   ) {
     if (!user) {
       return of(
@@ -316,12 +321,16 @@ export class CheckoutEffects {
               {
                 productId: directPurchase.productId,
                 quantity: directPurchase.quantity,
+                expectedUnitPrice: productEntities[directPurchase.productId]?.price,
+                productTitle: productEntities[directPurchase.productId]?.title,
               },
             ]
           : []
         : items.map((item) => ({
             productId: item.product.id,
             quantity: item.quantity,
+            expectedUnitPrice: productEntities[item.product.id]?.price ?? item.product.price,
+            productTitle: productEntities[item.product.id]?.title ?? item.product.title,
           }));
 
     if (!checkoutLines.length) {
@@ -351,82 +360,49 @@ export class CheckoutEffects {
       );
     }
 
-    if (action.type === CheckoutActions.codOrderRequested.type) {
-      return this.validateAndCreate(
-        user,
-        addressId,
-        checkoutLines,
-        addresses,
-        'cod',
-      );
-    }
+    // The live catalogue check happens before even the demo UPI outcome is simulated.
+    return this.productService.getMangaProducts().pipe(
+      switchMap((catalogue) => {
+        const method = action.type === CheckoutActions.codOrderRequested.type ? 'cod' as const : 'upi' as const;
+        const result = createOrderRequest(user.id, addressId, checkoutLines, addresses, catalogue, method, CHECKOUT_CONFIG.deliveryChargeInr);
+        if (!result.valid) {
+          if (result.priceChanges?.length) {
+            return concat(
+              of(ProductsActions.productsLoadSucceeded({ products: catalogue })),
+              of(CheckoutActions.priceReviewRequired({ message: result.message })),
+            );
+          }
+          return of(CheckoutActions.orderCreationFailed({ message: result.message }));
+        }
 
-    return concat(
-      of(CheckoutActions.paymentSimulationStarted()),
-      this.demoPayment.simulate(action.outcome).pipe(
-        switchMap((paymentStatus) =>
-          paymentStatus === 'simulated_failure'
-            ? of(
-                CheckoutActions.paymentSimulationFailed({
-                  message:
-                    'The demo payment simulation failed. Your cart is unchanged; you can try again.',
-                }),
-              )
-            : concat(
-                of(CheckoutActions.orderCreationStarted()),
-                this.validateAndCreate(
-                  user,
-                  addressId,
-                  checkoutLines,
-                  addresses,
-                  'upi',
-                ),
-              ),
-        ),
-        catchError(() =>
-          of(
-            CheckoutActions.paymentSimulationFailed({
-              message:
-                'The demo payment could not be completed. Your cart is unchanged; please retry.',
-            }),
+        if (action.type === CheckoutActions.codOrderRequested.type) {
+          return this.createValidatedOrder(user, result.request, catalogue);
+        }
+
+        return concat(
+          of(CheckoutActions.paymentSimulationStarted()),
+          this.demoPayment.simulate(action.outcome).pipe(
+            switchMap((paymentStatus) => paymentStatus === 'simulated_failure'
+              ? of(CheckoutActions.paymentSimulationFailed({ message: 'The demo payment simulation failed. Your cart is unchanged; you can try again.' }))
+              : concat(of(CheckoutActions.orderCreationStarted()), this.createValidatedOrder(user, result.request, catalogue))),
+            catchError(() => of(CheckoutActions.paymentSimulationFailed({ message: 'The demo payment could not be completed. Your cart is unchanged; please retry.' }))),
           ),
-        ),
-      ),
+        );
+      }),
+      catchError((error: unknown) => of(CheckoutActions.orderCreationFailed({ message: checkoutErrorMessage(error) }))),
     );
   }
 
-  private validateAndCreate(
+  private createValidatedOrder(
     user: AuthenticatedUser,
-    addressId: string,
-    lines: { productId: string; quantity: number }[],
-    addresses: Address[],
-    method: 'cod' | 'upi',
+    request: CreateOrderRequest,
+    catalogue: MangaProduct[],
   ) {
     return this.orderService.prepareOrderIdentity().pipe(
-      switchMap((identity) =>
-        this.productService.getMangaProducts().pipe(
-          switchMap((catalogue) => {
-            const result = createOrderRequest(
-              user.id,
-              addressId,
-              lines,
-              addresses,
-              catalogue,
-              method,
-              CHECKOUT_CONFIG.deliveryChargeInr,
-            );
+      switchMap((identity) => {
+        const updatedProducts: MangaProduct[] = [];
 
-            if (!result.valid) {
-              return of(
-                CheckoutActions.orderCreationFailed({
-                  message: result.message,
-                }),
-              );
-            }
-
-            const updatedProducts: MangaProduct[] = [];
-
-            return from(result.request.items).pipe(
+        return from(request.items).pipe(
               concatMap((item) => {
                 const product = catalogue.find(
                   (candidate) =>
@@ -458,7 +434,7 @@ export class CheckoutEffects {
 
               switchMap(() =>
                 this.orderService.submitOrder(
-                  result.request,
+                  request,
                   identity,
                 ),
               ),
@@ -490,11 +466,9 @@ export class CheckoutEffects {
                     }),
                   ),
                 ),
-              ),
-            );
-          }),
-        ),
-      ),
+          ),
+        );
+      }),
       catchError((error: unknown) =>
         of(
           CheckoutActions.orderCreationFailed({

@@ -1,0 +1,106 @@
+<section #dashboardRoot class="mx-auto w-full max-w-[1440px]" aria-labelledby="admin-dashboard-title">
+  <!-- Dashboard controls share one compact row; changing dates uses cached source records. -->
+  <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 id="admin-dashboard-title" data-dashboard-title class="m-0 font-admin-heading text-2xl font-semibold tracking-tight text-admin-text sm:text-[28px]">Dashboard</h1>
+    </div>
+    <div class="flex flex-wrap items-end gap-2">
+      <app-date-range-dropdown [selected]="selectedPreset()" (presetChange)="onPresetSelected($event)"/>
+      <button class="admin-refresh-button" type="button" [disabled]="refreshing() || loading()" (click)="refresh()" [attr.aria-label]="refreshing() ? 'Refreshing dashboard data' : 'Refresh dashboard data'" [attr.aria-busy]="refreshing()">
+        <svg [class.is-refreshing]="refreshing()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg>
+        <span aria-live="polite">{{ refreshing() ? 'Refreshing…' : loading() ? 'Loading…' : 'Refresh' }}</span>
+      </button>
+    </div>
+  </header>
+
+  @if (selectedPreset() === 'custom') {
+    <div class="mb-4 flex flex-wrap items-end gap-2 rounded-lg border border-admin-border bg-admin-surface p-3" aria-label="Custom date range">
+      <label class="grid gap-1 text-[10px] text-admin-muted">Start date<input class="admin-control rounded-md border border-admin-border bg-admin-elevated px-2 py-1.5 text-xs text-admin-text" type="date" [value]="customStart()" (input)="setCustomStart($event)"/></label>
+      <label class="grid gap-1 text-[10px] text-admin-muted">End date<input class="admin-control rounded-md border border-admin-border bg-admin-elevated px-2 py-1.5 text-xs text-admin-text" type="date" [value]="customEnd()" (input)="setCustomEnd($event)"/></label>
+      <button class="rounded-md border border-admin-accent bg-admin-active px-3 py-2 text-[10px] font-medium text-admin-text focus-visible:outline-2 focus-visible:outline-admin-focus" type="button" (click)="applyCustomRange()">Apply dates</button>
+      @if (customRangeError()) { <p class="m-0 w-full text-[10px] text-admin-error" role="alert">{{ customRangeError() }}</p> }
+    </div>
+  }
+
+  @if (error()) {
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-admin-error/40 bg-admin-surface px-3 py-2 text-xs text-admin-text" role="alert">
+      <span>{{ hasData() ? 'Refresh failed; showing the last successful data. ' : '' }}{{ error() }}</span>
+      @if (!hasData()) { <button class="rounded-md border border-admin-border px-3 py-1.5 text-[10px] hover:border-admin-accent focus-visible:outline-2 focus-visible:outline-admin-focus" type="button" (click)="retry()">Retry</button> }
+    </div>
+  }
+
+  <!-- Four KPI slots retain their Bento dimensions while the first request is pending. -->
+  <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Store indicators">
+    @if (hasData()) {
+      <app-dashboard-kpi data-dashboard-kpi title="Collected revenue" titleId="admin-kpi-revenue" icon="revenue" [value]="viewModel().collectedRevenue" [currency]="true" [growth]="viewModel().revenueGrowth"/>
+      <app-dashboard-kpi data-dashboard-kpi title="Total orders" titleId="admin-kpi-orders" icon="orders" [value]="viewModel().ordersInRange" [growth]="viewModel().orderGrowth"/>
+      <app-dashboard-kpi data-dashboard-kpi title="Total customers" titleId="admin-kpi-customers" icon="customers" [value]="viewModel().customersInRange" [growth]="viewModel().customerGrowth"/>
+      <app-dashboard-kpi data-dashboard-kpi title="Total products" titleId="admin-kpi-products" icon="products" [value]="viewModel().totalProducts"/>
+    } @else {
+      @for (item of skeletons; track item) { <app-admin-card data-dashboard-kpi [title]="item" [titleId]="'admin-kpi-skeleton-' + $index"><span class="dashboard-skeleton block h-7 w-24 rounded" aria-label="Loading metric"></span><span class="dashboard-skeleton mt-3 block h-3 w-32 rounded"></span></app-admin-card> }
+    }
+  </div>
+
+  <!-- Analytics row: revenue occupies two-thirds and status distribution one-third on wide screens. -->
+  <div class="mb-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
+    <app-admin-card data-dashboard-analytics class="xl:col-span-8" title="Revenue overview" titleId="admin-revenue-overview">
+      @if (hasData()) { <app-revenue-chart [points]="viewModel().revenuePoints" [timelineStart]="viewModel().revenueTimelineStart" [timelineEnd]="viewModel().revenueTimelineEnd"/> }
+      @else if (loading()) { <div class="dashboard-skeleton h-[185px] rounded-lg" aria-label="Loading revenue chart"></div> }
+      @else { <p class="admin-empty-message" role="status">Revenue data could not be loaded. Retry to view the report.</p> }
+    </app-admin-card>
+    <app-admin-card data-dashboard-analytics class="xl:col-span-4" title="Order status distribution" titleId="admin-order-status">
+      @if (hasData()) { <app-order-status-chart [counts]="viewModel().statusCounts"/> }
+      @else if (loading()) { <div class="dashboard-skeleton h-[185px] rounded-lg" aria-label="Loading order statuses"></div> }
+      @else { <p class="admin-empty-message" role="status">Order status data is unavailable.</p> }
+    </app-admin-card>
+  </div>
+
+  <!-- Activity row uses address snapshots for display names and only minimal order details. -->
+  <div class="grid grid-cols-1 gap-3 xl:grid-cols-12">
+    <app-admin-card data-dashboard-activity class="recent-orders-card min-w-0 xl:col-span-8" title="Recent orders" titleId="admin-recent-orders">
+      @if (hasData() && viewModel().recentOrders.length > 0) {
+        <div class="recent-orders-wrap" data-lenis-prevent-horizontal>
+          <table class="recent-orders-table" aria-label="Five most recent orders in the selected period">
+            <colgroup><col class="recent-col-order"/><col class="recent-col-customer"/><col class="recent-col-date"/><col class="recent-col-amount"/><col class="recent-col-payment"/><col class="recent-col-status"/></colgroup>
+            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Payment</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              @for (order of viewModel().recentOrders; track order.id) {
+                <tr>
+                  <td class="order-number" [attr.title]="order.orderNumber">{{ order.orderNumber }}</td>
+                  <td class="customer-name" [attr.title]="order.deliveryAddress.recipientName">{{ order.deliveryAddress.recipientName }}</td>
+                  <td>{{ formatDate(order.createdAt) }}</td>
+                  <td class="order-amount">{{ formatCurrency(order.total) }}</td>
+                  <td>{{ paymentLabel(order.payment.method) }}</td>
+                  <td><span class="order-status" [class]="orderStatusClass(order.status)">{{ statusLabel(order.status) }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else if (loading()) { <div class="grid gap-2" aria-label="Loading recent orders">@for (item of [1,2,3,4]; track item) { <span class="dashboard-skeleton h-9 rounded"></span> }</div> }
+      @else { <p class="admin-empty-message" role="status">{{ hasData() ? 'No orders in this period.' : 'Order data is unavailable.' }}</p> }
+    </app-admin-card>
+
+    <app-admin-card data-dashboard-activity class="xl:col-span-4" title="Inventory alerts" titleId="admin-inventory-alerts" [status]="hasData() ? viewModel().inventoryAlertTotal + ' alerts' : ''">
+      @if (hasData() && viewModel().inventoryAlerts.length > 0) {
+        <ul class="inventory-alert-list">
+          @for (product of viewModel().inventoryAlerts; track product.id) {
+            <li class="inventory-alert-item">
+              @if (product.coverImage && !failedCoverIds().has(product.id)) { <img class="inventory-cover" [src]="product.coverImage" [alt]="product.title + ' cover'" loading="lazy" (error)="onInventoryImageError(product.id)"/> }
+              @else { <span class="inventory-cover inventory-cover-empty" aria-hidden="true">N</span> }
+              <div class="min-w-0 flex-1"><p class="inventory-title" [attr.title]="product.title">{{ product.title }}</p></div>
+              <span class="inventory-stock" [class]="stockClass(product.stock)">{{ stockLabel(product.stock) }}</span>
+            </li>
+          }
+        </ul>
+      } @else if (loading()) { <div class="grid gap-3" aria-label="Loading inventory alerts">@for (item of [1,2,3]; track item) { <span class="dashboard-skeleton h-10 rounded"></span> }</div> }
+      @else { <p class="admin-empty-message" role="status">{{ hasData() ? 'No products need a stock alert.' : 'Inventory data is unavailable.' }}</p> }
+    </app-admin-card>
+  </div>
+
+  <footer class="dashboard-footer mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-admin-muted">
+    <span>Period: {{ rangeSummary() }} · Catalogue and inventory are current snapshots.</span>
+    @if (lastUpdatedAt()) { <span aria-live="polite">Updated {{ formatLastUpdated(lastUpdatedAt()) }}</span> }
+  </footer>
+</section>
+

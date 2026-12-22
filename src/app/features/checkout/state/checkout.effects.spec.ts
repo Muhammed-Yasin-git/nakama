@@ -20,18 +20,23 @@ import { AddressesActions } from '../../addresses/state/addresses.actions';
 import { CheckoutActions } from './checkout.actions';
 import { CheckoutEffects } from './checkout.effects';
 import { initialCheckoutState } from './checkout.reducer';
+import { productsAdapter, productsReducer } from '../../products/state/products.reducer';
+import { ProductsActions } from '../../products/state/products.actions';
 
 describe('CheckoutEffects', () => {
   let actions$: Subject<Action>;
   let effects: CheckoutEffects;
   let store: MockStore;
-  let productService: { getMangaProducts: ReturnType<typeof vi.fn> };
+  let productService: { getMangaProducts: ReturnType<typeof vi.fn>; updateProductStock: ReturnType<typeof vi.fn> };
   let orderService: { prepareOrderIdentity: ReturnType<typeof vi.fn>; submitOrder: ReturnType<typeof vi.fn> };
   let demoPayment: { simulate: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
     actions$ = new Subject<Action>();
-    productService = { getMangaProducts: vi.fn(() => of([product()])) };
+    productService = {
+      getMangaProducts: vi.fn(() => of([product()])),
+      updateProductStock: vi.fn((id: string, stock: number) => of(product(id, stock))),
+    };
     orderService = { prepareOrderIdentity: vi.fn(() => of({ id: 'order-id', orderNumber: 'NK-20261217-001', createdAt: '2026-12-17T00:00:00Z', updatedAt: '2026-12-17T00:00:00Z' })), submitOrder: vi.fn(() => of(order())) };
     demoPayment = { simulate: vi.fn((outcome: string) => of(outcome === 'success' ? 'simulated_success' : 'simulated_failure')) };
     TestBed.configureTestingModule({ providers: [
@@ -115,6 +120,46 @@ describe('CheckoutEffects', () => {
     expect(orderService.submitOrder).not.toHaveBeenCalled();
   });
 
+  it('revalidates listed status and does not simulate UPI, update stock or create an order for a newly unlisted product', async () => {
+    store.setState(rootState('direct', { productId: 'vol-2', quantity: 1 }));
+    productService.getMangaProducts.mockReturnValue(of([{ ...product('vol-2'), isListed: false }]));
+    const result = firstValueFrom(effects.purchase$.pipe(take(1)));
+    actions$.next(CheckoutActions.upiSimulationRequested({ addressId: 'address-a', outcome: 'success' }));
+    await expect(result).resolves.toMatchObject({ type: CheckoutActions.orderCreationFailed.type, message: expect.stringContaining('no longer available') });
+    expect(demoPayment.simulate).not.toHaveBeenCalled();
+    expect(productService.updateProductStock).not.toHaveBeenCalled();
+    expect(orderService.submitOrder).not.toHaveBeenCalled();
+  });
+
+  it('requires an explicit second confirmation when the latest catalogue price changes', async () => {
+    productService.getMangaProducts.mockReturnValue(of([{ ...product(), price: 525 }]));
+    const result = firstValueFrom(effects.purchase$.pipe(take(2), toArray()));
+    actions$.next(CheckoutActions.codOrderRequested({ addressId: 'address-a' }));
+    const emitted = await result;
+    expect(emitted[0].type).toBe(ProductsActions.productsLoadSucceeded.type);
+    expect(emitted[1]).toMatchObject({ type: CheckoutActions.priceReviewRequired.type, message: expect.stringContaining('updated total') });
+    expect(orderService.submitOrder).not.toHaveBeenCalled();
+    expect(productService.updateProductStock).not.toHaveBeenCalled();
+  });
+
+  it('does not proceed when the current catalogue API fails', async () => {
+    productService.getMangaProducts.mockReturnValue(throwError(() => new Error('offline')));
+    const result = firstValueFrom(effects.purchase$.pipe(take(1)));
+    actions$.next(CheckoutActions.codOrderRequested({ addressId: 'address-a' }));
+    await expect(result).resolves.toEqual(CheckoutActions.orderCreationFailed({ message: 'We could not place your order. Your cart has been kept; please try again.' }));
+    expect(productService.updateProductStock).not.toHaveBeenCalled();
+    expect(orderService.submitOrder).not.toHaveBeenCalled();
+  });
+
+  it('rejects a product removed from the current catalogue without changing inventory or creating an order', async () => {
+    productService.getMangaProducts.mockReturnValue(of([]));
+    const result = firstValueFrom(effects.purchase$.pipe(take(1)));
+    actions$.next(CheckoutActions.codOrderRequested({ addressId: 'address-a' }));
+    await expect(result).resolves.toMatchObject({ type: CheckoutActions.orderCreationFailed.type, message: expect.stringContaining('One Piece, vol-1') });
+    expect(productService.updateProductStock).not.toHaveBeenCalled();
+    expect(orderService.submitOrder).not.toHaveBeenCalled();
+  });
+
   it('uses every cart line for ordinary cart checkout', async () => {
     store.setState(rootState('cart', null, [
       { product: product(), quantity: 2 },
@@ -167,16 +212,18 @@ function product(id = 'vol-1', stock = 5): MangaProduct {
 }
 
 function rootState(mode: CheckoutMode = 'cart', directPurchase: DirectPurchaseIntent | null = null, cartItems = [{ product: product(), quantity: 2 }]) {
+  const products = [...cartItems.map((item) => item.product), ...(directPurchase ? [product(directPurchase.productId)] : [])];
   return {
-    auth: { ...initialAuthState, currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com' }, status: 'authenticated' as const, sessionRestored: true },
+    auth: { ...initialAuthState, currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' }, status: 'authenticated' as const, sessionRestored: true },
     cart: cartReducer(initialCartState, CartActions.userScopeLoaded({ userId: 'reader-a', items: cartItems })),
     addresses: addressesReducer(initialAddressesState, AddressesActions.loadSucceeded({ userId: 'reader-a', addresses: [address()] })),
     checkout: { ...initialCheckoutState, mode, directPurchase },
+    products: productsAdapter.setAll(products, productsReducer(undefined, { type: '@@init' })),
   };
 }
 function address(): Address {
   return {
-    id: 'address-a', userId: 'reader-a', label: 'home', recipientName: 'Reader', mobileNumber: '9876543210',
+    id: 'address-a', userId: 'reader-a', label: 'home', recipientName: 'Reader', mobileNumber: '9000000000',
     addressLine1: '12 Manga House', addressLine2: 'Story Street', city: 'Mumbai', state: 'Maharashtra',
     postalCode: '400001', isDefault: true, createdAt: '2026-01-01', updatedAt: '2026-01-01',
   };
@@ -185,7 +232,7 @@ function order(method: 'cod' | 'upi' = 'cod'): Order {
   return {
     id: 'order-id', orderNumber: 'NK-20261217-001', userId: 'reader-a', items: [], subtotal: 1200,
     discountTotal: 200, deliveryCharge: 0, total: 1000, deliveryAddress: {
-      recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '12 Manga House',
+      recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '12 Manga House',
       addressLine2: 'Story Street', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001',
     }, status: 'placed', payment: method === 'cod' ? { method: 'cod', status: 'pending' } : { method: 'upi', status: 'simulated_success' },
     cancellation: null, createdAt: '2026-12-17T00:00:00Z', updatedAt: '2026-12-17T00:00:00Z',

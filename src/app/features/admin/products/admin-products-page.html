@@ -1,0 +1,80 @@
+<section #pageRoot class="mx-auto w-full max-w-[1440px]" aria-labelledby="products-title">
+  <header class="mb-4 flex flex-wrap items-center justify-between gap-3" data-product-entry>
+    <h1 id="products-title" class="m-0 font-admin-heading text-2xl font-semibold tracking-tight text-admin-text sm:text-[28px]">{{ isUnlisted()['unlisted'] === true ? 'Unlisted products' : view() === 'all' ? 'All products' : view() === 'stock-alerts' ? 'Stock alerts' : 'Products' }}</h1>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (isUnlisted()['unlisted'] === true) {
+        <a class="admin-product-button admin-product-button-secondary" routerLink="/admin/products">Back to products</a>
+      } @else {
+        <a class="admin-product-button admin-product-button-secondary" routerLink="/admin/products/unlisted" aria-label="View unlisted products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c5 0 8.8 4.3 10 7-.5 1.2-1.5 2.6-2.8 3.8M6.2 6.2C3.8 7.7 2.4 9.7 2 12c1.2-2.7 5-7 10-7 1.2 0 2.3.2 3.3.6"/></svg><span>Unlisted</span><span class="admin-product-count">{{ counts().unlisted }}</span></a>
+        <a class="admin-product-button admin-product-button-primary" routerLink="/admin/products/new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add product</span></a>
+      }
+    </div>
+  </header>
+
+  <div class="mb-4 grid grid-cols-2 gap-2.5 xl:grid-cols-4" aria-label="Complete product catalogue summary">
+    <button type="button" class="admin-product-kpi" [class.is-active]="!isUnlisted()['unlisted'] && view() === 'all'" [attr.aria-pressed]="!isUnlisted()['unlisted'] && view() === 'all'" (click)="chooseView('all')" data-product-entry>
+      <span class="flex min-w-0 items-center gap-2.5"><span class="admin-product-kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v14H4z M8 7V5a4 4 0 0 1 8 0v2"/></svg></span><span class="truncate text-[11px] font-medium text-admin-muted sm:text-xs">Total products</span></span><strong class="font-admin-heading text-xl font-semibold tabular-nums text-admin-text sm:text-2xl">{{ counts().total }}</strong>
+    </button>
+    <button type="button" class="admin-product-kpi" [class.is-active]="!isUnlisted()['unlisted'] && view() === 'listed'" [attr.aria-pressed]="!isUnlisted()['unlisted'] && view() === 'listed'" (click)="chooseView('listed')" data-product-entry>
+      <span class="flex min-w-0 items-center gap-2.5"><span class="admin-product-kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span><span class="truncate text-[11px] font-medium text-admin-muted sm:text-xs">Listed products</span></span><strong class="font-admin-heading text-xl font-semibold tabular-nums text-admin-text sm:text-2xl">{{ counts().listed }}</strong>
+    </button>
+    <button type="button" class="admin-product-kpi" [class.is-active]="isUnlisted()['unlisted'] === true" [attr.aria-pressed]="isUnlisted()['unlisted'] === true" (click)="openUnlisted()" data-product-entry>
+      <span class="flex min-w-0 items-center gap-2.5"><span class="admin-product-kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c5 0 8.8 4.3 10 7-.5 1.2-1.5 2.6-2.8 3.8M6.2 6.2C3.8 7.7 2.4 9.7 2 12c1.2-2.7 5-7 10-7 1.2 0 2.3.2 3.3.6"/></svg></span><span class="truncate text-[11px] font-medium text-admin-muted sm:text-xs">Unlisted products</span></span><strong class="font-admin-heading text-xl font-semibold tabular-nums text-admin-text sm:text-2xl">{{ counts().unlisted }}</strong>
+    </button>
+    <button type="button" class="admin-product-kpi" [class.is-active]="!isUnlisted()['unlisted'] && view() === 'stock-alerts'" [attr.aria-pressed]="!isUnlisted()['unlisted'] && view() === 'stock-alerts'" (click)="chooseView('stock-alerts')" data-product-entry>
+      <span class="flex min-w-0 items-center gap-2.5"><span class="admin-product-kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3z M12 9v5m0 3h.01"/></svg></span><span class="truncate text-[11px] font-medium text-admin-muted sm:text-xs">Stock alerts</span></span><strong class="font-admin-heading text-xl font-semibold tabular-nums text-admin-text sm:text-2xl">{{ counts().stockAlerts }}</strong>
+    </button>
+  </div>
+
+  <section class="admin-product-panel" aria-label="Product catalogue" data-product-entry>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-admin-muted"><span>{{ filteredProducts().length }} {{ filteredProducts().length === 1 ? 'volume' : 'volumes' }}</span>@if (selectedIds().size) { <span aria-live="polite">· {{ selectedIds().size }} selected</span> }</div>
+      @if (selectedIds().size && selectedListedCount()) { <button class="admin-product-button admin-product-button-secondary admin-product-button-small" type="button" (click)="askForBulkChange(false)">Unlist selected ({{ selectedListedCount() }})</button> }
+      @if (selectedIds().size && selectedUnlistedCount()) { <button class="admin-product-button admin-product-button-secondary admin-product-button-small" type="button" (click)="askForBulkChange(true)">Relist selected ({{ selectedUnlistedCount() }})</button> }
+    </div>
+
+    <div class="mb-3 grid grid-cols-1 gap-2 md:grid-cols-[minmax(180px,1fr)_repeat(3,minmax(130px,170px))]">
+      <label class="sr-only" for="admin-product-search">Search products</label>
+      <input id="admin-product-search" class="admin-product-control" type="search" placeholder="Search products or series" [value]="query()" (input)="setQuery($any($event.target).value)" />
+      <app-admin-select label="Filter by saga" [options]="sagaOptions()" [value]="sagaFilter()" (valueChange)="setSaga($event)" />
+      <app-admin-select label="Filter by stock" [options]="stockOptions" [value]="stockFilter()" (valueChange)="setStock($event)" />
+      <app-admin-select label="Sort products" [options]="sortOptions" [value]="sort()" (valueChange)="setSort($event)" />
+    </div>
+
+    @if (loadError() && !products().length) {
+      <div class="admin-product-empty" role="alert"><p>Products could not be loaded.</p><button type="button" class="admin-product-button admin-product-button-secondary" (click)="retry()">Retry</button></div>
+    } @else {
+      @if (loadFailed()) { <div class="mb-3 flex items-center justify-between gap-3 rounded-lg border border-admin-error/40 bg-admin-elevated px-3 py-2 text-xs text-admin-text" role="alert"><span>{{ loadError() }}</span><button type="button" class="admin-row-action" (click)="retry()">Retry</button></div> }
+      @if (!resolved() && !products().length) {
+        <div class="admin-product-empty" role="status">Loading products…</div>
+      } @else if (sourceProducts().length === 0 && !hasQuery()) {
+        <div class="admin-product-empty" role="status">{{ isUnlisted()['unlisted'] === true ? 'No unlisted products' : view() === 'listed' ? 'No listed products' : view() === 'stock-alerts' ? 'No stock alerts' : 'No products' }}</div>
+      } @else if (!filteredProducts().length) {
+        <div class="admin-product-empty" role="status">No products match these search and filter choices.</div>
+      } @else {
+      <div class="overflow-x-auto">
+        <table class="admin-products-table">
+          <thead><tr><th class="w-10"><input type="checkbox" aria-label="Select all visible products" [checked]="pageAllSelected()" (change)="togglePageSelection($any($event.target).checked)" /></th><th>Product</th><th>Saga</th>@if (view() !== 'listed' && isUnlisted()['unlisted'] !== true) { <th>Visibility</th> }<th class="text-center">Original price</th><th class="text-center">Discounted price</th><th>Stock</th><th class="text-right">Actions</th></tr></thead>
+          <tbody>@for (product of visibleProducts(); track product.id) {
+            <tr [class.is-selected]="selectedIds().has(product.id)">
+              <td><input type="checkbox" [attr.aria-label]="'Select ' + product.title" [checked]="selectedIds().has(product.id)" (change)="toggleSelected(product.id, $any($event.target).checked)" /></td>
+              <td><div class="flex min-w-[210px] items-center gap-3"><div class="admin-product-cover-frame">@if (product.coverImage && !coverErrors().has(product.id)) { <img [src]="product.coverImage" [alt]="product.title + ' cover'" (error)="onCoverError(product.id)" /> } @else { <span aria-hidden="true">N</span> }</div><div class="min-w-0"><a class="admin-product-title" [routerLink]="['/admin/products/preview', product.id]" [queryParams]="{ returnTo: previewReturnTo() }">{{ product.title }}</a><span class="admin-product-subtitle">{{ product.edition }}</span></div></div></td>
+              <td>{{ sagaName(product) }}</td>
+              @if (view() !== 'listed' && isUnlisted()['unlisted'] !== true) { <td><span class="admin-visibility" [class.is-unlisted]="product.isListed === false">{{ product.isListed === false ? 'Unlisted' : 'Listed' }}</span></td> }
+              <td class="price-cell tabular-nums">{{ product.originalPrice === null ? '—' : (product.originalPrice | currency:'INR':'symbol':'1.0-0':'en-IN') }}</td>
+              <td class="price-cell discounted-price tabular-nums">{{ product.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</td>
+              <td><span class="admin-stock" [class.admin-stock-good]="stockTone(product.stock) === 'in-stock'" [class.admin-stock-low]="stockTone(product.stock) === 'low-stock'" [class.admin-stock-empty]="stockTone(product.stock) === 'out-of-stock'">{{ stockLabel(product.stock) }}</span></td>
+              <td class="text-right"><app-admin-action-menu [label]="'Actions for ' + product.title" [items]="rowActionsFor(product)" (selected)="handleRowAction($event, product)" /></td>
+            </tr>
+          }</tbody>
+        </table>
+      </div>
+      <footer class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-admin-border pt-3 text-xs text-admin-muted">
+        <div class="flex items-center gap-2"><span>Page {{ page() }} of {{ pageCount() }}</span><app-admin-select label="Products per page" [options]="pageSizeOptions" [value]="pageSize().toString()" (valueChange)="setPageSize($event)" /></div>
+        <div class="flex gap-2"><button class="admin-page-button" type="button" [disabled]="page() <= 1" (click)="previousPage()">Previous</button><button class="admin-page-button" type="button" [disabled]="page() >= pageCount()" (click)="nextPage()">Next</button></div>
+      </footer>
+      }
+    }
+  </section>
+  @if (confirmation(); as dialog) { <app-confirm-modal [open]="true" [title]="dialog.title" [message]="dialog.message" [confirmText]="dialog.isListed ? 'RELIST' : 'UNLIST'" [variant]="'default'" (confirmed)="confirmListingChange()" (cancelled)="confirmation.set(null)" /> }
+</section>

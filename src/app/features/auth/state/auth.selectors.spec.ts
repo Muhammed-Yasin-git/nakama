@@ -11,7 +11,7 @@ import {
 
 describe('auth selectors', () => {
   const auth: AuthState = {
-    currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com' },
+    currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' },
     status: 'loading',
     operation: 'login',
     error: null,

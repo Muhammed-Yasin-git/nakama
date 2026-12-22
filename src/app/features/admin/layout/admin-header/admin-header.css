@@ -1,0 +1,18 @@
+:host { display: block; }
+.admin-header { font-family: var(--font-body); }
+.admin-breadcrumbs { display: flex; min-width: 0; max-width: min(52vw, 520px); align-items: center; gap: 9px; overflow: hidden; white-space: nowrap; }
+.admin-breadcrumb-link, .admin-breadcrumb-current { display: inline-block; min-width: 0; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.admin-breadcrumb-link { color: var(--admin-muted); text-decoration: none; transition: color 150ms ease; }
+.admin-breadcrumb-link:hover, .admin-breadcrumb-link:focus-visible { color: var(--admin-accent); }
+.admin-breadcrumb-link:focus-visible { border-radius: 3px; outline: 2px solid var(--admin-focus); outline-offset: 3px; }
+.admin-breadcrumb-current { color: var(--admin-text); font-size: 13px; font-weight: 500; }
+.admin-breadcrumb-separator { flex: 0 0 auto; color: var(--admin-disabled); font-size: 15px; }
+.admin-header-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.admin-theme-option { display: grid; width: 27px; height: 27px; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--admin-muted); transition: color 160ms ease, background-color 160ms ease; }
+.admin-theme-option svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.admin-theme-option:hover, .admin-theme-option.is-selected { background: var(--admin-surface); color: var(--admin-accent); }
+.admin-theme-option:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 1px; }
+.admin-chevron { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.admin-profile-menu { box-shadow: var(--admin-shadow); }
+@media (max-width: 639px) { .admin-breadcrumb-home, .admin-breadcrumb-home-separator { display: none; } .admin-breadcrumb-link, .admin-breadcrumb-current { max-width: 96px; font-size: 11px; } .admin-breadcrumb-current { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .admin-theme-option, .admin-breadcrumb-link { transition-duration: 0.01ms; } }

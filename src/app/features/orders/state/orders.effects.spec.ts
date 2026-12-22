@@ -26,12 +26,12 @@ describe('OrdersEffects', () => {
     orderService = {
       getOrdersForUser: vi.fn(() => of([order('o1', 'reader-a')])),
       getOrderForUser: vi.fn(() => of(order('o1', 'reader-a'))),
-      cancelOrder: vi.fn(() => of({ ...order('o1', 'reader-a'), status: 'cancelled', cancellation: { reason: 'Changed mind', cancelledAt: '2026-12-17T10:00:00Z' } })),
+      cancelOrder: vi.fn(() => of({ order: { ...order('o1', 'reader-a'), status: 'cancelled', cancellation: { reason: 'Changed mind', cancelledAt: '2026-12-17T10:00:00Z' } }, updatedProducts: [] })),
     };
     TestBed.configureTestingModule({ providers: [
       OrdersEffects,
       provideMockActions(() => actions$),
-      provideMockStore({ initialState: { auth: { ...initialAuthState, currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com' }, status: 'authenticated', sessionRestored: true } } }),
+      provideMockStore({ initialState: { auth: { ...initialAuthState, currentUser: { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' }, status: 'authenticated', sessionRestored: true } } }),
       { provide: OrderService, useValue: orderService },
     ] });
     effects = TestBed.inject(OrdersEffects);
@@ -104,7 +104,7 @@ describe('OrdersEffects', () => {
 function order(id: string, userId: string): Order {
   return {
     id, userId, orderNumber: `NK-${id}`, items: [], subtotal: 0, discountTotal: 0, deliveryCharge: 0, total: 0,
-    deliveryAddress: { recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '1 Story Road', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
+    deliveryAddress: { recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '1 Story Road', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
     status: 'placed', payment: { method: 'cod', status: 'pending' }, cancellation: null,
     createdAt: '2026-12-17T00:00:00.000Z', updatedAt: '2026-12-17T00:00:00.000Z',
   };

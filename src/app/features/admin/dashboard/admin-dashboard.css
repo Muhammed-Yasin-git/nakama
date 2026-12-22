@@ -1,0 +1,71 @@
+:host { display: block; min-width: 0; }
+
+/* Loading surfaces preserve the existing compact Bento dimensions without implying confirmed zeroes. */
+.dashboard-skeleton { background: linear-gradient(90deg, var(--admin-elevated) 25%, var(--admin-hover) 50%, var(--admin-elevated) 75%); background-size: 200% 100%; animation: dashboard-shimmer 1.5s ease-in-out infinite; }
+@keyframes dashboard-shimmer { to { background-position: -200% 0; } }
+.admin-empty-message { margin: 0; display: grid; min-height: 185px; place-content: center; text-align: center; color: var(--admin-muted); font-size: 13px; line-height: 1.5; }
+.admin-control { min-height: 36px; }
+.admin-refresh-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--admin-border); border-radius: 8px; background: var(--admin-surface); padding: 0 11px; color: var(--admin-text); font: 500 12px var(--font-body); transition: border-color 160ms ease, background-color 160ms ease; }
+.admin-refresh-button:hover:not(:disabled) { border-color: var(--admin-accent); background: var(--admin-active); }
+.admin-refresh-button:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+.admin-refresh-button:disabled { cursor: progress; color: var(--admin-muted); }
+.admin-refresh-button svg { width: 15px; height: 15px; color: var(--admin-accent); }
+.admin-refresh-button svg.is-refreshing { animation: refresh-turn 850ms linear infinite; }
+@keyframes refresh-turn { to { transform: rotate(360deg); } }
+
+/* Fixed desktop table layout plus min-width:0 on the containing grid item prevents intrinsic-content overflow. */
+.recent-orders-card { min-width: 0; }
+.recent-orders-wrap { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--admin-border) transparent; }
+.recent-orders-wrap::-webkit-scrollbar { width: 5px; height: 5px; }
+.recent-orders-wrap::-webkit-scrollbar-track { background: transparent; }
+.recent-orders-wrap::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--admin-border); }
+.recent-orders-wrap::-webkit-scrollbar-thumb:hover { background: var(--admin-muted); }
+.recent-orders-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.recent-col-order { width: 17%; }
+.recent-col-customer { width: 20%; }
+.recent-col-date { width: 14%; }
+.recent-col-amount { width: 15%; }
+.recent-col-payment { width: 12%; }
+.recent-col-status { width: 22%; }
+.recent-orders-table th { padding: 0 7px 10px; border-bottom: 1px solid var(--admin-border); color: var(--admin-muted); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.recent-orders-table td { overflow: hidden; padding: 10px 7px; border-bottom: 1px solid var(--admin-border); color: var(--admin-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.recent-orders-table tbody tr { transition: background-color 150ms ease; }
+.recent-orders-table tbody tr:hover { background: var(--admin-hover); }
+.recent-orders-table tbody tr:last-child td { border-bottom: 0; }
+.recent-orders-table .order-number, .recent-orders-table .order-amount { color: var(--admin-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.recent-orders-table .customer-name { color: var(--admin-text); font-weight: 500; }
+.recent-orders-table th:nth-child(4), .recent-orders-table td:nth-child(4) { text-align: right; }
+.order-status { display: inline-flex; max-width: 100%; align-items: center; border: 1px solid transparent; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.status-pending { border-color: color-mix(in srgb,var(--admin-warning) 25%,var(--admin-border)); background: color-mix(in srgb,var(--admin-warning) 10%,var(--admin-surface)); color: var(--admin-warning); }
+.status-in-progress { border-color: color-mix(in srgb,var(--admin-info) 25%,var(--admin-border)); background: color-mix(in srgb,var(--admin-info) 10%,var(--admin-surface)); color: var(--admin-info); }
+.status-delivered { border-color: color-mix(in srgb,var(--admin-success) 25%,var(--admin-border)); background: color-mix(in srgb,var(--admin-success) 10%,var(--admin-surface)); color: var(--admin-success); }
+.status-cancelled { border-color: color-mix(in srgb,var(--admin-error) 25%,var(--admin-border)); background: color-mix(in srgb,var(--admin-error) 10%,var(--admin-surface)); color: var(--admin-error); }
+
+/* Inventory rows show the quantity once, within a single semantic stock indicator. */
+.inventory-alert-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.inventory-alert-item { display: flex; min-width: 0; min-height: 60px; align-items: center; gap: 11px; border-bottom: 1px solid var(--admin-border); padding: 7px 2px; transition: background-color 150ms ease; }
+.inventory-alert-item:hover { background: var(--admin-hover); }
+.inventory-alert-item:last-child { border-bottom: 0; }
+.inventory-cover { width: 36px; height: 50px; flex: 0 0 auto; border-radius: 5px; background: var(--admin-elevated); object-fit: contain; }
+.inventory-cover-empty { display: grid; place-items: center; color: var(--admin-muted); font-size: 12px; }
+.inventory-title { overflow: hidden; margin: 0; color: var(--admin-text); font-size: 13px; font-weight: 500; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.inventory-stock { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.stock-low { color: var(--admin-warning); }
+.stock-empty { color: var(--admin-error); }
+
+.dashboard-footer { min-height: 24px; line-height: 1.45; }
+
+@media (max-width: 1279px) {
+  .recent-orders-table { min-width: 0; }
+}
+@media (max-width: 767px) {
+  .recent-orders-table { min-width: 620px; }
+}
+@media (max-width: 639px) {
+  .inventory-stock { max-width: 90px; text-align: right; white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-skeleton, .admin-refresh-button svg.is-refreshing { animation: none; }
+  .admin-refresh-button, .recent-orders-table tbody tr, .inventory-alert-item { transition: none; }
+}

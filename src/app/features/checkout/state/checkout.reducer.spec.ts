@@ -42,7 +42,7 @@ describe('checkoutReducer', () => {
 const order: Order = {
   id: 'order-id', orderNumber: 'NK-20261217-001', userId: 'reader-a', items: [],
   subtotal: 0, discountTotal: 0, deliveryCharge: 0, total: 0,
-  deliveryAddress: { recipientName: 'Reader', mobileNumber: '9876543210', addressLine1: '12 Manga House', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
+  deliveryAddress: { recipientName: 'Reader', mobileNumber: '9000000000', addressLine1: '12 Manga House', city: 'Mumbai', state: 'Maharashtra', postalCode: '400001' },
   status: 'placed', payment: { method: 'cod', status: 'pending' }, cancellation: null,
   createdAt: '2026-12-17T00:00:00Z', updatedAt: '2026-12-17T00:00:00Z',
 };

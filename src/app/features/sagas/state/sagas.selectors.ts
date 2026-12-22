@@ -1,11 +1,13 @@
 import { createSelector } from '@ngrx/store';
 import type { Saga } from '../../../core/interfaces/saga.interface';
-import { sagasAdapter, sagasFeature } from './sagas.reducer';
+import { sagasAdapter, sagasFeature, type SagasState } from './sagas.reducer';
 
 const entitySelectors = sagasAdapter.getSelectors();
 
-export const selectAllSagas = createSelector(sagasFeature.selectSagasState, entitySelectors.selectAll);
-export const selectSagaEntities = createSelector(sagasFeature.selectSagasState, entitySelectors.selectEntities);
+/** Read Entity state from the registered root feature key, matching the app store shape. */
+export const selectSagasState = (state: { sagas: SagasState }) => state.sagas;
+export const selectAllSagas = createSelector(selectSagasState, entitySelectors.selectAll);
+export const selectSagaEntities = createSelector(selectSagasState, entitySelectors.selectEntities);
 export const selectSagasStatus = sagasFeature.selectStatus;
 export const selectSagasError = sagasFeature.selectError;
 export const selectSagasLoading = createSelector(

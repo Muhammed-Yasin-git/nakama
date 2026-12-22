@@ -1,10 +1,13 @@
 import { Routes } from '@angular/router';
+import { customerAccessGuard } from '../../core/guards/customer-access.guard';
 import { productsStateProviders } from '../products/state/products.providers';
 import { sagasStateProviders } from '../sagas/state/sagas.providers';
 
 export const CATALOGUE_ROUTES: Routes = [
   {
     path: '',
+    canActivate: [customerAccessGuard],
+    canActivateChild: [customerAccessGuard],
     providers: [...productsStateProviders, ...sagasStateProviders],
     children: [
       {

@@ -10,7 +10,7 @@ import type { AuthModalIntent } from '../../../../core/interfaces/auth-modal-int
 import { AuthService } from '../../../../core/services/auth.service';
 import { CheckoutService } from '../../../../core/services/checkout.service';
 import { ProductsActions } from '../../state/products.actions';
-import { selectProductById, selectProductsHasError, selectProductsLoaded, selectProductsLoading } from '../../state/products.selectors';
+import { selectListedProductById, selectProductsHasError, selectProductsLoaded, selectProductsLoading } from '../../state/products.selectors';
 import { SagasActions } from '../../../sagas/state/sagas.actions';
 import { selectSagaById, selectSagasHasError } from '../../../sagas/state/sagas.selectors';
 import { Footer } from '../../../../shared/components/footer/footer';
@@ -41,7 +41,7 @@ export class ProductDetailsPage implements OnInit, OnDestroy {
     distinctUntilChanged(),
   );
   private readonly product$ = this.productId$.pipe(
-    switchMap((id) => id ? this.store.select(selectProductById(id)) : of(null)),
+    switchMap((id) => id ? this.store.select(selectListedProductById(id)) : of(null)),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
   readonly product = toSignal(this.product$, { initialValue: null });

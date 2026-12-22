@@ -65,6 +65,7 @@ import {
   selectCheckoutRestored,
   selectCreatedOrder,
   selectDirectPurchase,
+  selectPriceReviewRequired,
 } from '../../state/checkout.selectors';
 
 import { CHECKOUT_CONFIG } from '../../../../core/config/checkout.config';
@@ -184,6 +185,10 @@ export class CheckoutPage implements OnInit, OnDestroy {
   readonly checkoutMessage = toSignal(
     this.store.select(selectCheckoutMessage),
     { initialValue: null },
+  );
+  readonly priceReviewRequired = toSignal(
+    this.store.select(selectPriceReviewRequired),
+    { initialValue: false },
   );
 
   readonly order = toSignal(

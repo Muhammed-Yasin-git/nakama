@@ -88,7 +88,7 @@ export class Register implements AfterViewInit, OnDestroy {
       this.formMessageType.set('success');
       this.formMessage.set('Account created. Opening your NAKAMA space…');
       this.authService.clearAuthFeedback();
-      this.continuation.continue(this.returnUrl());
+      this.continuation.continue(this.returnUrl(), 'customer');
       return;
     }
 

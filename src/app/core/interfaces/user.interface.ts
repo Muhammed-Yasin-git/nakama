@@ -9,13 +9,18 @@ export interface User {
   mobileNumber?: string;
   profilePhoto?: string | null;
   addresses?: Address[];
+  /** Demo-only access role. Missing, null, or unknown API values normalize to customer. */
+  role?: UserRole | null;
 }
+
+export type UserRole = 'customer' | 'admin';
 
 /** Safe client-side session shape; credential material is intentionally excluded. */
 export interface AuthenticatedUser {
   id: string;
   username: string;
   email: string;
+  role: UserRole;
 }
 
 /** Safe profile shape returned to the client; it never includes password material. */

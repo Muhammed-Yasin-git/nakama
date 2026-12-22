@@ -3,7 +3,7 @@ import type { AuthenticatedUser } from '../../../core/interfaces/user.interface'
 import { AuthActions } from './auth.actions';
 import { authReducer, initialAuthState } from './auth.reducer';
 
-const reader: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com' };
+const reader: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' };
 
 describe('authReducer', () => {
   it('tracks session restoration without storing credential material', () => {

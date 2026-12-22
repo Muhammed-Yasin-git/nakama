@@ -38,7 +38,7 @@ describe('WishlistEffects', () => {
   });
 
   it('restores the wishlist only for the authenticated account', async () => {
-    const user = { id: 'reader-a', username: 'Reader', email: 'reader@example.com' };
+    const user = { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' as const };
     const result = firstValueFrom(effects.restoreForUser$);
     actions.next(AuthActions.loginSucceeded({ user }));
     expect(await result).toEqual(WishlistActions.userScopeLoaded({ userId: user.id, productIds: ['product-a'] }));

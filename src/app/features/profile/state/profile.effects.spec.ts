@@ -61,5 +61,5 @@ describe('ProfileEffects', () => {
   });
 });
 
-const user: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com' };
+const user: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' };
 const profile: CustomerProfile = { ...user, mobileNumber: '', createdAt: '2026-01-01T00:00:00.000Z', profilePhoto: null };

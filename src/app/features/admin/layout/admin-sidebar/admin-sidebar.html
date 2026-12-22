@@ -1,0 +1,62 @@
+<aside
+  class="admin-sidebar fixed inset-y-0 left-0 z-40 flex flex-col border-r border-admin-border bg-admin-surface transition-[width,transform] duration-200"
+  [class.is-collapsed]="collapsed()"
+  [class.is-mobile-open]="mobileOpen()"
+  [attr.inert]="mobileClosed() ? '' : null"
+  [attr.aria-hidden]="mobileClosed() ? 'true' : null"
+  id="admin-sidebar"
+  data-admin-shell-sidebar
+  aria-label="Administration navigation"
+  data-lenis-prevent
+>
+  <!-- Workspace brand -->
+  <div class="admin-brand flex h-16 items-center gap-3 border-b border-admin-border px-4" data-admin-sidebar-item>
+    <span class="admin-brand-mark grid size-9 shrink-0 place-items-center rounded-lg border border-admin-border bg-admin-elevated font-admin-heading text-sm text-admin-accent" aria-hidden="true">&#x4EF2;&#x9593;</span>
+    <div class="admin-brand-copy min-w-0">
+      <span class="block font-admin-heading text-sm font-semibold tracking-[0.16em] text-admin-text">NAKAMA</span>
+      <span class="block text-[10px] tracking-[0.08em] text-admin-muted">ADMIN WORKSPACE</span>
+    </div>
+    <button class="admin-mobile-close ml-auto rounded-md p-2 text-admin-muted hover:bg-admin-hover hover:text-admin-text focus-visible:outline-2 focus-visible:outline-admin-focus" type="button" aria-label="Close navigation menu" (click)="requestClose.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+  </div>
+
+  <!-- Route groups -->
+  <nav class="admin-nav min-h-0 flex-1 overflow-y-auto px-3 py-5" aria-label="Admin sections" data-lenis-prevent>
+    @for (group of groups; track group.label) {
+      <section class="admin-nav-group mb-5" [attr.aria-label]="group.label">
+        <h2 class="admin-nav-heading mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-admin-muted" data-admin-sidebar-item>{{ group.label }}</h2>
+        <ul class="m-0 list-none space-y-1 p-0">
+          @for (item of group.items; track item.label) {
+            <li>
+              @if (item.route) {
+                <a class="admin-nav-link group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-[13px] text-admin-muted transition-colors duration-150 hover:bg-admin-hover hover:text-admin-text focus-visible:outline-2 focus-visible:outline-admin-focus" data-admin-sidebar-item
+                   [routerLink]="item.route" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: item.route === '/admin/dashboard' }"
+                   [attr.title]="collapsed() ? item.label : null" [attr.aria-label]="collapsed() ? item.label : null" ariaCurrentWhenActive="page"
+                   (click)="navigate.emit()">
+                  <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+                  <span class="admin-nav-copy truncate">{{ item.label }}</span>
+                </a>
+              } @else {
+                <span class="admin-nav-link admin-nav-disabled flex min-h-10 items-center gap-3 rounded-lg px-3 text-[13px] text-admin-disabled" data-admin-sidebar-item [attr.title]="collapsed() ? item.label + ' — coming soon' : 'Coming soon'" [attr.aria-label]="item.label + ', coming soon'" aria-disabled="true">
+                  <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+                  <span class="admin-nav-copy truncate">{{ item.label }}</span>
+                  <span class="admin-coming-soon ml-auto text-[9px] uppercase tracking-wide">Soon</span>
+                </span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </nav>
+
+  <!-- Non-destructive admin workspace note -->
+  <div class="admin-sidebar-foot border-t border-admin-border px-3 py-3 text-[10px] text-admin-muted">
+    <button class="admin-logout flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-xs text-admin-muted transition-colors hover:bg-admin-hover hover:text-admin-text focus-visible:outline-2 focus-visible:outline-admin-focus" type="button" data-admin-sidebar-item [attr.title]="collapsed() ? 'Sign out' : null" [attr.aria-label]="collapsed() ? 'Sign out' : null" (click)="logoutRequest.emit()">
+      <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-6"/></svg>
+      <span class="admin-nav-copy">Sign out</span>
+    </button>
+    <span class="admin-collapsed-mark" aria-hidden="true">N</span>
+  </div>
+</aside>

@@ -1,16 +1,46 @@
 import { createSelector } from '@ngrx/store';
 import type { MangaProduct } from '../../../core/interfaces/manga-product.interface';
-import { productsAdapter, productsFeature } from './products.reducer';
+import { classifyStock } from '../../../core/utils/stock-classification';
+import { productsAdapter, productsFeature, type ProductsState } from './products.reducer';
 
 const entitySelectors = productsAdapter.getSelectors();
 
+/** Read the entity slice using the registered root feature key. */
 export const selectAllProducts = createSelector(
-  productsFeature.selectProductsState,
+  (state: { products: ProductsState }) => state.products,
   entitySelectors.selectAll,
 );
 
+/** Missing isListed is intentionally treated as listed for existing JSON Server records. */
+export const selectListedProducts = createSelector(
+  selectAllProducts,
+  (products) => products.filter((product) => product.isListed !== false),
+);
+
+export const selectUnlistedProducts = createSelector(
+  selectAllProducts,
+  (products) => products.filter((product) => product.isListed === false),
+);
+
+/** Whole-catalogue low/out-of-stock projection; zero quantities sort first for the KPI view. */
+export const selectStockAlertProducts = createSelector(
+  selectAllProducts,
+  (products) => products.filter((product) => classifyStock(product.stock) !== 'in-stock')
+    .sort((left, right) => left.stock - right.stock),
+);
+
+export const selectProductCatalogueCounts = createSelector(
+  selectAllProducts,
+  (products) => ({
+    total: products.length,
+    listed: products.filter((product) => product.isListed !== false).length,
+    unlisted: products.filter((product) => product.isListed === false).length,
+    stockAlerts: products.filter((product) => classifyStock(product.stock) !== 'in-stock').length,
+  }),
+);
+
 export const selectProductEntities = createSelector(
-  productsFeature.selectProductsState,
+  (state: { products: ProductsState }) => state.products,
   entitySelectors.selectEntities,
 );
 
@@ -30,5 +60,8 @@ export const selectProductsResolved = createSelector(
 export const selectProductById = (productId: string) =>
   createSelector(selectProductEntities, (entities): MangaProduct | null => entities[productId] ?? null);
 
+export const selectListedProductById = (productId: string) =>
+  createSelector(selectProductById(productId), (product) => product?.isListed === false ? null : product);
+
 export const selectProductsBySagaId = (sagaId: string) =>
-  createSelector(selectAllProducts, (products) => products.filter((product) => product.sagaId === sagaId));
+  createSelector(selectListedProducts, (products) => products.filter((product) => product.sagaId === sagaId));

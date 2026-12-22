@@ -57,7 +57,7 @@ export class Login implements AfterViewInit, OnDestroy {
     if (this.authOperation() !== 'login') return;
     if (this.authStatus() === 'authenticated') {
       this.authService.clearAuthFeedback();
-      this.continuation.continue(this.returnUrl());
+      this.continuation.continue(this.returnUrl(), this.authService.currentUser()?.role ?? 'customer');
       return;
     }
     const error = this.authError();

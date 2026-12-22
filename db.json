@@ -103,14 +103,15 @@
       "edition": "VIZ Media / Shonen Jump English paperback",
       "price": 499,
       "originalPrice": 625,
-      "discountPercent": 20,
+      "discountPercent": 10,
       "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1569319014.jpg",
       "description": "Demo listing for the English-language collected manga volume.",
       "stock": 4,
       "rating": 4.8,
       "addedAt": "2026-12-16T10:00:00Z",
       "sagaId": "east-blue",
-      "sagaSlug": "east-blue"
+      "sagaSlug": "east-blue",
+      "isListed": true
     },
     {
       "id": "mock-one-piece-volume-013",
@@ -137,14 +138,15 @@
       "edition": "VIZ Media / Shonen Jump English paperback",
       "price": 499,
       "originalPrice": 625,
-      "discountPercent": 20,
+      "discountPercent": 10,
       "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421528452.jpg",
       "description": "Demo listing for the English-language collected manga volume.",
-      "stock": 10,
+      "stock": 9,
       "rating": 4.8,
       "addedAt": "2026-12-14T10:00:00Z",
       "sagaId": "sky-island",
-      "sagaSlug": "sky-island"
+      "sagaSlug": "sky-island",
+      "isListed": true
     },
     {
       "id": "mock-one-piece-volume-033",
@@ -203,16 +205,17 @@
       "series": "One Piece",
       "volume": 61,
       "edition": "VIZ Media / Shonen Jump English paperback",
-      "price": 599,
-      "originalPrice": 750,
+      "price": 720,
+      "originalPrice": 900,
       "discountPercent": 20,
       "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421541440.jpg",
       "description": "Demo listing for the English-language collected manga volume.",
-      "stock": 6,
+      "stock": 0,
       "rating": 4.8,
       "addedAt": "2026-12-10T10:00:00Z",
       "sagaId": "fish-man-island",
-      "sagaSlug": "fish-man-island"
+      "sagaSlug": "fish-man-island",
+      "isListed": true
     },
     {
       "id": "mock-one-piece-volume-070",
@@ -225,7 +228,7 @@
       "discountPercent": 20,
       "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421564602.jpg",
       "description": "Demo listing for the English-language collected manga volume.",
-      "stock": 9,
+      "stock": 7,
       "rating": 4.8,
       "addedAt": "2026-12-09T10:00:00Z",
       "sagaId": "dressrosa",
@@ -242,11 +245,12 @@
       "discountPercent": 20,
       "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
       "description": "Demo listing for the English-language collected manga volume.",
-      "stock": 4,
+      "stock": 1,
       "rating": 4.9,
       "addedAt": "2026-12-08T10:00:00Z",
       "sagaId": "whole-cake-island",
-      "sagaSlug": "whole-cake-island"
+      "sagaSlug": "whole-cake-island",
+      "isListed": true
     },
     {
       "id": "mock-one-piece-volume-091",
@@ -276,32 +280,53 @@
       "discountPercent": 20,
       "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974766705.jpg",
       "description": "Demo catalogue listing. Pricing and stock are not verified retail information.",
-      "stock": 16,
+      "stock": 14,
       "rating": 4.8,
       "addedAt": "2026-12-06T10:00:00Z",
       "sagaId": "final-saga",
-      "sagaSlug": "final-saga"
+      "sagaSlug": "final-saga",
+      "isListed": true
+    },
+    {
+      "id": "nakama-1797919395943",
+      "title": "One Piece, Vol. 96",
+      "sagaId": "wano-country",
+      "sagaSlug": "wano-country",
+      "series": "One Piece",
+      "volume": 96,
+      "edition": "VIZ Media / Shonen Jump English paperback",
+      "price": 497,
+      "originalPrice": 599,
+      "discountPercent": 17,
+      "coverImage": "https://res.cloudinary.com/bcsjvyvk/image/upload/v1797919395/caw7dq27mdy30zhyjpmd.webp",
+      "imagePublicId": "caw7dq27mdy30zhyjpmd",
+      "description": "Demo catalogue listing. Pricing and stock are not verified retail information.",
+      "stock": 20,
+      "rating": 0,
+      "addedAt": "2026-12-22T06:03:15.942Z",
+      "createdAt": "2026-12-22T06:03:15.942Z",
+      "isListed": true
     }
   ],
   "users": [
     {
       "id": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
-      "username": "Yasin",
-      "email": "yasin@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$+4kHjIaVr8A4X8GK0TiSQw==$NPAR6ZK+IiELl6l1p0RNrxpBa8NM0W/GwoTJkALCE9k=",
+      "username": "Demo Reader 01",
+      "email": "reader01@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$mlDnPWjn5/jUwXabZ2NUaQ==$5+9bp7vOoAEukB4HPn/El/qsgPEk26eQj5Xzi02OCp4=",
       "createdAt": "2026-12-16T06:25:38.070Z",
-      "mobileNumber": "8301998370",
+      "mobileNumber": "9000000002",
       "addresses": [
         {
           "label": "home",
-          "recipientName": "Yasin",
-          "mobileNumber": "8301998370",
-          "addressLine1": "vadakkeveertil",
-          "addressLine2": "Mavoor",
-          "landmark": "",
-          "city": "kozhikode",
-          "state": "Kerala",
-          "postalCode": "674545",
+          "recipientName": "Demo Reader 01",
+          "mobileNumber": "9000000002",
+          "addressLine1": "1 Demo Lane",
+          "addressLine2": "Fictional District",
+          "landmark": "Near Demo Library",
+          "city": "Demo City",
+          "state": "Demo State",
+          "postalCode": "999999",
           "isDefault": true,
           "id": "a9f5d89c-45fd-4be3-9b78-21135186847a",
           "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
@@ -312,22 +337,22 @@
     },
     {
       "id": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
-      "username": "Adhil",
-      "email": "adhil123@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$xUKOVpQOEpWOAiw0eciZvA==$YoCPizdwXwOh6NAfiEznBaGIdaz8NPdk7W6HUXDc5Y0=",
+      "username": "Demo Reader 02",
+      "email": "reader02@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$SD2Bl6+aJ2+rUkUAzbadWA==$u+emcJ5k4yWo0/so7xMraIxulIcXZKGwTbJePgA7E0Q=",
       "createdAt": "2026-12-17T05:35:44.182Z",
       "profilePhoto": null,
       "addresses": [
         {
           "label": "home",
-          "recipientName": "Muhammed Yasin",
-          "mobileNumber": "8301998370",
-          "addressLine1": "mundappurath house",
-          "addressLine2": "Ayanikkad",
-          "landmark": "",
-          "city": "Malappuram",
-          "state": "Kerala",
-          "postalCode": "673638",
+          "recipientName": "Demo Reader 02",
+          "mobileNumber": "9000000003",
+          "addressLine1": "1 Demo Lane",
+          "addressLine2": "Fictional District",
+          "landmark": "Near Demo Library",
+          "city": "Demo City",
+          "state": "Demo State",
+          "postalCode": "999999",
           "isDefault": false,
           "id": "b2cd8957-08d8-49b3-be0a-fd2ff05fa114",
           "userId": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
@@ -336,110 +361,115 @@
         },
         {
           "label": "home",
-          "recipientName": "Muhammed Yasin",
-          "mobileNumber": "8301998370",
-          "addressLine1": "vadakkeveertil",
-          "addressLine2": "amvoor",
-          "landmark": "",
-          "city": "kozhikode",
-          "state": "Kerala",
-          "postalCode": "674545",
+          "recipientName": "Demo Reader 02",
+          "mobileNumber": "9000000003",
+          "addressLine1": "1 Demo Lane",
+          "addressLine2": "Fictional District",
+          "landmark": "Near Demo Library",
+          "city": "Demo City",
+          "state": "Demo State",
+          "postalCode": "999999",
           "isDefault": true,
           "id": "0b65d419-8c3c-4cad-b12f-4471c9893458",
           "userId": "eaf0eed6-1941-4142-be6b-8ce00bd5ec4a",
           "createdAt": "2026-12-17T07:08:46.640Z",
           "updatedAt": "2026-12-17T07:08:46.640Z"
         }
-      ]
+      ],
+      "mobileNumber": "9000000003"
     },
     {
       "id": "8d664bb6-e402-4575-8011-76f82140e86f",
-      "username": "fabis",
-      "email": "fabis@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$mPLmf49R1RGrAUkgqNAlLg==$w0QH5rflCp1PdkFq14h+1I8Mq/f+8diy1Qihov04jpU=",
+      "username": "Demo Reader 03",
+      "email": "reader03@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$f2tfK1VFpAC4/KPG+QyihA==$1oPHuOXh4LjovGkpIywEi4KCBI9gi02uKiZucsn4FxI=",
       "createdAt": "2026-12-17T08:23:30.095Z",
       "profilePhoto": null,
       "addresses": [
         {
           "label": "home",
-          "recipientName": "Muhammed Yasin",
-          "mobileNumber": "8301998370",
-          "addressLine1": "mundappurath house",
-          "addressLine2": "Ayanikkad",
-          "landmark": "",
-          "city": "Malappuram",
-          "state": "Kerala",
-          "postalCode": "673638",
+          "recipientName": "Demo Reader 03",
+          "mobileNumber": "9000000004",
+          "addressLine1": "1 Demo Lane",
+          "addressLine2": "Fictional District",
+          "landmark": "Near Demo Library",
+          "city": "Demo City",
+          "state": "Demo State",
+          "postalCode": "999999",
           "isDefault": true,
           "id": "7f392fc0-96cb-440a-84d6-1be899a0295d",
           "userId": "8d664bb6-e402-4575-8011-76f82140e86f",
           "createdAt": "2026-12-17T08:32:21.269Z",
           "updatedAt": "2026-12-17T08:32:21.269Z"
         }
-      ]
+      ],
+      "mobileNumber": "9000000004"
     },
     {
       "id": "fedd0399-cfdb-4760-83a3-4e7cd2e36b97",
-      "username": "abishek",
-      "email": "abhi123@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$wGh7+Xy+iiXgKgGL5TQXew==$Ze634uZ12KYL/XY3QfKfBACGhlozpGYylav4fel0lfk=",
+      "username": "Demo Reader 04",
+      "email": "reader04@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$wckPZTqhDABBLfORvpfiPg==$JJC8K3K5uPDdArROodIsblgbJiDbO9tkmfF0LD4Inbw=",
       "createdAt": "2026-12-17T08:39:41.248Z",
       "profilePhoto": null,
-      "addresses": []
+      "addresses": [],
+      "mobileNumber": "9000000005"
     },
     {
       "id": "7a32960f-e0e9-4cf0-ba95-34f06ef1bbfb",
-      "username": "muhammed",
-      "email": "yasin123@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$4tbe9CFYNcQyfPV4nttR+w==$Oyq+kmM20+g7Rc+Y9e/ua44uPM99fdpvr+D9/IMpGtc=",
+      "username": "Demo Reader 05",
+      "email": "reader05@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$eP0WRk2Sdl+8ibJts5bbug==$5ghwha1tFbulF9cyrKITN65nGGHoBIfflCpp+fCqjeo=",
       "createdAt": "2026-12-17T21:20:59.369Z",
       "profilePhoto": null,
-      "addresses": []
+      "addresses": [],
+      "mobileNumber": "9000000006"
     },
     {
       "id": "2bd60680-9733-4868-be71-fdbdf49c2907",
-      "username": "t76453726327",
-      "email": "567523486@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$9C8dn23lJJ+nS5Wp7wRTlA==$qiVqK3YogIDtxQTSI+L2Z5bDMr3pysBSW5Gt8OGxQQk=",
+      "username": "Demo Reader 06",
+      "email": "reader06@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$jyT6zUXpqHzvCOEgbNEiNQ==$QVJKV9q+GkeAP3X+hfmcH6rAOcPYj6jNVa6IrnGA8zU=",
       "createdAt": "2026-12-19T04:20:06.342Z",
       "profilePhoto": null,
       "addresses": [
         {
           "label": "home",
-          "recipientName": "sdrwds",
-          "mobileNumber": "7856856785",
-          "addressLine1": "3254r23",
-          "addressLine2": "fgsdfg",
-          "landmark": "4564564567",
-          "city": "wert345",
-          "state": "4567456745",
-          "postalCode": "435324",
+          "recipientName": "Demo Reader 06",
+          "mobileNumber": "9000000007",
+          "addressLine1": "1 Demo Lane",
+          "addressLine2": "Fictional District",
+          "landmark": "Near Demo Library",
+          "city": "Demo City",
+          "state": "Demo State",
+          "postalCode": "999999",
           "isDefault": true,
           "id": "7c2fb6d4-9053-4f76-8bfc-533ae3dc5469",
           "userId": "2bd60680-9733-4868-be71-fdbdf49c2907",
           "createdAt": "2026-12-19T04:21:22.997Z",
           "updatedAt": "2026-12-19T04:21:22.997Z"
         }
-      ]
+      ],
+      "mobileNumber": "9000000007"
     },
     {
       "id": "f5fb138a-dae6-4d90-942e-24c2036c6f7c",
-      "username": "ahsana",
-      "email": "ahsana@gmail.com",
-      "passwordHash": "pbkdf2-sha256$120000$XG3kviHC5IPavBRqyZO1uw==$WRUZDDSgNuuJ8W0IbFqQbpZ7ySMeAzlPf17xIfbQaTo=",
+      "username": "Demo Reader 07",
+      "email": "reader07@nakama.test",
+      "passwordHash": "pbkdf2-sha256$120000$DLW5gqyWAcg3u6t8f4JqpA==$Y/yn08PLcNXkFeOBY7VwTggKHry5gntwBHsBufWATss=",
       "createdAt": "2026-12-19T04:26:34.505Z",
       "profilePhoto": null,
       "addresses": [
         {
           "label": "home",
-          "recipientName": "ahsana naseefa",
-          "mobileNumber": "9567537312",
-          "addressLine1": "house",
-          "addressLine2": "pattambi",
-          "landmark": "",
-          "city": "mele pattambi",
-          "state": "kerala",
-          "postalCode": "679306",
+          "recipientName": "Demo Reader 07",
+          "mobileNumber": "9000000008",
+          "addressLine1": "1 Demo Lane",
+          "addressLine2": "Fictional District",
+          "landmark": "Near Demo Library",
+          "city": "Demo City",
+          "state": "Demo State",
+          "postalCode": "999999",
           "isDefault": true,
           "id": "488f3923-d780-401f-9460-8f23470ba558",
           "userId": "f5fb138a-dae6-4d90-942e-24c2036c6f7c",
@@ -447,7 +477,17 @@
           "updatedAt": "2026-12-19T04:30:41.063Z"
         }
       ],
-      "mobileNumber": "9988876655"
+      "mobileNumber": "9000000008"
+    },
+    {
+      "id": "d39b3b2a-e536-4a5d-8f37-0bb7e0a128f1",
+      "username": "Nakama Admin Demo",
+      "email": "nakamaadmin@gmail.com",
+      "passwordHash": "pbkdf2-sha256$120000$98JJgh/GsVrQsG9wyoh2eg==$KoSLN+T/Lo1HwPuO5IeShQAoFbFTI3og7FavywNosh4=",
+      "createdAt": "2026-12-21T00:00:00.000Z",
+      "role": "admin",
+      "addresses": [],
+      "mobileNumber": "9000000001"
     }
   ],
   "orders": [
@@ -484,13 +524,13 @@
       "deliveryCharge": 0,
       "total": 998,
       "deliveryAddress": {
-        "recipientName": "Muhammed Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "amvoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 02",
+        "mobileNumber": "9000000003",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -536,13 +576,13 @@
       "deliveryCharge": 0,
       "total": 998,
       "deliveryAddress": {
-        "recipientName": "Muhammed Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "amvoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 02",
+        "mobileNumber": "9000000003",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -576,13 +616,13 @@
       "deliveryCharge": 0,
       "total": 599,
       "deliveryAddress": {
-        "recipientName": "Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "Mavoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -616,13 +656,13 @@
       "deliveryCharge": 0,
       "total": 649,
       "deliveryAddress": {
-        "recipientName": "Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "Mavoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -656,14 +696,14 @@
       "deliveryCharge": 0,
       "total": 600,
       "deliveryAddress": {
-        "recipientName": "sdrwds",
-        "mobileNumber": "7856856785",
-        "addressLine1": "3254r23",
-        "addressLine2": "fgsdfg",
-        "landmark": "4564564567",
-        "city": "wert345",
-        "state": "4567456745",
-        "postalCode": "435324"
+        "recipientName": "Demo Reader 06",
+        "mobileNumber": "9000000007",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "landmark": "Near Demo Library",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "cancelled",
       "payment": {
@@ -700,13 +740,13 @@
       "deliveryCharge": 0,
       "total": 599,
       "deliveryAddress": {
-        "recipientName": "ahsana naseefa",
-        "mobileNumber": "9567537312",
-        "addressLine1": "house",
-        "addressLine2": "pattambi",
-        "city": "mele pattambi",
-        "state": "kerala",
-        "postalCode": "679306"
+        "recipientName": "Demo Reader 07",
+        "mobileNumber": "9000000008",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -740,13 +780,13 @@
       "deliveryCharge": 0,
       "total": 599,
       "deliveryAddress": {
-        "recipientName": "Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "Mavoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -780,13 +820,13 @@
       "deliveryCharge": 0,
       "total": 599,
       "deliveryAddress": {
-        "recipientName": "Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "Mavoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -820,13 +860,13 @@
       "deliveryCharge": 0,
       "total": 3245,
       "deliveryAddress": {
-        "recipientName": "Yasin",
-        "mobileNumber": "8301998370",
-        "addressLine1": "vadakkeveertil",
-        "addressLine2": "Mavoor",
-        "city": "kozhikode",
-        "state": "Kerala",
-        "postalCode": "674545"
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
       },
       "status": "placed",
       "payment": {
@@ -838,6 +878,270 @@
       "orderNumber": "NK-20261219-009",
       "createdAt": "2026-12-19T07:30:44.116Z",
       "updatedAt": "2026-12-19T07:30:44.116Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-061",
+          "title": "One Piece, Vol. 61",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421541440.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 151,
+      "deliveryCharge": 0,
+      "total": 599,
+      "deliveryAddress": {
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "ed25f27c-4a8e-494c-947c-c96d9872cc0a",
+      "orderNumber": "NK-20261221-001",
+      "createdAt": "2026-12-21T04:04:22.914Z",
+      "updatedAt": "2026-12-21T04:04:22.914Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-070",
+          "title": "One Piece, Vol. 70",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421564602.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 685,
+          "unitDiscount": 136,
+          "finalUnitPrice": 549,
+          "lineSubtotal": 685,
+          "lineDiscount": 136,
+          "lineTotal": 549
+        },
+        {
+          "productId": "mock-one-piece-volume-082",
+          "title": "One Piece, Vol. 82",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        }
+      ],
+      "subtotal": 1435,
+      "discountTotal": 287,
+      "deliveryCharge": 0,
+      "total": 1148,
+      "deliveryAddress": {
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "b3d9f78e-b577-4cb5-bbf1-87587ea899d5",
+      "orderNumber": "NK-20261221-002",
+      "createdAt": "2026-12-21T06:33:05.581Z",
+      "updatedAt": "2026-12-21T06:33:05.581Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-113",
+          "title": "One Piece, Vol. 113",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974766705.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 150,
+          "finalUnitPrice": 600,
+          "lineSubtotal": 750,
+          "lineDiscount": 150,
+          "lineTotal": 600
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 150,
+      "deliveryCharge": 0,
+      "total": 600,
+      "deliveryAddress": {
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "4ded7e5f-c262-49d6-beaf-2d75854715c2",
+      "orderNumber": "NK-20261221-003",
+      "createdAt": "2026-12-21T15:18:25.335Z",
+      "updatedAt": "2026-12-21T15:18:25.335Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-113",
+          "title": "One Piece, Vol. 113",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1974766705.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 150,
+          "finalUnitPrice": 600,
+          "lineSubtotal": 750,
+          "lineDiscount": 150,
+          "lineTotal": 600
+        }
+      ],
+      "subtotal": 750,
+      "discountTotal": 150,
+      "deliveryCharge": 0,
+      "total": 600,
+      "deliveryAddress": {
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "4031adce-3809-4bb4-b135-1ddcabd24420",
+      "orderNumber": "NK-20261221-004",
+      "createdAt": "2026-12-21T17:06:11.727Z",
+      "updatedAt": "2026-12-21T17:06:11.727Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-082",
+          "title": "One Piece, Vol. 82",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/142159269X.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 750,
+          "unitDiscount": 151,
+          "finalUnitPrice": 599,
+          "lineSubtotal": 750,
+          "lineDiscount": 151,
+          "lineTotal": 599
+        },
+        {
+          "productId": "mock-one-piece-volume-061",
+          "title": "One Piece, Vol. 61",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421541440.jpg",
+          "quantity": 2,
+          "originalUnitPrice": 900,
+          "unitDiscount": 180,
+          "finalUnitPrice": 720,
+          "lineSubtotal": 1800,
+          "lineDiscount": 360,
+          "lineTotal": 1440
+        }
+      ],
+      "subtotal": 2550,
+      "discountTotal": 511,
+      "deliveryCharge": 0,
+      "total": 2039,
+      "deliveryAddress": {
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "3091512b-bb22-4937-ab8d-505d7668e837",
+      "orderNumber": "NK-20261221-005",
+      "createdAt": "2026-12-21T17:13:55.569Z",
+      "updatedAt": "2026-12-21T17:13:55.569Z"
+    },
+    {
+      "userId": "fc575b29-a8a4-44e7-9f4e-7691578629b7",
+      "items": [
+        {
+          "productId": "mock-one-piece-volume-024",
+          "title": "One Piece, Vol. 24",
+          "coverImage": "https://dw9to29mmj727.cloudfront.net/products/1421528452.jpg",
+          "quantity": 1,
+          "originalUnitPrice": 625,
+          "unitDiscount": 126,
+          "finalUnitPrice": 499,
+          "lineSubtotal": 625,
+          "lineDiscount": 126,
+          "lineTotal": 499
+        }
+      ],
+      "subtotal": 625,
+      "discountTotal": 126,
+      "deliveryCharge": 0,
+      "total": 499,
+      "deliveryAddress": {
+        "recipientName": "Demo Reader 01",
+        "mobileNumber": "9000000002",
+        "addressLine1": "1 Demo Lane",
+        "addressLine2": "Fictional District",
+        "city": "Demo City",
+        "state": "Demo State",
+        "postalCode": "999999"
+      },
+      "status": "placed",
+      "payment": {
+        "method": "cod",
+        "status": "pending"
+      },
+      "cancellation": null,
+      "id": "2bf02d5b-3602-4f03-b800-fe2ef6f0cd37",
+      "orderNumber": "NK-20261222-001",
+      "createdAt": "2026-12-22T04:06:00.246Z",
+      "updatedAt": "2026-12-22T04:06:00.246Z"
     }
   ]
 }

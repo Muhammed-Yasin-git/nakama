@@ -19,12 +19,12 @@ describe('AuthEffects', () => {
     clearSession: ReturnType<typeof vi.fn>;
   };
 
-  const reader: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com' };
+  const reader: AuthenticatedUser = { id: 'reader-a', username: 'Reader', email: 'reader@example.com', role: 'customer' };
 
   beforeEach(() => {
     actions = new Subject<Action>();
     authService = {
-      restoreSession: vi.fn(() => reader),
+      restoreSession: vi.fn(() => of(reader)),
       login: vi.fn(() => of(reader)),
       register: vi.fn(() => of(reader)),
       clearSession: vi.fn(),
